@@ -34,13 +34,14 @@ scene.add(ship.root);
 const sky = createSky();
 scene.add(sky.mesh);
 
-const asteroids = createAsteroids(120);
+const asteroids = createAsteroids(180);
 scene.add(asteroids.mesh);
 
 const camController = createCameraController(camera, ship);
 let lives = 3;
+let gameState = 'playing'; // 'playing' | 'won' | 'gameover'
 
-// Target Planet (G2 — ~100s flight at cruise speed 22)
+// Target Planet (G2)
 const PLANET_RADIUS = 120;
 const planet = new THREE.Mesh(
   new THREE.SphereGeometry(PLANET_RADIUS, 48, 32),
@@ -65,24 +66,31 @@ async function start() {
     const rawDt = Math.min((now - lastTime) / 1000, 0.1);
     lastTime = now;
 
-    const gameDt = isPaused ? 0 : rawDt;
-
-    ship.update(gameDt);
-    planet.rotation.y += 0.12 * gameDt;
+    const gameDt = isPaused || gameState !== 'playing' ? 0 : rawDt;
 
     ship.update(gameDt);
     asteroids.update(gameDt);
     planet.rotation.y += 0.12 * gameDt;
 
-    if (checkShipAsteroidCollisions(ship, asteroids)) {
-      lives = Math.max(0, lives - 1);
-      console.log(`Hit! Lives remaining: ${lives}`);
+    if (gameState === 'playing') {
+      if (checkShipAsteroidCollisions(ship, asteroids)) {
+        lives = Math.max(0, lives - 1);
+        console.log(`Hit! Lives remaining: ${lives}`);
+        if (lives === 0) {
+          gameState = 'gameover';
+          console.log('GAME OVER');
+        }
+      }
+
+      // G2: Win when entering 1.5 * radius around the target planet
+      const distToPlanet = ship.root.position.distanceTo(planet.position);
+      if (distToPlanet < PLANET_RADIUS * 1.5) {
+        gameState = 'won';
+        console.log('YOU WIN!');
+      }
     }
 
     camController.update(gameDt);
-    sky.update(camera);
-    renderer.render(scene, camera);
-
     sky.update(camera);
     renderer.render(scene, camera);
   });

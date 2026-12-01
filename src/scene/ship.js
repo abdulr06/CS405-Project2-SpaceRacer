@@ -67,7 +67,7 @@ export function createShip() {
 
   // Flight state (G1 + G5)
   const state = {
-    speed: 15,
+    speed: 20,
     minSpeed: 8,
     maxSpeed: 30,
     vx: 0,
@@ -99,7 +99,7 @@ export function createShip() {
     } else if (keys.has('KeyC') || keys.has('ControlLeft')) {
       state.speed = Math.max(state.minSpeed, state.speed - accelZ * dt);
     } else {
-      state.speed += (15 - state.speed) * Math.min(1, 2.2 * dt);
+      state.speed += (20 - state.speed) * Math.min(1, 2.2 * dt);
     }
 
     // Continuous forward flight (-Z)
@@ -160,7 +160,7 @@ export function createShip() {
   function reset() {
     root.position.set(0, 0, 0);
     hull.rotation.set(-Math.PI / 2, 0, 0);
-    state.speed = 15;
+    state.speed = 20;
     state.vx = 0;
     state.vy = 0;
     state.invulnTimer = 0;
