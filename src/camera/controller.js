@@ -2,7 +2,7 @@ import * as THREE from 'three/webgpu';
 import { evalCubicBezier } from './bezier.js';
 
 export function createCameraController(camera, ship) {
-  const CHASE_OFFSET = new THREE.Vector3(0, 4.2, 13.5);
+  const CHASE_OFFSET = new THREE.Vector3(0, 2.5, 8.0);
   const COCKPIT_OFFSET = new THREE.Vector3(0, 0.75, -0.4);
   const LOOK_AHEAD = new THREE.Vector3(0, 0.5, -35);
 
@@ -57,7 +57,7 @@ export function createCameraController(camera, ship) {
     const speedRatio =
       (ship.state.speed - ship.state.minSpeed) /
       (ship.state.maxSpeed - ship.state.minSpeed);
-    const targetFov = 58 + speedRatio * 14;
+    const targetFov = 56 + speedRatio * 6;
     camera.fov += (targetFov - camera.fov) * Math.min(1, 5 * dt);
     camera.updateProjectionMatrix();
 
@@ -86,21 +86,29 @@ export function createCameraController(camera, ship) {
     }
 
     // Chase mode: rebuild short-horizon cubic Bézier with C1 velocity continuity (S2)
-    const T = 0.35; // curve horizon in seconds
-    const stepT = Math.min(1, dt / T);
+    const T = 0.22;
+  const stepT = Math.min(1, dt / T);
 
-    // Desired chase position lags slightly behind lateral velocity for dynamic feel
-    desiredPos.copy(ship.root.position).add(CHASE_OFFSET);
-    desiredPos.x -= ship.state.vx * 0.14;
-    desiredPos.y -= ship.state.vy * 0.1;
+  desiredPos.copy(ship.root.position).add(CHASE_OFFSET);
+  desiredPos.x -= ship.state.vx * 0.05;
+  desiredPos.y -= ship.state.vy * 0.04;
 
-    // P1 = P0 + v * T / 3 keeps C1 continuity without jerking
-    p1.copy(camPos).addScaledVector(camVel, T / 3);
-    p2.copy(desiredPos).add(new THREE.Vector3(0, 0, ship.state.speed * (T / 3)));
+  p1.copy(camPos).addScaledVector(camVel, T / 3);
+  p2.copy(desiredPos);
 
-    evalCubicBezier(camPos, p1, p2, desiredPos, stepT, nextPos);
-    camVel.copy(nextPos).sub(camPos).divideScalar(dt);
-    camPos.copy(nextPos);
+  evalCubicBezier(camPos, p1, p2, desiredPos, stepT, nextPos);
+  camVel.copy(nextPos).sub(camPos).divideScalar(dt);
+  camPos.copy(nextPos);
+
+  desiredLook.copy(ship.root.position).add(LOOK_AHEAD);
+  desiredLook.x += ship.state.vx * 0.12;
+  desiredLook.y += ship.state.vy * 0.08;
+
+  p1.copy(lookPos).addScaledVector(lookVel, T / 3);
+  p2.copy(desiredLook);
+  evalCubicBezier(lookPos, p1, p2, desiredLook, stepT, nextLook);
+  lookVel.copy(nextLook).sub(lookPos).divideScalar(dt);
+  lookPos.copy(nextLook);
 
     // Look-at target also trails along a cubic Bézier curve
     desiredLook.copy(ship.root.position).add(LOOK_AHEAD);
@@ -126,4 +134,4 @@ export function createCameraController(camera, ship) {
   }
 
   return { update, reset, getMode: () => mode };
-}
+}   

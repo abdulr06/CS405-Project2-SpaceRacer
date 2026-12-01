@@ -67,14 +67,14 @@ export function createShip() {
 
   // Flight state (G1 + G5)
   const state = {
-    speed: 24,
-    minSpeed: 12,
-    maxSpeed: 52,
+    speed: 15,
+    minSpeed: 8,
+    maxSpeed: 30,
     vx: 0,
     vy: 0,
-    accelXY: 75,
-    dragXY: 3.8,
-    maxRadius: 48, // Soft cylindrical flight envelope instead of a hard box
+    accelXY: 38,
+    dragXY: 5.5,
+    maxRadius: 48,
     time: 0,
     radius: 2.0,
     invulnTimer: 0,
@@ -99,7 +99,7 @@ export function createShip() {
     } else if (keys.has('KeyC') || keys.has('ControlLeft')) {
       state.speed = Math.max(state.minSpeed, state.speed - accelZ * dt);
     } else {
-      state.speed += (24 - state.speed) * Math.min(1, 2.2 * dt);
+      state.speed += (15 - state.speed) * Math.min(1, 2.2 * dt);
     }
 
     // Continuous forward flight (-Z)
@@ -160,7 +160,7 @@ export function createShip() {
   function reset() {
     root.position.set(0, 0, 0);
     hull.rotation.set(-Math.PI / 2, 0, 0);
-    state.speed = 24;
+    state.speed = 15;
     state.vx = 0;
     state.vy = 0;
     state.invulnTimer = 0;
@@ -169,5 +169,4 @@ export function createShip() {
 
   return { root, hull, state, update, triggerHit, reset };
 
-  return { root, hull, state, update, reset };
 }
