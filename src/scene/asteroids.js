@@ -37,11 +37,16 @@ export function createAsteroids(count = 120) {
   function initField() {
     items.length = 0;
     for (let i = 0; i < count; i++) {
-      // Spread along the flight corridor from z = -90 to z = -2200
-      const z = -90 - (i / count) * 2110 + (Math.random() - 0.5) * 35;
-      const x = (Math.random() - 0.5) * 76;
-      const y = (Math.random() - 0.5) * 48;
-      const scale = 1.6 + Math.random() * 4.2;
+      const z = -100 - Math.random() * 2150;
+      // 65% in the navigable hazard zone, 35% wide peripheral space debris
+      const isOuter = Math.random() < 0.35;
+      const angle = Math.random() * Math.PI * 2;
+      const radialDist = isOuter
+        ? 55 + Math.random() * 140
+        : Math.sqrt(Math.random()) * 52;
+      const x = Math.cos(angle) * radialDist;
+      const y = Math.sin(angle) * radialDist * 0.75;
+      const scale = isOuter ? 3.0 + Math.random() * 7.0 : 1.8 + Math.random() * 4.0;
 
       // ~40% of asteroids drift laterally
       const drifts = Math.random() < 0.4;

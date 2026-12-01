@@ -65,70 +65,93 @@ export function createShip() {
     flames.push(flame);
   });
 
-  // Flight state (G1: continuous forward motion, minSpeed > 0)
+  // Flight state (G1 + G5)
   const state = {
-    speed: 22,
+    speed: 24,
     minSpeed: 12,
-    maxSpeed: 48,
-    steerSpeed: 24,
-    boundsX: 35,
-    boundsY: 22,
+    maxSpeed: 52,
+    vx: 0,
+    vy: 0,
+    accelXY: 75,
+    dragXY: 3.8,
+    maxRadius: 48, // Soft cylindrical flight envelope instead of a hard box
     time: 0,
-    radius: 2.0, // Bounding sphere radius for G5 collisions
+    radius: 2.0,
+    invulnTimer: 0,
   };
 
-  // Keyboard input tracking
   const keys = new Set();
   window.addEventListener('keydown', (e) => keys.add(e.code));
   window.addEventListener('keyup', (e) => keys.delete(e.code));
+
+  function triggerHit() {
+    state.invulnTimer = 2.0; // G5: 2s invulnerability
+  }
 
   function update(dt) {
     if (dt === 0) return;
     state.time += dt;
 
-    // Speed control: Shift = boost, C / ControlLeft = brake (never stops)
-    const accel = 30;
+    // Speed control: Shift = boost, C / Ctrl = brake
+    const accelZ = 35;
     if (keys.has('ShiftLeft') || keys.has('ShiftRight')) {
-      state.speed = Math.min(state.maxSpeed, state.speed + accel * dt);
+      state.speed = Math.min(state.maxSpeed, state.speed + accelZ * dt);
     } else if (keys.has('KeyC') || keys.has('ControlLeft')) {
-      state.speed = Math.max(state.minSpeed, state.speed - accel * dt);
+      state.speed = Math.max(state.minSpeed, state.speed - accelZ * dt);
     } else {
-      // Gently settle back toward cruise speed (22)
-      state.speed += (22 - state.speed) * Math.min(1, 2.0 * dt);
+      state.speed += (24 - state.speed) * Math.min(1, 2.2 * dt);
     }
 
-    // Continuous forward flight toward planet (-Z)
+    // Continuous forward flight (-Z)
     root.position.z -= state.speed * dt;
 
-    // Horizontal & vertical steering (WASD or Arrow keys)
-    let moveX = 0;
-    let moveY = 0;
-    if (keys.has('KeyA') || keys.has('ArrowLeft')) moveX -= 1;
-    if (keys.has('KeyD') || keys.has('ArrowRight')) moveX += 1;
-    if (keys.has('KeyW') || keys.has('ArrowUp')) moveY += 1;
-    if (keys.has('KeyS') || keys.has('ArrowDown')) moveY -= 1;
+    // Smooth inertial steering
+    let inputX = 0;
+    let inputY = 0;
+    if (keys.has('KeyA') || keys.has('ArrowLeft')) inputX -= 1;
+    if (keys.has('KeyD') || keys.has('ArrowRight')) inputX += 1;
+    if (keys.has('KeyW') || keys.has('ArrowUp')) inputY += 1;
+    if (keys.has('KeyS') || keys.has('ArrowDown')) inputY -= 1;
 
-    root.position.x = THREE.MathUtils.clamp(
-      root.position.x + moveX * state.steerSpeed * dt,
-      -state.boundsX,
-      state.boundsX
-    );
-    root.position.y = THREE.MathUtils.clamp(
-      root.position.y + moveY * state.steerSpeed * dt,
-      -state.boundsY,
-      state.boundsY
-    );
+    state.vx += inputX * state.accelXY * dt;
+    state.vy += inputY * state.accelXY * dt;
 
-    // Smooth visual banking and pitching on the hull
-    const targetRoll = -moveX * 0.45;
-    const targetPitch = -Math.PI / 2 + moveY * 0.25;
-    hull.rotation.y += (targetRoll - hull.rotation.y) * Math.min(1, 8 * dt);
-    hull.rotation.x += (targetPitch - hull.rotation.x) * Math.min(1, 8 * dt);
+    // Exponential damping for fluid momentum
+    const damp = Math.exp(-state.dragXY * dt);
+    state.vx *= damp;
+    state.vy *= damp;
 
-    // Animate engine flames based on speed + high-frequency flicker (S1)
+    root.position.x += state.vx * dt;
+    root.position.y += state.vy * dt;
+
+    // Soft radial pull-back near outer edge (no hard box wall)
+    const distFromAxis = Math.hypot(root.position.x, root.position.y);
+    if (distFromAxis > state.maxRadius) {
+      const excess = distFromAxis - state.maxRadius;
+      const nx = root.position.x / distFromAxis;
+      const ny = root.position.y / distFromAxis;
+      state.vx -= nx * excess * 8 * dt;
+      state.vy -= ny * excess * 8 * dt;
+    }
+
+    // Dynamic banking & pitching driven by actual velocity
+    const targetRoll = THREE.MathUtils.clamp(-state.vx * 0.032, -0.65, 0.65);
+    const targetPitch = -Math.PI / 2 + THREE.MathUtils.clamp(state.vy * 0.018, -0.35, 0.35);
+    hull.rotation.y += (targetRoll - hull.rotation.y) * Math.min(1, 10 * dt);
+    hull.rotation.x += (targetPitch - hull.rotation.x) * Math.min(1, 10 * dt);
+
+    // Invulnerability blinking (G5)
+    if (state.invulnTimer > 0) {
+      state.invulnTimer = Math.max(0, state.invulnTimer - dt);
+      root.visible = Math.floor(state.invulnTimer * 14) % 2 === 0;
+    } else {
+      root.visible = true;
+    }
+
+    // Animate engine flames (S1)
     const speedRatio = (state.speed - state.minSpeed) / (state.maxSpeed - state.minSpeed);
     const flicker = 0.85 + 0.3 * Math.sin(state.time * 45);
-    const flameScaleY = (0.7 + speedRatio * 1.1) * flicker;
+    const flameScaleY = (0.7 + speedRatio * 1.2) * flicker;
     for (const flame of flames) {
       flame.scale.set(1, flameScaleY, 1);
     }
@@ -137,8 +160,14 @@ export function createShip() {
   function reset() {
     root.position.set(0, 0, 0);
     hull.rotation.set(-Math.PI / 2, 0, 0);
-    state.speed = 22;
+    state.speed = 24;
+    state.vx = 0;
+    state.vy = 0;
+    state.invulnTimer = 0;
+    root.visible = true;
   }
+
+  return { root, hull, state, update, triggerHit, reset };
 
   return { root, hull, state, update, reset };
 }
