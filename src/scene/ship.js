@@ -17,9 +17,11 @@ export function createShip() {
     roughness: 0.35,
   });
   const cockpitMat = new THREE.MeshStandardMaterial({
-    color: 0x0f172a,
-    metalness: 0.9,
-    roughness: 0.1,
+    color: 0x38bdf8,
+    emissive: 0x0c4a6e,
+    emissiveIntensity: 0.5,
+    metalness: 0.35,
+    roughness: 0.12,
   });
   const flameMat = new THREE.MeshBasicMaterial({
     color: 0x38bdf8,
