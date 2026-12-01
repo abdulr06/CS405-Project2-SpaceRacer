@@ -1,4 +1,5 @@
 import * as THREE from 'three/webgpu';
+import { createShip } from './scene/ship.js';
 
 const scene = new THREE.Scene();
 
@@ -6,9 +7,8 @@ const camera = new THREE.PerspectiveCamera(
   60,
   window.innerWidth / window.innerHeight,
   0.5,
-  5000
+  6000
 );
-camera.position.set(0, 4, 15);
 
 const renderer = new THREE.WebGPURenderer({ antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
@@ -18,23 +18,21 @@ document.body.appendChild(renderer.domElement);
 
 // Star light source (S3)
 const starLight = new THREE.DirectionalLight(0xffffff, 3.0);
-starLight.position.set(100, 60, 40);
+starLight.position.set(150, 90, 60);
 scene.add(starLight);
-scene.add(new THREE.AmbientLight(0x1a1f2e, 0.4));
+scene.add(new THREE.AmbientLight(0x1a1f2e, 0.35));
 
-// Placeholder ship & distant target planet
-const ship = new THREE.Mesh(
-  new THREE.ConeGeometry(1, 3, 8),
-  new THREE.MeshStandardMaterial({ color: 0x3b82f6, metalness: 0.6, roughness: 0.3 })
-);
-ship.rotation.x = -Math.PI / 2;
-scene.add(ship);
+// 3-level Ship Scene Graph (S1, G1)
+const ship = createShip();
+scene.add(ship.root);
 
+// Target Planet (G2 — ~100s flight at cruise speed 22)
+const PLANET_RADIUS = 120;
 const planet = new THREE.Mesh(
-  new THREE.SphereGeometry(60, 48, 32),
+  new THREE.SphereGeometry(PLANET_RADIUS, 48, 32),
   new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.9 })
 );
-planet.position.set(0, 0, -800);
+planet.position.set(0, 0, -2400);
 scene.add(planet);
 
 window.addEventListener('resize', () => {
@@ -55,7 +53,21 @@ async function start() {
 
     const gameDt = isPaused ? 0 : rawDt;
 
-    planet.rotation.y += 0.15 * gameDt;
+    ship.update(gameDt);
+    planet.rotation.y += 0.12 * gameDt;
+
+    // Temporary rigid follow camera (will be replaced by Bézier chase cam in S2)
+    camera.position.set(
+      ship.root.position.x,
+      ship.root.position.y + 4.5,
+      ship.root.position.z + 13
+    );
+    camera.lookAt(
+      ship.root.position.x,
+      ship.root.position.y,
+      ship.root.position.z - 25
+    );
+
     renderer.render(scene, camera);
   });
 }
