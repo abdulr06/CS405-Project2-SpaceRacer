@@ -1,5 +1,7 @@
 import * as THREE from 'three/webgpu';
 import { createShip } from './scene/ship.js';
+import { createSky } from './scene/sky.js';
+import { createAsteroids } from './scene/asteroids.js';
 
 const scene = new THREE.Scene();
 
@@ -25,6 +27,13 @@ scene.add(new THREE.AmbientLight(0x1a1f2e, 0.35));
 // 3-level Ship Scene Graph (S1, G1)
 const ship = createShip();
 scene.add(ship.root);
+
+// Sky sphere (T3) & Instanced Asteroid Field (G3, 3.3)
+const sky = createSky();
+scene.add(sky.mesh);
+
+const asteroids = createAsteroids(120);
+scene.add(asteroids.mesh);
 
 // Target Planet (G2 — ~100s flight at cruise speed 22)
 const PLANET_RADIUS = 120;
@@ -68,6 +77,25 @@ async function start() {
       ship.root.position.z - 25
     );
 
+    renderer.render(scene, camera);
+
+    ship.update(gameDt);
+    asteroids.update(gameDt);
+    planet.rotation.y += 0.12 * gameDt;
+
+    // Temporary rigid follow camera (will be replaced by Bézier chase cam in S2)
+    camera.position.set(
+      ship.root.position.x,
+      ship.root.position.y + 4.5,
+      ship.root.position.z + 13
+    );
+    camera.lookAt(
+      ship.root.position.x,
+      ship.root.position.y,
+      ship.root.position.z - 25
+    );
+
+    sky.update(camera);
     renderer.render(scene, camera);
   });
 }
