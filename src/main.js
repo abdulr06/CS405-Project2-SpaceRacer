@@ -2,6 +2,8 @@ import * as THREE from 'three/webgpu';
 import { createShip } from './scene/ship.js';
 import { createSky } from './scene/sky.js';
 import { createAsteroids } from './scene/asteroids.js';
+import { createCameraController } from './camera/controller.js';
+import { checkShipAsteroidCollisions } from './game/collision.js';
 
 const scene = new THREE.Scene();
 
@@ -35,6 +37,9 @@ scene.add(sky.mesh);
 const asteroids = createAsteroids(120);
 scene.add(asteroids.mesh);
 
+const camController = createCameraController(camera, ship);
+let lives = 3;
+
 // Target Planet (G2 — ~100s flight at cruise speed 22)
 const PLANET_RADIUS = 120;
 const planet = new THREE.Mesh(
@@ -65,35 +70,18 @@ async function start() {
     ship.update(gameDt);
     planet.rotation.y += 0.12 * gameDt;
 
-    // Temporary rigid follow camera (will be replaced by Bézier chase cam in S2)
-    camera.position.set(
-      ship.root.position.x,
-      ship.root.position.y + 4.5,
-      ship.root.position.z + 13
-    );
-    camera.lookAt(
-      ship.root.position.x,
-      ship.root.position.y,
-      ship.root.position.z - 25
-    );
-
-    renderer.render(scene, camera);
-
     ship.update(gameDt);
     asteroids.update(gameDt);
     planet.rotation.y += 0.12 * gameDt;
 
-    // Temporary rigid follow camera (will be replaced by Bézier chase cam in S2)
-    camera.position.set(
-      ship.root.position.x,
-      ship.root.position.y + 4.5,
-      ship.root.position.z + 13
-    );
-    camera.lookAt(
-      ship.root.position.x,
-      ship.root.position.y,
-      ship.root.position.z - 25
-    );
+    if (checkShipAsteroidCollisions(ship, asteroids)) {
+      lives = Math.max(0, lives - 1);
+      console.log(`Hit! Lives remaining: ${lives}`);
+    }
+
+    camController.update(gameDt);
+    sky.update(camera);
+    renderer.render(scene, camera);
 
     sky.update(camera);
     renderer.render(scene, camera);
