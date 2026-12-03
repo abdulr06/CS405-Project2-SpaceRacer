@@ -1,4 +1,5 @@
 import * as THREE from 'three/webgpu';
+import { createAsteroidPBRMaps } from '../textures/pbrMaps.js';
 
 function createRockyGeometry() {
   const geo = new THREE.DodecahedronGeometry(1, 1);
@@ -19,11 +20,17 @@ function createRockyGeometry() {
 }
 
 export function createAsteroids(count = 120) {
+
+  const rockMaps = createAsteroidPBRMaps(512);
   const geo = createRockyGeometry();
   const mat = new THREE.MeshStandardMaterial({
     color: 0xffffff, // Tinted per-instance via setColorAt
-    roughness: 0.9,
-    metalness: 0.1,
+    map: rockMaps.map,
+    normalMap: rockMaps.normalMap,
+    normalScale: new THREE.Vector2(1.2, 1.2),
+    roughnessMap: rockMaps.roughnessMap,
+    roughness: 1.0,
+    metalness: 0.12,
   });
 
   const mesh = new THREE.InstancedMesh(geo, mat, count);

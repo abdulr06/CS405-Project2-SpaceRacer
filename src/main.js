@@ -49,7 +49,6 @@ let gameState = 'playing'; // 'playing' | 'won' | 'gameover'
 const PLANET_RADIUS = 120;
 const planet = createPlanet(PLANET_RADIUS);
 scene.add(planet.mesh);
-scene.add(planet);
 
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;

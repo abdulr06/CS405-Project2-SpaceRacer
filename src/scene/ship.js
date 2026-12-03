@@ -1,4 +1,5 @@
 import * as THREE from 'three/webgpu';
+import { createShipPBRMaps } from '../textures/pbrMaps.js';
 
 export function createShip() {
   // Level 0: Root group (handles world position and flight corridor bounds)
@@ -6,15 +7,29 @@ export function createShip() {
   root.name = 'ShipRoot';
 
   // Level 1: Hull (handles visual banking/pitching when steering)
+  const shipMaps = createShipPBRMaps(512);
+
   const hullMat = new THREE.MeshStandardMaterial({
-    color: 0xe2e8f0,
-    metalness: 0.7,
-    roughness: 0.25,
+    map: shipMaps.map,
+    normalMap: shipMaps.normalMap,
+    normalScale: new THREE.Vector2(0.8, 0.8),
+    roughnessMap: shipMaps.roughnessMap,
+    roughness: 1.0, // Multiplied by roughnessMap
+    metalness: 0.75,
+    emissive: new THREE.Color(0x38bdf8),
+    emissiveMap: shipMaps.emissiveMap,
+    emissiveIntensity: 0.9,
   });
   const accentMat = new THREE.MeshStandardMaterial({
-    color: 0x2563eb,
-    metalness: 0.5,
-    roughness: 0.35,
+    color: 0x3b82f6,
+    map: shipMaps.map,
+    normalMap: shipMaps.normalMap,
+    roughnessMap: shipMaps.roughnessMap,
+    roughness: 1.0,
+    metalness: 0.55,
+    emissive: new THREE.Color(0x0ea5e9),
+    emissiveMap: shipMaps.emissiveMap,
+    emissiveIntensity: 1.2,
   });
   const cockpitMat = new THREE.MeshStandardMaterial({
     color: 0x38bdf8,
