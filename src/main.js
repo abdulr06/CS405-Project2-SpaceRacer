@@ -4,6 +4,7 @@ import { createSky } from './scene/sky.js';
 import { createAsteroids } from './scene/asteroids.js';
 import { createCameraController } from './camera/controller.js';
 import { checkShipAsteroidCollisions } from './game/collision.js';
+import { createLaserSystem } from './game/laser.js';
 
 const scene = new THREE.Scene();
 
@@ -38,7 +39,9 @@ const asteroids = createAsteroids(180);
 scene.add(asteroids.mesh);
 
 const camController = createCameraController(camera, ship);
+const lasers = createLaserSystem(scene, ship);
 let lives = 3;
+let score = 0;
 let gameState = 'playing'; // 'playing' | 'won' | 'gameover'
 
 // Target Planet (G2)
@@ -80,7 +83,14 @@ async function start() {
           gameState = 'gameover';
           console.log('GAME OVER');
         }
+      
       }
+
+      const hits = lasers.update(gameDt, asteroids);
+        if (hits > 0) {
+          score += hits;
+          console.log(`Score: ${score}`);
+        }
 
       // G2: Win when entering 1.5 * radius around the target planet
       const distToPlanet = ship.root.position.distanceTo(planet.position);
