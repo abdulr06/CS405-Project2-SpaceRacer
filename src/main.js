@@ -3,6 +3,8 @@ import { createShip } from './scene/ship.js';
 import { createSky } from './scene/sky.js';
 import { createAsteroids } from './scene/asteroids.js';
 import { createCameraController } from './camera/controller.js';
+import { createGodMode } from './camera/godMode.js';
+import { createIntroCamera } from './camera/intro.js';
 import { checkShipAsteroidCollisions } from './game/collision.js';
 import { createLaserSystem } from './game/laser.js';
 import { createPlanet } from './scene/planet.js';
@@ -42,26 +44,49 @@ scene.add(sky.mesh);
 const asteroids = createAsteroids(180);
 scene.add(asteroids.mesh);
 
-const camController = createCameraController(camera, ship);
-const lasers = createLaserSystem(scene, ship);
-
-let lives = 3;
-let score = 0;
-let gameState = 'start'; // 'start' | 'playing' | 'won' | 'gameover'
-
 // Target Planet with TSL object-space spherical UV + seam fix (T2, G2)
 const PLANET_RADIUS = 120;
 const planet = createPlanet(PLANET_RADIUS);
 scene.add(planet.mesh);
 
+// Cameras (S2, S4)
+const camController = createCameraController(camera, ship);
+const godMode = createGodMode(camera, renderer.domElement);
+const introCam = createIntroCamera(camera, ship);
+
+const lasers = createLaserSystem(scene, ship);
+
+let lives = 3;
+let score = 0;
+let gameState = 'start'; // 'start' | 'intro' | 'playing' | 'won' | 'gameover'
+
 // Tactical HUD & Overlays (G7, G8)
 const hud = createHUD({
   onStart: () => {
-    gameState = 'playing';
+    introCam.reset();
+    gameState = 'intro';
   },
   onRestart: () => {
     window.location.reload();
   },
+});
+
+// God Mode toggle (G) + quick inspection focus (1: Ship, 2: Planet)
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'KeyG' && (gameState === 'playing' || gameState === 'intro')) {
+    if (godMode.active) {
+      godMode.exit();
+    } else {
+      godMode.enter(ship.root.position);
+    }
+  }
+  if (godMode.active) {
+    if (e.code === 'Digit1') {
+      godMode.focusOn(ship.root.position, new THREE.Vector3(14, 6, 14));
+    } else if (e.code === 'Digit2') {
+      godMode.focusOn(planet.mesh.position, new THREE.Vector3(0, 60, 280));
+    }
+  }
 });
 
 window.addEventListener('resize', () => {
@@ -71,7 +96,6 @@ window.addEventListener('resize', () => {
 });
 
 let lastTime = performance.now();
-let isPaused = false;
 
 async function start() {
   await renderer.init();
@@ -82,15 +106,16 @@ async function start() {
     const rawDt = Math.min((now - lastTime) / 1000, 0.1);
     lastTime = now;
 
-    const gameDt = isPaused || gameState !== 'playing' ? 0 : rawDt;
+    // Pause gameplay during Start, Intro, Win/GameOver, or God Mode
+    const gameDt = !godMode.active && gameState === 'playing' ? rawDt : 0;
 
     ship.update(gameDt);
     asteroids.update(gameDt);
-    planet.update(gameDt);
+    planet.update(godMode.active ? rawDt : gameDt); // Keep planet spinning in God Mode for demo
 
     const distToPlanet = ship.root.position.distanceTo(planet.mesh.position);
 
-    if (gameState === 'playing') {
+    if (!godMode.active && gameState === 'playing') {
       if (checkShipAsteroidCollisions(ship, asteroids)) {
         lives = Math.max(0, lives - 1);
         post.triggerHitFlash();
@@ -113,10 +138,30 @@ async function start() {
       }
     }
 
-    camController.update(gameDt);
+    // Camera routing
+    if (godMode.active) {
+      godMode.update();
+    } else if (gameState === 'start') {
+      introCam.updateIdle(now * 0.001);
+    } else if (gameState === 'intro') {
+      const done = introCam.updateFlyIn(rawDt);
+      if (done) {
+        camController.reset();
+        gameState = 'playing';
+      }
+    } else {
+      camController.update(gameDt);
+    }
+
     sky.update(camera);
 
-    // Update HUD telemetry every frame
+    // Update HUD telemetry
+    const activeCamLabel = godMode.active
+      ? 'GOD [1:SHIP 2:PLANET]'
+      : gameState === 'intro'
+      ? 'INTRO FLY-IN'
+      : camController.getMode();
+
     hud.update({
       lives,
       maxLives: 3,
@@ -124,9 +169,9 @@ async function start() {
       speed: ship.speed ?? ship.state?.speed ?? 60,
       distance: distToPlanet - PLANET_RADIUS,
       totalDistance: 2400 - PLANET_RADIUS,
-      cameraMode: camController.mode ?? 'CHASE',
+      cameraMode: activeCamLabel,
       invulnerable: Boolean(ship.isInvulnerable || ship.invulnTimer > 0),
-      godMode: false,
+      godMode: godMode.active,
     });
 
     post.update(rawDt);

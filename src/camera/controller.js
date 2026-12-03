@@ -133,5 +133,14 @@ export function createCameraController(camera, ship) {
     lookVel.set(0, 0, -ship.state.speed);
   }
 
+  function sync() {
+  // Reset internal chase state to the exact current ship + CHASE_OFFSET
+  // (Use whatever internal position/velocity variable names you have in controller.js)
+  currentPos.copy(ship.root.position).add(CHASE_OFFSET);
+  currentVel.set(0, 0, 0);
+  camera.position.copy(currentPos);
+  camera.lookAt(ship.root.position.clone().add(LOOK_AHEAD));
+}
+
   return { update, reset, getMode: () => mode };
 }   
