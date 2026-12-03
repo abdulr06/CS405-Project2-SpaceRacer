@@ -4,7 +4,10 @@ import { segmentIntersectsSphere } from './collision.js';
 export function createLaserSystem(scene, ship) {
   const boltGeo = new THREE.CylinderGeometry(0.12, 0.12, 3.6, 8);
   boltGeo.rotateX(Math.PI / 2); // align along Z
-  const boltMat = new THREE.MeshBasicMaterial({ color: 0x22d3ee });
+  const boltMat = new THREE.MeshBasicMaterial({
+    color: new THREE.Color(0x38bdf8).multiplyScalar(4.0),
+    toneMapped: false,
+  });
 
   const flashGeo = new THREE.SphereGeometry(1, 12, 8);
   const fragGeo = new THREE.DodecahedronGeometry(0.45, 0);

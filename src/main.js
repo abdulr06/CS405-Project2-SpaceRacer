@@ -6,6 +6,8 @@ import { createCameraController } from './camera/controller.js';
 import { checkShipAsteroidCollisions } from './game/collision.js';
 import { createLaserSystem } from './game/laser.js';
 import { createPlanet } from './scene/planet.js';
+import { setupEnvironment } from './scene/environment.js';
+import { createPostProcessing } from './post/postProcessing.js';
 
 const scene = new THREE.Scene();
 
@@ -61,6 +63,8 @@ let isPaused = false;
 
 async function start() {
   await renderer.init();
+  setupEnvironment(renderer, scene);
+  const post = createPostProcessing(renderer, scene, camera);
 
   renderer.setAnimationLoop((now) => {
     const rawDt = Math.min((now - lastTime) / 1000, 0.1);
@@ -80,6 +84,7 @@ async function start() {
           gameState = 'gameover';
           console.log('GAME OVER');
         }
+        post.triggerHitFlash();
       
       }
 
@@ -100,6 +105,8 @@ async function start() {
     camController.update(gameDt);
     sky.update(camera);
     renderer.render(scene, camera);
+    post.update(rawDt);
+    post.render();
   });
 }
 

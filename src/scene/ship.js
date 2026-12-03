@@ -39,7 +39,8 @@ export function createShip() {
     roughness: 0.12,
   });
   const flameMat = new THREE.MeshBasicMaterial({
-    color: 0x38bdf8,
+    color: new THREE.Color(0x38bdf8).multiplyScalar(3.5),
+    toneMapped: false,
   });
 
   const hull = new THREE.Mesh(new THREE.ConeGeometry(0.9, 4.2, 6), hullMat);
