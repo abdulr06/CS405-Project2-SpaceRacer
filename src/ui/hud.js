@@ -219,16 +219,11 @@ export function createHUD({ onStart, onRestart }) {
       to { transform: rotate(360deg); }
     }
 
-    .radar-blip {
-      position: absolute;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #fb923c;
-      box-shadow: 0 0 6px #fb923c;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
+    #hud-radar-canvas {
+        position: absolute;
+        inset: 0;
+        width: 92px;
+        height: 92px;
     }
 
     /* Center Crosshair */
@@ -361,10 +356,10 @@ export function createHUD({ onStart, onRestart }) {
     </div>
 
     <div id="hud-radar" class="hud-panel">
-      <div class="radar-circle">
-        <div class="radar-sweep"></div>
-        <div class="radar-blip" id="hud-radar-blip"></div>
-      </div>
+        <div class="radar-circle">
+            <div class="radar-sweep"></div>
+            <canvas id="hud-radar-canvas" width="92" height="92"></canvas>
+        </div>
     </div>
 
     <svg id="hud-crosshair" viewBox="0 0 36 36" fill="none">
@@ -386,7 +381,7 @@ export function createHUD({ onStart, onRestart }) {
         <span><b>A / D</b> : YAW / ROLL</span>
         <span><b>SHIFT / CTRL</b> : THRUST</span>
         <span><b>SPACE</b> : FIRE LASERS</span>
-        <span><b>C</b> : CAMERA VIEW</span>
+        <span><b>V</b> : CAMERA VIEW</span>
         <span><b>G</b> : GOD MODE</span>
       </div>
       <button class="hud-btn" id="ov-btn">INITIATE LAUNCH</button>
@@ -405,6 +400,10 @@ export function createHUD({ onStart, onRestart }) {
   const velEl = document.getElementById('hud-vel');
   const camEl = document.getElementById('hud-cam');
 
+  const radarCanvas = document.getElementById('hud-radar-canvas');
+  const radarCtx = radarCanvas.getContext('2d');
+  const _tmpMat = new Float32Array(16); // avoids allocations
+
   const ovTitle = document.getElementById('ov-title');
   const ovSub = document.getElementById('ov-sub');
   const ovBtn = document.getElementById('ov-btn');
@@ -416,7 +415,7 @@ export function createHUD({ onStart, onRestart }) {
     else onRestart?.();
   });
 
-  function update({ lives, maxLives = 3, score, speed, minSpeed = 20, maxSpeed = 140, distance, totalDistance = 2400, cameraMode = 'CHASE', invulnerable = false, godMode = false }) {
+  function update({ lives, maxLives = 3, score, speed, minSpeed = 20, maxSpeed = 140, distance, totalDistance = 2400, cameraMode = 'CHASE', invulnerable = false, godMode = false, radar = null,}) {
     // Hull cells
     const colorClass = lives >= 3 ? 'active-high' : lives === 2 ? 'active-mid' : 'active-low';
     hullCells.forEach((cell, i) => {
@@ -443,6 +442,60 @@ export function createHUD({ onStart, onRestart }) {
     speedSegs.forEach((seg, i) => seg.classList.toggle('on', i < litCount));
 
     camEl.textContent = `CAM: ${cameraMode.toUpperCase()}`;
+
+    // Live Tactical Radar (X/Z top-down, ship at center, -Z is up)
+    if (radar && radar.shipPos) {
+      const ctx = radarCtx;
+      const cx = 46, cy = 46, maxR = 41;
+      const range = 220; // world units visible on scope
+      ctx.clearRect(0, 0, 92, 92);
+
+      // 1. Nearby asteroids (lime blips)
+      if (radar.asteroidsMesh) {
+        const mesh = radar.asteroidsMesh;
+        const arr = mesh.instanceMatrix.array;
+        ctx.fillStyle = '#d4ff00';
+        for (let i = 0; i < mesh.count; i++) {
+          const o = i * 16;
+          // Skip destroyed asteroids (scaled to 0)
+          if (arr[o] * arr[o] + arr[o + 1] * arr[o + 1] + arr[o + 2] * arr[o + 2] < 0.001) continue;
+
+          const dx = arr[o + 12] - radar.shipPos.x;
+          const dz = arr[o + 14] - radar.shipPos.z;
+          const dist = Math.hypot(dx, dz);
+          if (dist > range) continue;
+
+          const px = cx + (dx / range) * maxR;
+          const py = cy + (dz / range) * maxR; // -Z is up
+          ctx.fillRect(px - 1, py - 1, 2.5, 2.5);
+        }
+      }
+
+      // 2. Target planet (orange blip, clamped to rim when far away)
+      if (radar.planetPos) {
+        const dx = radar.planetPos.x - radar.shipPos.x;
+        const dz = radar.planetPos.z - radar.shipPos.z;
+        const dist = Math.hypot(dx, dz) || 1;
+        const clamped = Math.min(dist / range, 1);
+        const px = cx + (dx / dist) * clamped * maxR;
+        const py = cy + (dz / dist) * clamped * maxR;
+
+        ctx.beginPath();
+        ctx.arc(px, py, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#fb923c';
+        ctx.fill();
+      }
+
+      // 3. Ship marker at center
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 3.5);
+      ctx.lineTo(cx - 2.5, cy + 2.5);
+      ctx.lineTo(cx + 2.5, cy + 2.5);
+      ctx.closePath();
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+    }
+    
   }
 
   function showOverlay(type, { score = 0 } = {}) {

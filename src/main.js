@@ -166,14 +166,20 @@ async function start() {
       lives,
       maxLives: 3,
       score,
-      speed: ship.speed ?? ship.state?.speed ?? 60,
+      speed: ship.state.speed,
+      minSpeed: ship.state.minSpeed,
+      maxSpeed: ship.state.maxSpeed,
       distance: distToPlanet - PLANET_RADIUS,
       totalDistance: 2400 - PLANET_RADIUS,
       cameraMode: activeCamLabel,
-      invulnerable: Boolean(ship.isInvulnerable || ship.invulnTimer > 0),
+      invulnerable: ship.state.invulnTimer > 0,
       godMode: godMode.active,
+      radar: {
+        shipPos: ship.root.position,
+        planetPos: planet.mesh.position,
+        asteroidsMesh: asteroids.mesh,
+      },
     });
-
     post.update(rawDt);
     post.render();
   });
