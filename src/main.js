@@ -8,6 +8,7 @@ import { createLaserSystem } from './game/laser.js';
 import { createPlanet } from './scene/planet.js';
 import { setupEnvironment } from './scene/environment.js';
 import { createPostProcessing } from './post/postProcessing.js';
+import { createHUD } from './ui/hud.js';
 
 const scene = new THREE.Scene();
 
@@ -43,14 +44,25 @@ scene.add(asteroids.mesh);
 
 const camController = createCameraController(camera, ship);
 const lasers = createLaserSystem(scene, ship);
+
 let lives = 3;
 let score = 0;
-let gameState = 'playing'; // 'playing' | 'won' | 'gameover'
+let gameState = 'start'; // 'start' | 'playing' | 'won' | 'gameover'
 
 // Target Planet with TSL object-space spherical UV + seam fix (T2, G2)
 const PLANET_RADIUS = 120;
 const planet = createPlanet(PLANET_RADIUS);
 scene.add(planet.mesh);
+
+// Tactical HUD & Overlays (G7, G8)
+const hud = createHUD({
+  onStart: () => {
+    gameState = 'playing';
+  },
+  onRestart: () => {
+    window.location.reload();
+  },
+});
 
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
@@ -76,35 +88,47 @@ async function start() {
     asteroids.update(gameDt);
     planet.update(gameDt);
 
+    const distToPlanet = ship.root.position.distanceTo(planet.mesh.position);
+
     if (gameState === 'playing') {
       if (checkShipAsteroidCollisions(ship, asteroids)) {
         lives = Math.max(0, lives - 1);
-        console.log(`Hit! Lives remaining: ${lives}`);
+        post.triggerHitFlash();
+
         if (lives === 0) {
           gameState = 'gameover';
-          console.log('GAME OVER');
+          hud.showOverlay('gameover', { score });
         }
-        post.triggerHitFlash();
-      
       }
 
       const hits = lasers.update(gameDt, asteroids);
-        if (hits > 0) {
-          score += hits;
-          console.log(`Score: ${score}`);
-        }
+      if (hits > 0) {
+        score += hits * 100;
+      }
 
       // G2: Win when entering 1.5 * radius around the target planet
-      const distToPlanet = ship.root.position.distanceTo(planet.mesh.position);
       if (distToPlanet < PLANET_RADIUS * 1.5) {
         gameState = 'won';
-        console.log('YOU WIN!');
+        hud.showOverlay('win', { score });
       }
     }
 
     camController.update(gameDt);
     sky.update(camera);
-    renderer.render(scene, camera);
+
+    // Update HUD telemetry every frame
+    hud.update({
+      lives,
+      maxLives: 3,
+      score,
+      speed: ship.speed ?? ship.state?.speed ?? 60,
+      distance: distToPlanet - PLANET_RADIUS,
+      totalDistance: 2400 - PLANET_RADIUS,
+      cameraMode: camController.mode ?? 'CHASE',
+      invulnerable: Boolean(ship.isInvulnerable || ship.invulnTimer > 0),
+      godMode: false,
+    });
+
     post.update(rawDt);
     post.render();
   });

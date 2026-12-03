@@ -5,7 +5,7 @@ export function createLaserSystem(scene, ship) {
   const boltGeo = new THREE.CylinderGeometry(0.12, 0.12, 3.6, 8);
   boltGeo.rotateX(Math.PI / 2); // align along Z
   const boltMat = new THREE.MeshBasicMaterial({
-    color: new THREE.Color(0x38bdf8).multiplyScalar(4.0),
+    color: new THREE.Color(0xd4ff00).multiplyScalar(3.5),
     toneMapped: false,
   });
 

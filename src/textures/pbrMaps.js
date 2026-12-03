@@ -122,7 +122,7 @@ export function createShipPBRMaps(size = 512) {
   }
 
   // Single subtle emissive accent line (used on wings, won't overwhelm the hull)
-  eCtx.fillStyle = '#38bdf8';
+  eCtx.fillStyle = '#d4ff00';
   eCtx.fillRect(0, size * 0.5 - 2, size, 3);
 
   return {

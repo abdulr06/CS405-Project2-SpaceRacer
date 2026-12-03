@@ -10,36 +10,37 @@ export function createShip() {
   const shipMaps = createShipPBRMaps(512);
 
   const hullMat = new THREE.MeshStandardMaterial({
+    color: 0x1e2420,
     map: shipMaps.map,
     normalMap: shipMaps.normalMap,
     normalScale: new THREE.Vector2(0.8, 0.8),
     roughnessMap: shipMaps.roughnessMap,
     roughness: 1.0, // Multiplied by roughnessMap
     metalness: 0.75,
-    emissive: new THREE.Color(0x38bdf8),
+    emissive: new THREE.Color(0xd4ff00),
     emissiveMap: shipMaps.emissiveMap,
     emissiveIntensity: 0.9,
   });
   const accentMat = new THREE.MeshStandardMaterial({
-    color: 0x3b82f6,
+    color: 0x1a2614,
     map: shipMaps.map,
     normalMap: shipMaps.normalMap,
     roughnessMap: shipMaps.roughnessMap,
     roughness: 1.0,
     metalness: 0.55,
-    emissive: new THREE.Color(0x0ea5e9),
+    emissive: new THREE.Color(0xd4ff00),
     emissiveMap: shipMaps.emissiveMap,
     emissiveIntensity: 1.2,
   });
   const cockpitMat = new THREE.MeshStandardMaterial({
-    color: 0x38bdf8,
+    color: 0xd4ff00,
     emissive: 0x0c4a6e,
     emissiveIntensity: 0.5,
     metalness: 0.35,
     roughness: 0.12,
   });
   const flameMat = new THREE.MeshBasicMaterial({
-    color: new THREE.Color(0x38bdf8).multiplyScalar(3.5),
+    color: new THREE.Color(0xd4ff00).multiplyScalar(2.2),
     toneMapped: false,
   });
 
