@@ -5,6 +5,7 @@ import { createAsteroids } from './scene/asteroids.js';
 import { createCameraController } from './camera/controller.js';
 import { checkShipAsteroidCollisions } from './game/collision.js';
 import { createLaserSystem } from './game/laser.js';
+import { createPlanet } from './scene/planet.js';
 
 const scene = new THREE.Scene();
 
@@ -44,13 +45,10 @@ let lives = 3;
 let score = 0;
 let gameState = 'playing'; // 'playing' | 'won' | 'gameover'
 
-// Target Planet (G2)
+// Target Planet with TSL object-space spherical UV + seam fix (T2, G2)
 const PLANET_RADIUS = 120;
-const planet = new THREE.Mesh(
-  new THREE.SphereGeometry(PLANET_RADIUS, 48, 32),
-  new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.9 })
-);
-planet.position.set(0, 0, -2400);
+const planet = createPlanet(PLANET_RADIUS);
+scene.add(planet.mesh);
 scene.add(planet);
 
 window.addEventListener('resize', () => {
@@ -73,7 +71,7 @@ async function start() {
 
     ship.update(gameDt);
     asteroids.update(gameDt);
-    planet.rotation.y += 0.12 * gameDt;
+    planet.update(gameDt);
 
     if (gameState === 'playing') {
       if (checkShipAsteroidCollisions(ship, asteroids)) {
@@ -93,7 +91,7 @@ async function start() {
         }
 
       // G2: Win when entering 1.5 * radius around the target planet
-      const distToPlanet = ship.root.position.distanceTo(planet.position);
+      const distToPlanet = ship.root.position.distanceTo(planet.mesh.position);
       if (distToPlanet < PLANET_RADIUS * 1.5) {
         gameState = 'won';
         console.log('YOU WIN!');
