@@ -1,0 +1,3631 @@
+﻿===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\index.html =====
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Space Racer â€” CS405</title>
+    <style>
+      body { margin: 0; overflow: hidden; background: #000; }
+      canvas { display: block; }
+    </style>
+  </head>
+  <body>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\node_modules\.vite\deps\package.json =====
+{
+  "type": "module"
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\node_modules\@oxc-project\types\package.json =====
+{
+  "name": "@oxc-project/types",
+  "version": "0.160.0",
+  "description": "Types for Oxc AST nodes",
+  "keywords": [
+    "AST",
+    "Parser"
+  ],
+  "homepage": "https://oxc.rs",
+  "bugs": "https://github.com/oxc-project/oxc/issues",
+  "license": "MIT",
+  "author": "Boshen and oxc contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oxc-project/oxc.git",
+    "directory": "npm/oxc-types"
+  },
+  "funding": {
+    "url": "https://github.com/sponsors/oxc-project"
+  },
+  "files": [
+    "types.d.ts"
+  ],
+  "type": "module",
+  "types": "types.d.ts"
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\node_modules\@rolldown\binding-win32-x64-msvc\package.json =====
+{
+  "name": "@rolldown/binding-win32-x64-msvc",
+  "version": "1.3.4",
+  "cpu": [
+    "x64"
+  ],
+  "main": "rolldown-binding.win32-x64-msvc.node",
+  "files": [
+    "rolldown-binding.win32-x64-msvc.node"
+  ],
+  "description": "Fast JavaScript/TypeScript bundler in Rust with Rollup-compatible API.",
+  "keywords": [
+    "bundler",
+    "esbuild",
+    "parcel",
+    "rolldown",
+    "rollup",
+    "webpack"
+  ],
+  "homepage": "https://rolldown.rs/",
+  "license": "MIT",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rolldown/rolldown.git",
+    "directory": "packages/rolldown"
+  },
+  "bugs": {
+    "url": "https://github.com/rolldown/rolldown/issues"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "os": [
+    "win32"
+  ]
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\node_modules\@rolldown\pluginutils\package.json =====
+{
+  "name": "@rolldown/pluginutils",
+  "version": "1.1.1",
+  "description": "Plugin utilities for Rolldown",
+  "keywords": [
+    "filter",
+    "plugin",
+    "rolldown"
+  ],
+  "homepage": "https://github.com/rolldown/plugins/tree/main/packages/pluginutils#readme",
+  "bugs": {
+    "url": "https://github.com/rolldown/plugins/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rolldown/plugins.git",
+    "directory": "packages/pluginutils"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./filter": "./dist/filter/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "devDependencies": {
+    "@types/picomatch": "^4.0.3",
+    "picomatch": "^4.0.7",
+    "typescript": "^7.0.2"
+  },
+  "scripts": {
+    "dev": "tsdown --watch",
+    "build": "tsdown",
+    "test": "vitest --project pluginutils",
+    "test:types": "vitest --project pluginutils --typecheck.only"
+  }
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\node_modules\detect-libc\package.json =====
+{
+  "name": "detect-libc",
+  "version": "2.1.2",
+  "description": "Node.js module to detect the C standard library (libc) implementation family and version",
+  "main": "lib/detect-libc.js",
+  "files": [
+    "lib/",
+    "index.d.ts"
+  ],
+  "scripts": {
+    "test": "semistandard && nyc --reporter=text --check-coverage --branches=100 ava test/unit.js",
+    "changelog": "conventional-changelog -i CHANGELOG.md -s",
+    "bench": "node benchmark/detect-libc",
+    "bench:calls": "node benchmark/call-familySync.js && sleep 1 && node benchmark/call-isNonGlibcLinuxSync.js && sleep 1 && node benchmark/call-versionSync.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git://github.com/lovell/detect-libc.git"
+  },
+  "keywords": [
+    "libc",
+    "glibc",
+    "musl"
+  ],
+  "author": "Lovell Fuller <npm@lovell.info>",
+  "contributors": [
+    "Niklas Salmoukas <niklas@salmoukas.com>",
+    "VinÃ­cius LourenÃ§o <vinyygamerlol@gmail.com>"
+  ],
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "ava": "^2.4.0",
+    "benchmark": "^2.1.4",
+    "conventional-changelog-cli": "^5.0.0",
+    "eslint-config-standard": "^13.0.1",
+    "nyc": "^15.1.0",
+    "proxyquire": "^2.1.3",
+    "semistandard": "^14.2.3"
+  },
+  "engines": {
+    "node": ">=8"
+  },
+  "types": "index.d.ts"
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\node_modules\fdir\package.json =====
+{
+  "name": "fdir",
+  "version": "6.5.0",
+  "description": "The fastest directory crawler & globbing alternative to glob, fast-glob, & tiny-glob. Crawls 1m files in < 1s",
+  "main": "./dist/index.cjs",
+  "types": "./dist/index.d.cts",
+  "type": "module",
+  "scripts": {
+    "prepublishOnly": "npm run test && npm run build",
+    "build": "tsdown",
+    "format": "prettier --write src __tests__ benchmarks",
+    "test": "vitest run __tests__/",
+    "test:coverage": "vitest run --coverage __tests__/",
+    "test:watch": "vitest __tests__/",
+    "bench": "ts-node benchmarks/benchmark.js",
+    "bench:glob": "ts-node benchmarks/glob-benchmark.ts",
+    "bench:fdir": "ts-node benchmarks/fdir-benchmark.ts",
+    "release": "./scripts/release.sh"
+  },
+  "engines": {
+    "node": ">=12.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thecodrr/fdir.git"
+  },
+  "keywords": [
+    "util",
+    "os",
+    "sys",
+    "fs",
+    "walk",
+    "crawler",
+    "directory",
+    "files",
+    "io",
+    "tiny-glob",
+    "glob",
+    "fast-glob",
+    "speed",
+    "javascript",
+    "nodejs"
+  ],
+  "author": "thecodrr <thecodrr@protonmail.com>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/thecodrr/fdir/issues"
+  },
+  "homepage": "https://github.com/thecodrr/fdir#readme",
+  "devDependencies": {
+    "@types/glob": "^8.1.0",
+    "@types/mock-fs": "^4.13.4",
+    "@types/node": "^20.9.4",
+    "@types/picomatch": "^4.0.0",
+    "@types/tap": "^15.0.11",
+    "@vitest/coverage-v8": "^0.34.6",
+    "all-files-in-tree": "^1.1.2",
+    "benny": "^3.7.1",
+    "csv-to-markdown-table": "^1.3.1",
+    "expect": "^29.7.0",
+    "fast-glob": "^3.3.2",
+    "fdir1": "npm:fdir@1.2.0",
+    "fdir2": "npm:fdir@2.1.0",
+    "fdir3": "npm:fdir@3.4.2",
+    "fdir4": "npm:fdir@4.1.0",
+    "fdir5": "npm:fdir@5.0.0",
+    "fs-readdir-recursive": "^1.1.0",
+    "get-all-files": "^4.1.0",
+    "glob": "^10.3.10",
+    "klaw-sync": "^6.0.0",
+    "mock-fs": "^5.2.0",
+    "picomatch": "^4.0.2",
+    "prettier": "^3.5.3",
+    "recur-readdir": "0.0.1",
+    "recursive-files": "^1.0.2",
+    "recursive-fs": "^2.1.0",
+    "recursive-readdir": "^2.2.3",
+    "rrdir": "^12.1.0",
+    "systeminformation": "^5.21.17",
+    "tiny-glob": "^0.2.9",
+    "ts-node": "^10.9.1",
+    "tsdown": "^0.12.5",
+    "typescript": "^5.3.2",
+    "vitest": "^0.34.6",
+    "walk-sync": "^3.0.0"
+  },
+  "peerDependencies": {
+    "picomatch": "^3 || ^4"
+  },
+  "peerDependenciesMeta": {
+    "picomatch": {
+      "optional": true
+    }
+  },
+  "module": "./dist/index.mjs",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  }
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\node_modules\lightningcss\package.json =====
+{
+  "name": "lightningcss",
+  "version": "1.33.0",
+  "license": "MPL-2.0",
+  "description": "A CSS parser, transformer, and minifier written in Rust",
+  "main": "node/index.js",
+  "types": "node/index.d.ts",
+  "exports": {
+    "types": "./node/index.d.ts",
+    "import": "./node/index.mjs",
+    "require": "./node/index.js"
+  },
+  "browserslist": "last 2 versions, not dead",
+  "targets": {
+    "main": false,
+    "types": false
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "funding": {
+    "type": "opencollective",
+    "url": "https://opencollective.com/parcel"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/parcel-bundler/lightningcss.git"
+  },
+  "engines": {
+    "node": ">= 12.0.0"
+  },
+  "napi": {
+    "name": "lightningcss"
+  },
+  "files": [
+    "node/*.js",
+    "node/*.mjs",
+    "node/*.d.ts",
+    "node/*.flow"
+  ],
+  "dependencies": {
+    "detect-libc": "^2.0.3"
+  },
+  "devDependencies": {
+    "@babel/parser": "7.21.4",
+    "@babel/traverse": "7.21.4",
+    "@codemirror/lang-css": "^6.0.1",
+    "@codemirror/lang-javascript": "^6.1.2",
+    "@codemirror/lint": "^6.1.0",
+    "@codemirror/theme-one-dark": "^6.1.0",
+    "@mdn/browser-compat-data": "~8.0.7",
+    "@napi-rs/cli": "^2.14.0",
+    "autoprefixer": "^10.5.4",
+    "caniuse-lite": "^1.0.30001806",
+    "codemirror": "^6.0.1",
+    "cssnano": "^7.0.6",
+    "esbuild": "^0.19.8",
+    "flowgen": "^1.21.0",
+    "jest-diff": "^27.4.2",
+    "json-schema-to-typescript": "^11.0.2",
+    "markdown-it-anchor": "^8.6.6",
+    "markdown-it-prism": "^2.3.0",
+    "markdown-it-table-of-contents": "^0.6.0",
+    "napi-wasm": "^1.0.1",
+    "node-fetch": "^3.1.0",
+    "parcel": "^2.8.2",
+    "patch-package": "^6.5.0",
+    "path-browserify": "^1.0.1",
+    "postcss": "^8.3.11",
+    "posthtml-include": "^1.7.4",
+    "posthtml-markdownit": "^1.3.1",
+    "posthtml-prism": "^1.0.4",
+    "process": "^0.11.10",
+    "puppeteer": "^12.0.1",
+    "recast": "^0.22.0",
+    "sharp": "^0.33.5",
+    "typescript": "^5.7.2",
+    "util": "^0.12.4",
+    "uvu": "^0.5.6"
+  },
+  "resolutions": {
+    "lightningcss": "link:."
+  },
+  "scripts": {
+    "prepare": "patch-package",
+    "build": "node scripts/build.js && node scripts/build-flow.js",
+    "build-release": "node scripts/build.js --release && node scripts/build-flow.js",
+    "prepublishOnly": "node scripts/build-flow.js",
+    "wasm:build": "cargo build --target wasm32-unknown-unknown -p lightningcss_node && wasm-opt target/wasm32-unknown-unknown/debug/lightningcss_node.wasm --asyncify --pass-arg=asyncify-imports@env.await_promise_sync -Oz -o wasm/lightningcss_node.wasm && node scripts/build-wasm.js",
+    "wasm:build-release": "cargo build --target wasm32-unknown-unknown -p lightningcss_node --release && wasm-opt target/wasm32-unknown-unknown/release/lightningcss_node.wasm --asyncify --pass-arg=asyncify-imports@env.await_promise_sync -Oz -o wasm/lightningcss_node.wasm && node scripts/build-wasm.js",
+    "website:start": "parcel 'website/*.html' website/playground/index.html",
+    "website:build": "yarn wasm:build-release && parcel build 'website/*.html' website/playground/index.html",
+    "build-ast": "cargo run --example schema --features jsonschema && node scripts/build-ast.js",
+    "tsc": "tsc -p node/tsconfig.json",
+    "test": "uvu node/test"
+  },
+  "optionalDependencies": {
+    "lightningcss-darwin-x64": "1.33.0",
+    "lightningcss-linux-x64-gnu": "1.33.0",
+    "lightningcss-win32-x64-msvc": "1.33.0",
+    "lightningcss-win32-arm64-msvc": "1.33.0",
+    "lightningcss-darwin-arm64": "1.33.0",
+    "lightningcss-linux-arm64-gnu": "1.33.0",
+    "lightningcss-linux-arm-gnueabihf": "1.33.0",
+    "lightningcss-linux-arm64-musl": "1.33.0",
+    "lightningcss-linux-x64-musl": "1.33.0",
+    "lightningcss-freebsd-x64": "1.33.0",
+    "lightningcss-android-arm64": "1.33.0"
+  }
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\node_modules\lightningcss-win32-x64-msvc\package.json =====
+{
+  "name": "lightningcss-win32-x64-msvc",
+  "version": "1.33.0",
+  "license": "MPL-2.0",
+  "description": "A CSS parser, transformer, and minifier written in Rust",
+  "main": "lightningcss.win32-x64-msvc.node",
+  "browserslist": "last 2 versions, not dead",
+  "publishConfig": {
+    "access": "public"
+  },
+  "funding": {
+    "type": "opencollective",
+    "url": "https://opencollective.com/parcel"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/parcel-bundler/lightningcss.git"
+  },
+  "engines": {
+    "node": ">= 12.0.0"
+  },
+  "files": [
+    "lightningcss.win32-x64-msvc.node"
+  ],
+  "resolutions": {
+    "lightningcss": "link:."
+  },
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ]
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\node_modules\nanoid\async\package.json =====
+{
+  "type": "module",
+  "main": "index.cjs",
+  "module": "index.js",
+  "react-native": {
+    "./index.js": "./index.native.js"
+  },
+  "browser": {
+    "./index.js": "./index.browser.js",
+    "./index.cjs": "./index.browser.cjs"
+  }
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\node_modules\nanoid\non-secure\package.json =====
+{
+  "type": "module",
+  "main": "index.cjs",
+  "module": "index.js",
+  "react-native": "index.js"
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\node_modules\nanoid\url-alphabet\package.json =====
+{
+  "type": "module",
+  "main": "index.cjs",
+  "module": "index.js",
+  "react-native": "index.js"
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\node_modules\nanoid\package.json =====
+{
+  "name": "nanoid",
+  "version": "3.3.20",
+  "description": "A tiny (116 bytes), secure URL-friendly unique string ID generator",
+  "keywords": [
+    "uuid",
+    "random",
+    "id",
+    "url"
+  ],
+  "engines": {
+    "node": "^10 || ^12 || ^13.7 || ^14 || >=15.0.1"
+  },
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/ai"
+    }
+  ],
+  "author": "Andrey Sitnik <andrey@sitnik.ru>",
+  "license": "MIT",
+  "repository": "ai/nanoid",
+  "browser": {
+    "./index.js": "./index.browser.js",
+    "./async/index.js": "./async/index.browser.js",
+    "./async/index.cjs": "./async/index.browser.cjs",
+    "./index.cjs": "./index.browser.cjs"
+  },
+  "react-native": "index.js",
+  "bin": "./bin/nanoid.cjs",
+  "sideEffects": false,
+  "types": "./index.d.ts",
+  "type": "module",
+  "main": "index.cjs",
+  "module": "index.js",
+  "exports": {
+    ".": {
+      "react-native": "./index.browser.js",
+      "browser": "./index.browser.js",
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./index.cjs"
+      },
+      "import": {
+        "types": "./index.d.ts",
+        "default": "./index.js"
+      },
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json",
+    "./async/package.json": "./async/package.json",
+    "./async": {
+      "browser": "./async/index.browser.js",
+      "require": {
+        "types": "./async/index.d.cts",
+        "default": "./async/index.cjs"
+      },
+      "import": {
+        "types": "./async/index.d.ts",
+        "default": "./async/index.js"
+      },
+      "default": "./async/index.js"
+    },
+    "./non-secure/package.json": "./non-secure/package.json",
+    "./non-secure": {
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./non-secure/index.cjs"
+      },
+      "import": {
+        "types": "./index.d.ts",
+        "default": "./non-secure/index.js"
+      },
+      "default": "./non-secure/index.js"
+    },
+    "./url-alphabet/package.json": "./url-alphabet/package.json",
+    "./url-alphabet": {
+      "require": {
+        "types": "./index.d.cts",
+        "default": "./url-alphabet/index.cjs"
+      },
+      "import": {
+        "types": "./index.d.ts",
+        "default": "./url-alphabet/index.js"
+      },
+      "default": "./url-alphabet/index.js"
+    }
+  }
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\node_modules\napi-windows-process-start-time\package.json =====
+{
+  "name": "napi-windows-process-start-time",
+  "version": "0.1.0",
+  "description": "Tiny native addon for Windows process creation times",
+  "keywords": [
+    "napi",
+    "node-api",
+    "process",
+    "start-time",
+    "windows"
+  ],
+  "homepage": "https://github.com/sapphi-red/napi-windows-process-start-time#readme",
+  "bugs": {
+    "url": "https://github.com/sapphi-red/napi-windows-process-start-time/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sapphi-red/napi-windows-process-start-time.git"
+  },
+  "files": [
+    "dist/index.js",
+    "dist/index.d.ts",
+    "native/*.node"
+  ],
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
+  "type": "module",
+  "exports": "./dist/index.js",
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "oxfmt": "^0.76.0",
+    "oxlint": "^1.91.0",
+    "oxlint-tsgolint": "^7.0.2006",
+    "pkg-pr-new": "0.0.93",
+    "tsdown": "^0.21.10",
+    "typescript": "^6.0.3",
+    "vitest": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "build:js": "tsdown --on-success \"\"",
+    "typecheck": "pnpm run lint",
+    "test": "pnpm run build && vitest run",
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "check": "pnpm run format:check && pnpm run lint && cargo fmt --check && cargo clippy --lib --locked -- -D warnings"
+  }
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\node_modules\picocolors\package.json =====
+{
+  "name": "picocolors",
+  "version": "1.1.1",
+  "main": "./picocolors.js",
+  "types": "./picocolors.d.ts",
+  "browser": {
+    "./picocolors.js": "./picocolors.browser.js"
+  },
+  "sideEffects": false,
+  "description": "The tiniest and the fastest library for terminal output formatting with ANSI colors",
+  "files": [
+    "picocolors.*",
+    "types.d.ts"
+  ],
+  "keywords": [
+    "terminal",
+    "colors",
+    "formatting",
+    "cli",
+    "console"
+  ],
+  "author": "Alexey Raspopov",
+  "repository": "alexeyraspopov/picocolors",
+  "license": "ISC"
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\node_modules\picomatch\package.json =====
+{
+  "name": "picomatch",
+  "description": "Blazing fast and accurate glob matcher written in JavaScript, with no dependencies and full support for standard and extended Bash glob features, including braces, extglobs, POSIX brackets, and regular expressions.",
+  "version": "4.0.7",
+  "homepage": "https://github.com/micromatch/picomatch",
+  "author": "Jon Schlinkert (https://github.com/jonschlinkert)",
+  "funding": "https://github.com/sponsors/jonschlinkert",
+  "repository": "micromatch/picomatch",
+  "bugs": {
+    "url": "https://github.com/micromatch/picomatch/issues"
+  },
+  "license": "MIT",
+  "files": [
+    "index.js",
+    "posix.js",
+    "lib"
+  ],
+  "sideEffects": false,
+  "main": "index.js",
+  "engines": {
+    "node": ">=12"
+  },
+  "scripts": {
+    "lint": "eslint --cache --cache-location node_modules/.cache/.eslintcache --report-unused-disable-directives --ignore-path .gitignore .",
+    "mocha": "mocha --reporter dot",
+    "test": "npm run lint && npm run mocha",
+    "test:ci": "npm run test:cover",
+    "test:cover": "nyc npm run mocha"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "fill-range": "^7.0.1",
+    "gulp-format-md": "^2.0.0",
+    "mocha": "^10.4.0",
+    "nyc": "^15.1.0"
+  },
+  "keywords": [
+    "glob",
+    "match",
+    "picomatch"
+  ],
+  "nyc": {
+    "reporter": [
+      "html",
+      "lcov",
+      "text-summary",
+      "cobertura"
+    ]
+  },
+  "verb": {
+    "toc": {
+      "render": true,
+      "method": "preWrite",
+      "maxdepth": 3
+    },
+    "layout": "empty",
+    "tasks": [
+      "readme"
+    ],
+    "plugins": [
+      "gulp-format-md"
+    ],
+    "lint": {
+      "reflinks": true
+    },
+    "related": {
+      "list": [
+        "braces",
+        "micromatch"
+      ]
+    },
+    "reflinks": [
+      "braces",
+      "expand-brackets",
+      "extglob",
+      "fill-range",
+      "micromatch",
+      "minimatch",
+      "nanomatch",
+      "picomatch"
+    ]
+  }
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\node_modules\postcss\package.json =====
+{
+  "name": "postcss",
+  "version": "8.5.34",
+  "description": "Tool for transforming styles with JS plugins",
+  "keywords": [
+    "css",
+    "manipulation",
+    "parser",
+    "postcss",
+    "preprocessor",
+    "rework",
+    "source map",
+    "transform",
+    "transpiler"
+  ],
+  "homepage": "https://postcss.org/",
+  "bugs": {
+    "url": "https://github.com/postcss/postcss/issues"
+  },
+  "license": "MIT",
+  "author": "Andrey Sitnik <andrey@sitnik.es>",
+  "repository": "postcss/postcss",
+  "funding": [
+    {
+      "type": "opencollective",
+      "url": "https://opencollective.com/postcss/"
+    },
+    {
+      "type": "tidelift",
+      "url": "https://tidelift.com/funding/github/npm/postcss"
+    },
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/ai"
+    }
+  ],
+  "main": "./lib/postcss.js",
+  "browser": {
+    "./lib/terminal-highlight": false,
+    "source-map-js": false,
+    "path": false,
+    "url": false,
+    "fs": false
+  },
+  "types": "./lib/postcss.d.ts",
+  "exports": {
+    ".": {
+      "import": "./lib/postcss.mjs",
+      "require": "./lib/postcss.js"
+    },
+    "./lib/at-rule": "./lib/at-rule.js",
+    "./lib/comment": "./lib/comment.js",
+    "./lib/container": "./lib/container.js",
+    "./lib/css-syntax-error": "./lib/css-syntax-error.js",
+    "./lib/declaration": "./lib/declaration.js",
+    "./lib/fromJSON": "./lib/fromJSON.js",
+    "./lib/input": "./lib/input.js",
+    "./lib/lazy-result": "./lib/lazy-result.js",
+    "./lib/no-work-result": "./lib/no-work-result.js",
+    "./lib/list": "./lib/list.js",
+    "./lib/map-generator": "./lib/map-generator.js",
+    "./lib/node": "./lib/node.js",
+    "./lib/parse": "./lib/parse.js",
+    "./lib/parser": "./lib/parser.js",
+    "./lib/postcss": "./lib/postcss.js",
+    "./lib/previous-map": "./lib/previous-map.js",
+    "./lib/processor": "./lib/processor.js",
+    "./lib/result": "./lib/result.js",
+    "./lib/root": "./lib/root.js",
+    "./lib/rule": "./lib/rule.js",
+    "./lib/stringifier": "./lib/stringifier.js",
+    "./lib/stringify": "./lib/stringify.js",
+    "./lib/symbols": "./lib/symbols.js",
+    "./lib/terminal-highlight": "./lib/terminal-highlight.js",
+    "./lib/tokenize": "./lib/tokenize.js",
+    "./lib/warn-once": "./lib/warn-once.js",
+    "./lib/warning": "./lib/warning.js",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "nanoid": "^3.3.20",
+    "picocolors": "^1.1.1",
+    "source-map-js": "^1.2.4"
+  },
+  "engines": {
+    "node": "^10 || ^12 || >=14"
+  }
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\node_modules\rolldown\package.json =====
+{
+  "name": "rolldown",
+  "version": "1.3.4",
+  "description": "Fast JavaScript/TypeScript bundler in Rust with Rollup-compatible API.",
+  "keywords": [
+    "bundler",
+    "esbuild",
+    "parcel",
+    "rolldown",
+    "rollup",
+    "webpack"
+  ],
+  "homepage": "https://rolldown.rs/",
+  "bugs": {
+    "url": "https://github.com/rolldown/rolldown/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rolldown/rolldown.git",
+    "directory": "packages/rolldown"
+  },
+  "bin": {
+    "rolldown": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin",
+    "cli",
+    "dist",
+    "LICENSE",
+    "THIRD-PARTY-LICENSE",
+    "!dist/*.node"
+  ],
+  "type": "module",
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./config": "./dist/config.mjs",
+    "./experimental": "./dist/experimental-index.mjs",
+    "./experimental/runtime-types": {
+      "types": "./dist/experimental-runtime-types.d.ts"
+    },
+    "./experimental/runtime": {
+      "types": "./dist/experimental-runtime.d.ts",
+      "default": "./dist/experimental-runtime.mjs"
+    },
+    "./filter": "./dist/filter-index.mjs",
+    "./getLogFilter": "./dist/get-log-filter.mjs",
+    "./parseAst": "./dist/parse-ast-index.mjs",
+    "./package.json": "./package.json",
+    "./plugins": "./dist/plugins-index.mjs",
+    "./utils": "./dist/utils-index.mjs"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "dependencies": {
+    "@oxc-project/types": "=0.160.0",
+    "@rolldown/pluginutils": "^1.0.0"
+  },
+  "devDependencies": {
+    "@emnapi/core": "2.0.0-beta.2",
+    "@emnapi/runtime": "2.0.0-beta.2",
+    "@napi-rs/cli": "^3.10.8",
+    "@napi-rs/wasm-runtime": "1.2.6",
+    "@oxc-node/cli": "^0.1.0",
+    "@rolldown/notify": "0.2.0",
+    "cac": "^7.1.0",
+    "consola": "^3.4.2",
+    "emnapi": "2.0.0-beta.2",
+    "execa": "^9.2.0",
+    "fresh-import": "^0.2.1",
+    "glob": "^14.0.0",
+    "oxc-parser": "=0.160.0",
+    "pathe": "^2.0.3",
+    "remeda": "^2.60.0",
+    "rolldown": "1.3.4",
+    "rolldown-plugin-dts": "^0.30.0",
+    "rollup": "^4.63.0",
+    "signal-exit": "4.1.0",
+    "source-map": "0.8.0",
+    "typescript": "^6.0.0",
+    "valibot": "1.5.0"
+  },
+  "napi": {
+    "binaryName": "rolldown-binding",
+    "dtsHeader": "type MaybePromise<T> = T | Promise<T>\ntype Nullable<T> = T | null | undefined\ntype VoidNullable<T = void> = T | null | undefined | void\nexport type BindingStringOrRegex = string | RegExp\nexport type BindingResult<T> = { errors: BindingError[], isBindingErrors: boolean } | T\n\n",
+    "packageName": "@rolldown/binding",
+    "targets": [
+      "aarch64-apple-darwin",
+      "aarch64-linux-android",
+      "aarch64-pc-windows-msvc",
+      "aarch64-unknown-linux-gnu",
+      "aarch64-unknown-linux-musl",
+      "aarch64-unknown-linux-ohos",
+      "armv7-linux-androideabi",
+      "armv7-unknown-linux-gnueabihf",
+      "powerpc64le-unknown-linux-gnu",
+      "s390x-unknown-linux-gnu",
+      "wasm32-wasip1-threads",
+      "x86_64-apple-darwin",
+      "x86_64-pc-windows-msvc",
+      "x86_64-unknown-freebsd",
+      "x86_64-unknown-linux-gnu",
+      "x86_64-unknown-linux-musl"
+    ],
+    "wasm": {
+      "initialMemory": 16384,
+      "browser": {
+        "fs": true,
+        "asyncInit": true,
+        "errorEvent": true
+      }
+    }
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "optionalDependencies": {
+    "@rolldown/binding-darwin-arm64": "1.3.4",
+    "@rolldown/binding-android-arm64": "1.3.4",
+    "@rolldown/binding-win32-arm64-msvc": "1.3.4",
+    "@rolldown/binding-linux-arm64-gnu": "1.3.4",
+    "@rolldown/binding-linux-arm64-musl": "1.3.4",
+    "@rolldown/binding-openharmony-arm64": "1.3.4",
+    "@rolldown/binding-android-arm-eabi": "1.3.4",
+    "@rolldown/binding-linux-arm-gnueabihf": "1.3.4",
+    "@rolldown/binding-linux-ppc64-gnu": "1.3.4",
+    "@rolldown/binding-linux-s390x-gnu": "1.3.4",
+    "@rolldown/binding-wasm32-wasi": "1.3.4",
+    "@rolldown/binding-darwin-x64": "1.3.4",
+    "@rolldown/binding-win32-x64-msvc": "1.3.4",
+    "@rolldown/binding-freebsd-x64": "1.3.4",
+    "@rolldown/binding-linux-x64-gnu": "1.3.4",
+    "@rolldown/binding-linux-x64-musl": "1.3.4"
+  },
+  "scripts": {
+    "# Scrips for binding #": "_",
+    "artifacts": "napi artifacts --cwd ./src --package-json-path ../package.json -o=../artifacts --npm-dir ../npm",
+    "build-binding": "oxnode ./build-binding.ts",
+    "build-binding:release": "pnpm build-binding --release",
+    "build-binding:profile": "pnpm build-binding --profile profile --features chrome-tracing",
+    "build-binding:wasi": "pnpm build-binding --target wasm32-wasip1-threads",
+    "build-binding:wasi:release": "pnpm build-binding --profile release-wasi --target wasm32-wasip1-threads",
+    "# Scrips for node #": "_",
+    "build-node": "node --enable-source-maps --import @oxc-node/core/register -C dev ./build.ts",
+    "build-types-check": "tsc -p ./tsconfig.check.json",
+    "build-js-glue": "pnpm run --sequential '/^build-(node|types-check)$/'",
+    "build-native:debug": "pnpm run --sequential '/^build-(binding|js-glue)$/'",
+    "build-native:release": "pnpm run --sequential '/^build-(binding:release|js-glue)$/'",
+    "build-native:profile": "pnpm run build-binding:profile && pnpm run build-js-glue",
+    "build-native:memory-profile": "pnpm run build-binding:profile --features default_global_allocator && pnpm run build-js-glue",
+    "build-wasi:debug": "TARGET='rolldown-wasi' pnpm run --sequential '/^build-(binding|binding:wasi|node)$/'",
+    "build-wasi:release": "TARGET='rolldown-wasi' pnpm run --sequential '/^build-(binding|binding:wasi:release|node)$/'",
+    "build-browser-pkg:debug": "TARGET='browser' pnpm run --sequential '/^build-(binding:wasi|node)$/'",
+    "build-browser-pkg:release": "TARGET='browser' pnpm run --sequential '/^build-(binding:wasi:release|node)$/'",
+    "# Scrips for docs #": "_",
+    "publint": "publint ."
+  }
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\node_modules\source-map-js\package.json =====
+{
+  "name": "source-map-js",
+  "description": "Generates and consumes source maps",
+  "version": "1.2.4",
+  "homepage": "https://github.com/7rulnik/source-map-js",
+  "author": "Valentin 7rulnik Semirulnik <v7rulnik@gmail.com>",
+  "contributors": [
+    "Nick Fitzgerald <nfitzgerald@mozilla.com>",
+    "Tobias Koppers <tobias.koppers@googlemail.com>",
+    "Duncan Beevers <duncan@dweebd.com>",
+    "Stephen Crane <scrane@mozilla.com>",
+    "Ryan Seddon <seddon.ryan@gmail.com>",
+    "Miles Elam <miles.elam@deem.com>",
+    "Mihai Bazon <mihai.bazon@gmail.com>",
+    "Michael Ficarra <github.public.email@michael.ficarra.me>",
+    "Todd Wolfson <todd@twolfson.com>",
+    "Alexander Solovyov <alexander@solovyov.net>",
+    "Felix Gnass <fgnass@gmail.com>",
+    "Conrad Irwin <conrad.irwin@gmail.com>",
+    "usrbincc <usrbincc@yahoo.com>",
+    "David Glasser <glasser@davidglasser.net>",
+    "Chase Douglas <chase@newrelic.com>",
+    "Evan Wallace <evan.exe@gmail.com>",
+    "Heather Arthur <fayearthur@gmail.com>",
+    "Hugh Kennedy <hughskennedy@gmail.com>",
+    "David Glasser <glasser@davidglasser.net>",
+    "Simon Lydell <simon.lydell@gmail.com>",
+    "Jmeas Smith <jellyes2@gmail.com>",
+    "Michael Z Goddard <mzgoddard@gmail.com>",
+    "azu <azu@users.noreply.github.com>",
+    "John Gozde <john@gozde.ca>",
+    "Adam Kirkton <akirkton@truefitinnovation.com>",
+    "Chris Montgomery <christopher.montgomery@dowjones.com>",
+    "J. Ryan Stinnett <jryans@gmail.com>",
+    "Jack Herrington <jherrington@walmartlabs.com>",
+    "Chris Truter <jeffpalentine@gmail.com>",
+    "Daniel Espeset <daniel@danielespeset.com>",
+    "Jamie Wong <jamie.lf.wong@gmail.com>",
+    "Eddy BruÃ«l <ejpbruel@mozilla.com>",
+    "Hawken Rives <hawkrives@gmail.com>",
+    "Gilad Peleg <giladp007@gmail.com>",
+    "djchie <djchie.dev@gmail.com>",
+    "Gary Ye <garysye@gmail.com>",
+    "Nicolas LaleveÌe <nicolas.lalevee@hibnet.org>"
+  ],
+  "repository": "7rulnik/source-map-js",
+  "main": "./source-map.js",
+  "files": [
+    "source-map.js",
+    "source-map.d.ts",
+    "lib/"
+  ],
+  "engines": {
+    "node": ">=6.0.0"
+  },
+  "license": "BSD-3-Clause",
+  "scripts": {
+    "test": "node --test --test-reporter=spec 'test/test-*.js'",
+    "test:coverage": "node --experimental-config-file=node.config.json --test --test-reporter=spec --experimental-test-coverage 'test/test-*.js'",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "toc": "doctoc --title '## Table of Contents' README.md && prettier --write README.md"
+  },
+  "devDependencies": {
+    "clean-publish": "^3.1.0",
+    "doctoc": "^0.15.0",
+    "prettier": "3.10.1"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "trailingComma": "es5"
+  },
+  "clean-publish": {
+    "cleanDocs": true
+  },
+  "typings": "source-map.d.ts",
+  "packageManager": "pnpm@12.21.0"
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\node_modules\three\package.json =====
+{
+  "name": "three",
+  "version": "0.187.0",
+  "description": "JavaScript 3D library",
+  "type": "module",
+  "main": "./build/three.cjs",
+  "module": "./build/three.module.js",
+  "exports": {
+    ".": {
+      "import": "./build/three.module.js",
+      "require": "./build/three.cjs"
+    },
+    "./examples/fonts/*": "./examples/fonts/*",
+    "./examples/jsm/*": "./examples/jsm/*",
+    "./addons": "./examples/jsm/Addons.js",
+    "./addons/*": "./examples/jsm/*",
+    "./src/*": "./src/*",
+    "./webgpu": "./build/three.webgpu.js",
+    "./tsl": "./build/three.tsl.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mrdoob/three.js"
+  },
+  "sideEffects": [
+    "./src/nodes/**/*"
+  ],
+  "files": [
+    "build",
+    "examples/jsm",
+    "LICENSE",
+    "package.json",
+    "README.md",
+    "src"
+  ],
+  "directories": {
+    "doc": "docs",
+    "example": "examples",
+    "test": "test"
+  },
+  "browserslist": [
+    "> 1%, not dead, not ie 11, not op_mini all"
+  ],
+  "scripts": {
+    "start": "npm run dev",
+    "test": "npm run lint && npm run test-unit && npm run test-unit-addons",
+    "build": "rollup -c utils/build/rollup.config.js",
+    "build-docs": "jsdoc -c utils/docs/jsdoc.config.json && npm run build-llms",
+    "build-llms": "node utils/llms/build.js",
+    "dev": "node utils/build/dev.js && node utils/server.js -p 8080",
+    "preview": "node utils/build/preview.js",
+    "lint-core": "eslint src",
+    "lint-addons": "eslint examples/jsm",
+    "lint-examples": "eslint examples",
+    "lint-editor": "eslint editor",
+    "lint-manual": "eslint manual",
+    "lint-test": "eslint test",
+    "lint-utils": "eslint utils",
+    "lint-tsl": "eslint tsl",
+    "lint": "npm run lint-core",
+    "lint-fix": "npm run lint-core -- --fix && npm run lint-addons -- --fix && npm run lint-examples -- --fix && npm run lint-editor -- --fix && npm run lint-manual -- --fix && npm run lint-test -- --fix && npm run lint-utils -- --fix && npm run lint-tsl -- --fix",
+    "test-unit": "node test/unit/puppeteer.unit.js --testPage=UnitTests.html --mode=headless",
+    "benchmark-node-material-instance": "node test/benchmarks/node-material-instance.js",
+    "test-unit-headful": "node test/unit/puppeteer.unit.js --testPage=UnitTests.html --mode=headful",
+    "test-unit-addons": "node test/unit/puppeteer.unit.js --testPage=UnitTestsAddons.html --mode=headless",
+    "test-unit-addons-headful": "node test/unit/puppeteer.unit.js --testPage=UnitTestsAddons.html --mode=headful",
+    "test-e2e": "node test/e2e/puppeteer.js",
+    "test-e2e-cov": "node test/e2e/check-coverage.js",
+    "test-e2e-webgpu": "node test/e2e/puppeteer.js --webgpu",
+    "test-treeshake": "rollup -c test/rollup.treeshake.config.js",
+    "make-screenshot": "node test/e2e/puppeteer.js --make",
+    "make-tsl-reference": "node test/unit/tsl/make.js"
+  },
+  "keywords": [
+    "three",
+    "three.js",
+    "javascript",
+    "3d",
+    "virtual-reality",
+    "augmented-reality",
+    "webgl",
+    "webgl2",
+    "webaudio",
+    "webgpu",
+    "webxr",
+    "canvas",
+    "svg",
+    "html5"
+  ],
+  "author": "mrdoob",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/mrdoob/three.js/issues"
+  },
+  "homepage": "https://threejs.org/",
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@rollup/plugin-node-resolve": "^16.0.0",
+    "@rollup/plugin-terser": "^1.0.0",
+    "eslint": "^10.8.0",
+    "eslint-config-mdcs": "^5.0.0",
+    "eslint-plugin-compat": "^7.0.0",
+    "eslint-plugin-html": "^8.1.3",
+    "eslint-plugin-jsdoc": "^65.0.0",
+    "globals": "^17.0.0",
+    "jpeg-js": "^0.4.4",
+    "jsdoc": "^4.0.5",
+    "magic-string": "^1.0.0",
+    "pngjs": "^7.0.0",
+    "puppeteer": "^25.0.0",
+    "rollup": "^4.6.0",
+    "turndown": "^7.2.2"
+  },
+  "allowScripts": {
+    "puppeteer": true,
+    "fsevents": true
+  }
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\node_modules\tinyglobby\package.json =====
+{
+  "name": "tinyglobby",
+  "version": "0.2.17",
+  "description": "A fast and minimal alternative to globby and fast-glob",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "author": "Superchupu",
+  "license": "MIT",
+  "keywords": [
+    "glob",
+    "patterns",
+    "tiny",
+    "fast"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SuperchupuDev/tinyglobby.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SuperchupuDev/tinyglobby/issues"
+  },
+  "homepage": "https://superchupu.dev/tinyglobby",
+  "funding": {
+    "url": "https://github.com/sponsors/SuperchupuDev"
+  },
+  "dependencies": {
+    "fdir": "^6.5.0",
+    "picomatch": "^4.0.4"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.16",
+    "@types/node": "^25.9.1",
+    "@types/picomatch": "^4.0.3",
+    "fast-glob": "^3.3.3",
+    "fs-fixture": "^2.14.0",
+    "glob": "^13.0.6",
+    "tinybench": "^6.0.2",
+    "tsdown": "^0.22.1",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=12.0.0"
+  },
+  "scripts": {
+    "bench": "node benchmark/bench.ts",
+    "bench:setup": "node benchmark/setup.ts",
+    "build": "tsdown",
+    "check": "biome check",
+    "check:fix": "biome check --write --unsafe",
+    "format": "biome format --write",
+    "lint": "biome lint",
+    "test": "node --test \"test/**/*.ts\"",
+    "test:coverage": "node --test --experimental-test-coverage \"test/**/*.ts\"",
+    "test:only": "node --test --test-only \"test/**/*.ts\"",
+    "typecheck": "tsc --noEmit"
+  }
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\node_modules\vite\package.json =====
+{
+  "name": "vite",
+  "version": "8.4.0",
+  "description": "Native-ESM powered web dev build tool",
+  "keywords": [
+    "build-tool",
+    "dev-server",
+    "framework",
+    "frontend",
+    "hmr",
+    "vite"
+  ],
+  "homepage": "https://vite.dev",
+  "bugs": {
+    "url": "https://github.com/vitejs/vite/issues"
+  },
+  "license": "MIT",
+  "author": "Evan You",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vitejs/vite.git",
+    "directory": "packages/vite"
+  },
+  "funding": "https://github.com/vitejs/vite?sponsor=1",
+  "bin": {
+    "vite": "bin/vite.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "misc/**/*.js",
+    "client.d.ts",
+    "types"
+  ],
+  "type": "module",
+  "imports": {
+    "#module-sync-enabled": {
+      "module-sync": "./misc/true.js",
+      "default": "./misc/false.js"
+    },
+    "#types/*": "./types/*.d.ts",
+    "#dep-types/*": "./src/types/*.d.ts"
+  },
+  "exports": {
+    ".": "./dist/node/index.js",
+    "./client": {
+      "types": "./client.d.ts"
+    },
+    "./module-runner": "./dist/node/module-runner.js",
+    "./internal": "./dist/node/internal.js",
+    "./dist/client/*": "./dist/client/*",
+    "./types/*": {
+      "types": "./types/*"
+    },
+    "./types/internal/*": null,
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "lightningcss": "^1.33.0",
+    "picomatch": "^4.0.7",
+    "postcss": "^8.5.33",
+    "rolldown": "~1.3.2",
+    "tinyglobby": "^0.2.17"
+  },
+  "devDependencies": {
+    "@babel/parser": "^7.29.15",
+    "@jridgewell/remapping": "^2.3.5",
+    "@jridgewell/sourcemap-codec": "^1.6.0",
+    "@jridgewell/trace-mapping": "^0.3.31",
+    "@polka/compression": "^1.0.0-next.25",
+    "@rollup/plugin-alias": "^6.0.1",
+    "@rollup/plugin-dynamic-import-vars": "2.1.4",
+    "@rollup/pluginutils": "^5.5.1",
+    "@types/escape-html": "^1.0.4",
+    "@types/pnpapi": "^0.0.5",
+    "@vitejs/devtools": "^0.8.3",
+    "@vitest/utils": "^4.1.12",
+    "@voidzero-dev/vite-task-client": "^0.2.0",
+    "artichokie": "^0.4.5",
+    "baseline-browser-mapping": "^2.11.39",
+    "cac": "^7.1.1",
+    "chokidar": "^3.6.0",
+    "connect": "^3.7.0",
+    "convert-source-map": "^2.0.0",
+    "cors": "^2.8.6",
+    "dotenv-expand": "^13.0.0",
+    "es-module-lexer": "^3.0.5",
+    "esbuild": "^0.28.2",
+    "escape-html": "^1.0.3",
+    "estree-walker": "^3.0.3",
+    "etag": "^1.8.1",
+    "fresh-import": "^0.2.1",
+    "host-validation-middleware": "^0.1.4",
+    "http-proxy-3": "^1.23.3",
+    "launch-editor-middleware": "^2.14.2",
+    "magic-string": "^1.4.5",
+    "mlly": "^1.8.2",
+    "mrmime": "^2.0.1",
+    "nanoid": "^5.1.16",
+    "obug": "^1.0.2",
+    "open": "^10.2.0",
+    "parse5": "^8.1.1",
+    "pathe": "^2.0.3",
+    "periscopic": "^4.0.3",
+    "picocolors": "^1.1.1",
+    "postcss-import": "^16.2.0",
+    "postcss-load-config": "^6.0.1",
+    "postcss-modules": "^9.1.3",
+    "premove": "^4.0.0",
+    "resolve.exports": "^2.0.4",
+    "rolldown-plugin-dts": "^0.30.2",
+    "rollup": "^4.59.0",
+    "rollup-plugin-license": "^3.7.2",
+    "sass": "^1.108.2",
+    "sass-embedded": "^1.108.2",
+    "sirv": "^3.0.2",
+    "std-env": "^4.3.0",
+    "strip-literal": "^4.0.0",
+    "terser": "^5.51.4",
+    "tinyexec": "^1.3.1",
+    "ufo": "^1.6.4",
+    "ws": "^8.23.0"
+  },
+  "peerDependencies": {
+    "@types/node": "^20.19.0 || >=22.12.0",
+    "@vitejs/devtools": "^0.7.1 || ^0.8.0",
+    "esbuild": "^0.27.0 || ^0.28.0",
+    "jiti": ">=1.21.0",
+    "less": "^4.0.0",
+    "sass": "^1.70.0",
+    "sass-embedded": "^1.70.0",
+    "stylus": ">=0.54.8",
+    "sugarss": "^5.0.0",
+    "terser": "^5.16.0",
+    "tsx": "^4.8.1",
+    "yaml": "^2.4.2"
+  },
+  "peerDependenciesMeta": {
+    "@types/node": {
+      "optional": true
+    },
+    "@vitejs/devtools": {
+      "optional": true
+    },
+    "esbuild": {
+      "optional": true
+    },
+    "jiti": {
+      "optional": true
+    },
+    "sass": {
+      "optional": true
+    },
+    "sass-embedded": {
+      "optional": true
+    },
+    "stylus": {
+      "optional": true
+    },
+    "less": {
+      "optional": true
+    },
+    "sugarss": {
+      "optional": true
+    },
+    "terser": {
+      "optional": true
+    },
+    "tsx": {
+      "optional": true
+    },
+    "yaml": {
+      "optional": true
+    }
+  },
+  "optionalDependencies": {
+    "fsevents": "~2.3.3",
+    "napi-windows-process-start-time": "^0.1.0"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "//": "READ CONTRIBUTING.md to understand what to put under deps vs. devDeps!",
+  "scripts": {
+    "dev": "premove dist && pnpm build-bundle -w",
+    "build": "premove dist && pnpm build-bundle && pnpm build-types",
+    "build-bundle": "rolldown --config rolldown.config.ts",
+    "build-types": "pnpm build-types-roll && pnpm build-types-check",
+    "build-types-roll": "rolldown --config rolldown.dts.config.ts",
+    "build-types-check": "tsc --project tsconfig.check.json",
+    "typecheck": "tsc && tsc -p src/node && tsc -p src/client && tsc -p src/module-runner && tsc -p src/shared && tsc -p src/node/__tests_dts__ && tsc -p src/module-runner/__tests_dts__",
+    "lint": "oxlint src",
+    "format": "oxfmt",
+    "generate-target": "tsx scripts/generateTarget.ts"
+  }
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\package.json =====
+{
+  "name": "cs405-project2-spaceracer",
+  "version": "1.0.0",
+  "description": "",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  }
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\src\main.js =====
+import * as THREE from 'three/webgpu';
+import { createShip } from './scene/ship.js';
+import { createSky } from './scene/sky.js';
+import { createAsteroids } from './scene/asteroids.js';
+import { createCameraController } from './camera/controller.js';
+import { createGodMode } from './camera/godMode.js';
+import { createIntroCamera } from './camera/intro.js';
+import { checkShipAsteroidCollisions } from './game/collision.js';
+import { createLaserSystem } from './game/laser.js';
+import { createPlanet } from './scene/planet.js';
+import { setupEnvironment } from './scene/environment.js';
+import { createPostProcessing } from './post/postProcessing.js';
+import { createHUD } from './ui/hud.js';
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+  60,
+  window.innerWidth / window.innerHeight,
+  0.5,
+  6000
+);
+
+const renderer = new THREE.WebGPURenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.appendChild(renderer.domElement);
+
+// Star light source (S3)
+const starLight = new THREE.DirectionalLight(0xffffff, 3.0);
+starLight.position.set(150, 90, 60);
+scene.add(starLight);
+scene.add(new THREE.AmbientLight(0x1a1f2e, 0.35));
+
+// 3-level Ship Scene Graph (S1, G1)
+const ship = createShip();
+scene.add(ship.root);
+
+// Sky sphere (T3) & Instanced Asteroid Field (G3, 3.3)
+const sky = createSky();
+scene.add(sky.mesh);
+
+const asteroids = createAsteroids(180);
+scene.add(asteroids.mesh);
+
+// Target Planet with TSL object-space spherical UV + seam fix (T2, G2)
+const PLANET_RADIUS = 120;
+const planet = createPlanet(PLANET_RADIUS);
+scene.add(planet.mesh);
+
+// Cameras (S2, S4)
+const camController = createCameraController(camera, ship);
+const godMode = createGodMode(camera, renderer.domElement);
+const introCam = createIntroCamera(camera, ship);
+
+const lasers = createLaserSystem(scene, ship);
+
+let lives = 3;
+let score = 0;
+let gameState = 'start'; // 'start' | 'intro' | 'playing' | 'won' | 'gameover'
+
+// Tactical HUD & Overlays (G7, G8)
+const hud = createHUD({
+  onStart: () => {
+    introCam.reset();
+    gameState = 'intro';
+  },
+  onRestart: () => {
+    window.location.reload();
+  },
+});
+
+// God Mode toggle (G) + quick inspection focus (1: Ship, 2: Planet)
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'KeyG' && (gameState === 'playing' || gameState === 'intro')) {
+    if (godMode.active) {
+      godMode.exit();
+    } else {
+      godMode.enter(ship.root.position);
+    }
+  }
+  if (godMode.active) {
+    if (e.code === 'Digit1') {
+      godMode.focusOn(ship.root.position, new THREE.Vector3(14, 6, 14));
+    } else if (e.code === 'Digit2') {
+      godMode.focusOn(planet.mesh.position, new THREE.Vector3(0, 60, 280));
+    }
+  }
+});
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+let lastTime = performance.now();
+
+async function start() {
+  await renderer.init();
+  setupEnvironment(renderer, scene);
+  const post = createPostProcessing(renderer, scene, camera);
+
+  renderer.setAnimationLoop((now) => {
+    const rawDt = Math.min((now - lastTime) / 1000, 0.1);
+    lastTime = now;
+
+    // Pause gameplay during Start, Intro, Win/GameOver, or God Mode
+    const gameDt = !godMode.active && gameState === 'playing' ? rawDt : 0;
+
+    ship.update(gameDt);
+    asteroids.update(gameDt);
+    planet.update(godMode.active ? rawDt : gameDt); // Keep planet spinning in God Mode for demo
+
+    const distToPlanet = ship.root.position.distanceTo(planet.mesh.position);
+
+    if (!godMode.active && gameState === 'playing') {
+      if (checkShipAsteroidCollisions(ship, asteroids)) {
+        lives = Math.max(0, lives - 1);
+        post.triggerHitFlash();
+
+        if (lives === 0) {
+          gameState = 'gameover';
+          hud.showOverlay('gameover', { score });
+        }
+      }
+
+      const hits = lasers.update(gameDt, asteroids);
+      if (hits > 0) {
+        score += hits * 100;
+      }
+
+      // G2: Win when entering 1.5 * radius around the target planet
+      if (distToPlanet < PLANET_RADIUS * 1.5) {
+        gameState = 'won';
+        hud.showOverlay('win', { score });
+      }
+    }
+
+    // Camera routing
+    if (godMode.active) {
+      godMode.update();
+    } else if (gameState === 'start') {
+      introCam.updateIdle(now * 0.001);
+    } else if (gameState === 'intro') {
+      const done = introCam.updateFlyIn(rawDt);
+      if (done) {
+        camController.reset();
+        gameState = 'playing';
+      }
+    } else {
+      camController.update(gameDt);
+    }
+
+    sky.update(camera);
+
+    // Update HUD telemetry
+    const activeCamLabel = godMode.active
+      ? 'GOD [1:SHIP 2:PLANET]'
+      : gameState === 'intro'
+      ? 'INTRO FLY-IN'
+      : camController.getMode();
+
+    hud.update({
+      lives,
+      maxLives: 3,
+      score,
+      speed: ship.state.speed,
+      minSpeed: ship.state.minSpeed,
+      maxSpeed: ship.state.maxSpeed,
+      distance: distToPlanet - PLANET_RADIUS,
+      totalDistance: 2400 - PLANET_RADIUS,
+      cameraMode: activeCamLabel,
+      invulnerable: ship.state.invulnTimer > 0,
+      godMode: godMode.active,
+      radar: {
+        shipPos: ship.root.position,
+        planetPos: planet.mesh.position,
+        asteroidsMesh: asteroids.mesh,
+      },
+    });
+    
+    post.update(rawDt);
+    post.render();
+  });
+}
+
+start();
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\src\camera\bezier.js =====
+import * as THREE from 'three/webgpu';
+
+export function evalCubicBezier(p0, p1, p2, p3, t, out = new THREE.Vector3()) {
+  const u = 1 - t;
+  const tt = t * t;
+  const uu = u * u;
+  const uuu = uu * u;
+  const ttt = tt * t;
+
+  out.set(0, 0, 0)
+    .addScaledVector(p0, uuu)
+    .addScaledVector(p1, 3 * uu * t)
+    .addScaledVector(p2, 3 * u * tt)
+    .addScaledVector(p3, ttt);
+  return out;
+}
+
+// Derivative B'(t) divided by duration gives world velocity for C1 joints
+export function evalCubicBezierTangent(p0, p1, p2, p3, t, out = new THREE.Vector3()) {
+  const u = 1 - t;
+  out.set(0, 0, 0)
+    .addScaledVector(p1.clone().sub(p0), 3 * u * u)
+    .addScaledVector(p2.clone().sub(p1), 6 * u * t)
+    .addScaledVector(p3.clone().sub(p2), 3 * t * t);
+  return out;
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\src\camera\controller.js =====
+import * as THREE from 'three/webgpu';
+import { evalCubicBezier } from './bezier.js';
+
+export function createCameraController(camera, ship) {
+  const CHASE_OFFSET = new THREE.Vector3(0, 2.5, 8.0);
+  const COCKPIT_OFFSET = new THREE.Vector3(0, 0.75, -0.4);
+  const LOOK_AHEAD = new THREE.Vector3(0, 0.5, -35);
+
+  let mode = 'chase'; // 'chase' | 'cockpit' | 'transition'
+  let targetMode = 'chase';
+  let transT = 0;
+  const transDuration = 0.75;
+
+  // Local-frame transition curve control points
+  const tP0 = new THREE.Vector3();
+  const tP1 = new THREE.Vector3();
+  const tP2 = new THREE.Vector3();
+  const tP3 = new THREE.Vector3();
+
+  // Chase camera state (world space)
+  const camPos = new THREE.Vector3(0, 4.2, 13.5);
+  const camVel = new THREE.Vector3();
+  const lookPos = new THREE.Vector3(0, 0, -35);
+  const lookVel = new THREE.Vector3();
+
+  const desiredPos = new THREE.Vector3();
+  const desiredLook = new THREE.Vector3();
+  const p1 = new THREE.Vector3();
+  const p2 = new THREE.Vector3();
+  const nextPos = new THREE.Vector3();
+  const nextLook = new THREE.Vector3();
+
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'KeyV' && mode !== 'transition') {
+      startTransition(mode === 'chase' ? 'cockpit' : 'chase');
+    }
+  });
+
+  function startTransition(nextMode) {
+    targetMode = nextMode;
+    mode = 'transition';
+    transT = 0;
+
+    // Define transition curve in ship's local frame so endpoint moves with ship (S2)
+    tP0.copy(camPos).sub(ship.root.position);
+    tP3.copy(nextMode === 'cockpit' ? COCKPIT_OFFSET : CHASE_OFFSET);
+
+    // Arc slightly upward/outward for a smooth C1 feel
+    tP1.copy(tP0).lerp(tP3, 0.33).add(new THREE.Vector3(0, 1.5, 0));
+    tP2.copy(tP0).lerp(tP3, 0.66).add(new THREE.Vector3(0, 1.0, 0));
+  }
+
+  function update(dt) {
+    if (dt === 0) return;
+
+    // Dynamic FOV kick when boosting
+    const speedRatio =
+      (ship.state.speed - ship.state.minSpeed) /
+      (ship.state.maxSpeed - ship.state.minSpeed);
+    const targetFov = 56 + speedRatio * 6;
+    camera.fov += (targetFov - camera.fov) * Math.min(1, 5 * dt);
+    camera.updateProjectionMatrix();
+
+    if (mode === 'transition') {
+      transT = Math.min(1, transT + dt / transDuration);
+      evalCubicBezier(tP0, tP1, tP2, tP3, transT, nextPos);
+      camPos.copy(ship.root.position).add(nextPos);
+      camera.position.copy(camPos);
+
+      desiredLook.copy(ship.root.position).add(LOOK_AHEAD);
+      camera.lookAt(desiredLook);
+
+      if (transT >= 1) {
+        mode = targetMode;
+        camVel.set(0, 0, -ship.state.speed);
+      }
+      return;
+    }
+
+    if (mode === 'cockpit') {
+      camPos.copy(ship.root.position).add(COCKPIT_OFFSET);
+      camera.position.copy(camPos);
+      desiredLook.copy(ship.root.position).add(LOOK_AHEAD);
+      camera.lookAt(desiredLook);
+      return;
+    }
+
+    // Chase mode: rebuild short-horizon cubic BÃ©zier with C1 velocity continuity (S2)
+    const T = 0.22;
+  const stepT = Math.min(1, dt / T);
+
+  desiredPos.copy(ship.root.position).add(CHASE_OFFSET);
+  desiredPos.x -= ship.state.vx * 0.05;
+  desiredPos.y -= ship.state.vy * 0.04;
+
+  p1.copy(camPos).addScaledVector(camVel, T / 3);
+  p2.copy(desiredPos);
+
+  evalCubicBezier(camPos, p1, p2, desiredPos, stepT, nextPos);
+  camVel.copy(nextPos).sub(camPos).divideScalar(dt);
+  camPos.copy(nextPos);
+
+  desiredLook.copy(ship.root.position).add(LOOK_AHEAD);
+  desiredLook.x += ship.state.vx * 0.12;
+  desiredLook.y += ship.state.vy * 0.08;
+
+  p1.copy(lookPos).addScaledVector(lookVel, T / 3);
+  p2.copy(desiredLook);
+  evalCubicBezier(lookPos, p1, p2, desiredLook, stepT, nextLook);
+  lookVel.copy(nextLook).sub(lookPos).divideScalar(dt);
+  lookPos.copy(nextLook);
+
+    // Look-at target also trails along a cubic BÃ©zier curve
+    desiredLook.copy(ship.root.position).add(LOOK_AHEAD);
+    desiredLook.x += ship.state.vx * 0.35;
+    desiredLook.y += ship.state.vy * 0.25;
+
+    p1.copy(lookPos).addScaledVector(lookVel, T / 3);
+    p2.copy(desiredLook);
+    evalCubicBezier(lookPos, p1, p2, desiredLook, stepT, nextLook);
+    lookVel.copy(nextLook).sub(lookPos).divideScalar(dt);
+    lookPos.copy(nextLook);
+
+    camera.position.copy(camPos);
+    camera.lookAt(lookPos);
+  }
+
+  function reset() {
+    mode = 'chase';
+    camPos.copy(ship.root.position).add(CHASE_OFFSET);
+    camVel.set(0, 0, -ship.state.speed);
+    lookPos.copy(ship.root.position).add(LOOK_AHEAD);
+    lookVel.set(0, 0, -ship.state.speed);
+  }
+
+
+  return { update, reset, getMode: () => mode };
+}   
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\src\camera\godMode.js =====
+import * as THREE from 'three/webgpu';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+export function createGodMode(camera, domElement) {
+  const controls = new OrbitControls(camera, domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.maxDistance = 3500;
+  controls.minDistance = 4;
+  controls.enabled = false;
+
+  let active = false;
+  const keys = new Set();
+
+  const forward = new THREE.Vector3();
+  const right = new THREE.Vector3();
+  const move = new THREE.Vector3();
+
+  window.addEventListener('keydown', (e) => {
+    keys.add(e.code);
+  });
+
+  window.addEventListener('keyup', (e) => {
+    keys.delete(e.code);
+  });
+
+  window.addEventListener('blur', () => {
+    keys.clear();
+  });
+
+  function focusOn(targetPos, offset = new THREE.Vector3(14, 7, 16)) {
+    controls.target.copy(targetPos);
+    camera.position.copy(targetPos).add(offset);
+    controls.update();
+  }
+
+  function enter(shipPos) {
+    active = true;
+    controls.enabled = true;
+    keys.clear();
+    focusOn(shipPos, new THREE.Vector3(14, 6, 14));
+  }
+
+  function exit() {
+    active = false;
+    controls.enabled = false;
+    keys.clear();
+  }
+
+  function update(dt = 0.016) {
+    if (!active) return;
+
+    const speed = keys.has('ShiftLeft') || keys.has('ShiftRight') ? 120 : 25;
+
+    camera.getWorldDirection(forward).normalize();
+    right.crossVectors(forward, camera.up).normalize();
+    move.set(0, 0, 0);
+
+    // Forward / Backward
+    if (keys.has('KeyW') || keys.has('ArrowUp')) move.add(forward);
+    if (keys.has('KeyS') || keys.has('ArrowDown')) move.sub(forward);
+
+    // Strafe Left / Right
+    if (keys.has('KeyD') || keys.has('ArrowRight')) move.add(right);
+    if (keys.has('KeyA') || keys.has('ArrowLeft')) move.sub(right);
+
+    // Vertical Up / Down
+    if (keys.has('KeyE') || keys.has('Space')) move.y += 1;
+    if (keys.has('KeyQ') || keys.has('ControlLeft')) move.y -= 1;
+
+    if (move.lengthSq() > 0) {
+      move.normalize().multiplyScalar(speed * dt);
+      // Move both camera and orbit target together so mouse orbiting stays centered
+      camera.position.add(move);
+      controls.target.add(move);
+    }
+
+    controls.update();
+  }
+
+  return {
+    get active() {
+      return active;
+    },
+    enter,
+    exit,
+    focusOn,
+    update,
+  };
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\src\camera\intro.js =====
+import * as THREE from 'three/webgpu';
+
+function evalCubicBezier(p0, p1, p2, p3, t, out) {
+  const u = 1 - t;
+  const tt = t * t;
+  const uu = u * u;
+  const uuu = uu * u;
+  const ttt = tt * t;
+
+  out.set(0, 0, 0)
+    .addScaledVector(p0, uuu)
+    .addScaledVector(p1, 3 * uu * t)
+    .addScaledVector(p2, 3 * u * tt)
+    .addScaledVector(p3, ttt);
+  return out;
+}
+
+// Zero velocity & acceleration at both start and end (slow drift in -> smooth glide -> gentle settle)
+function smootherstep(t) {
+  return t * t * t * (t * (t * 6 - 15) + 10);
+}
+
+export function createIntroCamera(camera, ship) {
+  const duration = 2.6; // seconds
+  let elapsed = 0;
+
+  // Camera: starts far out, aligns smoothly behind the ship, settles on exact CHASE_OFFSET (0, 2.5, 8.0)
+  const camP0 = new THREE.Vector3(-18, 14, 75);
+  const camP1 = new THREE.Vector3(-12, 9.5, 48);
+  const camP2 = new THREE.Vector3(-1.5, 3.0, 12.5);
+  const camP3 = new THREE.Vector3(0, 2.5, 8.0);
+
+  // Ship: starts off-screen bottom-right, glides smoothly into (0, 0, 0)
+  const shipStart = new THREE.Vector3(18, -10, 32);
+  const shipEnd = new THREE.Vector3(0, 0, 0);
+
+  const lookStart = new THREE.Vector3(0, 0, -90);
+  const lookEnd = new THREE.Vector3(0, 0.5, -35); // Exact LOOK_AHEAD
+
+  const tempCamPos = new THREE.Vector3();
+  const tempLook = new THREE.Vector3();
+
+  function reset() {
+    elapsed = 0;
+    ship.root.position.copy(shipStart);
+    ship.root.rotation.set(0, 0, 0);
+  }
+
+  function updateIdle() {
+    ship.root.position.copy(shipStart);
+    camera.position.copy(camP0);
+    camera.lookAt(lookStart);
+  }
+
+  // Returns true once the fly-in finishes
+  function updateFlyIn(dt) {
+    elapsed = Math.min(elapsed + dt, duration);
+    const rawT = elapsed / duration;
+    const t = smootherstep(rawT);
+
+    // 1. Camera glides smoothly from far out into exact chase position
+    evalCubicBezier(camP0, camP1, camP2, camP3, t, tempCamPos);
+    camera.position.copy(tempCamPos);
+
+    tempLook.lerpVectors(lookStart, lookEnd, t);
+    camera.lookAt(tempLook);
+
+    // 2. Ship enters from bottom-right and levels out cleanly at (0, 0, 0)
+    ship.root.position.lerpVectors(shipStart, shipEnd, t);
+    ship.root.rotation.z = Math.sin(rawT * Math.PI) * 0.22;
+    ship.root.rotation.x = (1 - t) * 0.08;
+
+    if (elapsed >= duration) {
+      ship.root.position.copy(shipEnd);
+      ship.root.rotation.set(0, 0, 0);
+      camera.position.copy(camP3);
+      camera.lookAt(lookEnd);
+      return true;
+    }
+    return false;
+  }
+
+  return { reset, updateIdle, updateFlyIn };
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\src\game\collision.js =====
+import * as THREE from 'three/webgpu';
+
+const _ab = new THREE.Vector3();
+const _ac = new THREE.Vector3();
+const _closest = new THREE.Vector3();
+
+export function checkShipAsteroidCollisions(ship, asteroids) {
+  if (ship.state.invulnTimer > 0) return false;
+
+  const shipPos = ship.root.position;
+  const shipR = ship.state.radius;
+
+  for (let i = 0; i < asteroids.items.length; i++) {
+    const a = asteroids.items[i];
+    if (!a.alive) continue;
+
+    // Bounding sphere test: |c1 - c2| < r1 + r2
+    const distSq = shipPos.distanceToSquared(a.pos);
+    const minDist = shipR + a.radius;
+    if (distSq < minDist * minDist) {
+      asteroids.destroy(i);
+      ship.triggerHit();
+      return true;
+    }
+  }
+  return false;
+}
+
+// G4: Ray-segment vs. sphere test (prevents fast bolts from tunneling between frames)
+export function segmentIntersectsSphere(p0, p1, center, radius) {
+  _ab.subVectors(p1, p0);
+  const abLenSq = _ab.lengthSq();
+
+  if (abLenSq < 1e-8) {
+    return p0.distanceToSquared(center) <= radius * radius;
+  }
+
+  // Project sphere center onto the segment, clamped to [0, 1]
+  _ac.subVectors(center, p0);
+  const t = THREE.MathUtils.clamp(_ac.dot(_ab) / abLenSq, 0, 1);
+
+  _closest.copy(p0).addScaledVector(_ab, t);
+  return _closest.distanceToSquared(center) <= radius * radius;
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\src\game\laser.js =====
+import * as THREE from 'three/webgpu';
+import { segmentIntersectsSphere } from './collision.js';
+
+export function createLaserSystem(scene, ship) {
+  const boltGeo = new THREE.CylinderGeometry(0.12, 0.12, 3.6, 8);
+  boltGeo.rotateX(Math.PI / 2); // align along Z
+  const boltMat = new THREE.MeshBasicMaterial({
+    color: new THREE.Color(0xd4ff00).multiplyScalar(3.5),
+    toneMapped: false,
+  });
+
+  const flashGeo = new THREE.SphereGeometry(1, 12, 8);
+  const fragGeo = new THREE.DodecahedronGeometry(0.45, 0);
+
+  const bolts = [];
+  const effects = [];
+
+  const BOLT_SPEED = 160;
+  const BOLT_LIFETIME = 1.6;
+  const FIRE_COOLDOWN = 0.2;
+
+  let cooldown = 0;
+  let fireHeld = false;
+
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space') {
+      e.preventDefault();
+      fireHeld = true;
+    }
+  });
+  window.addEventListener('keyup', (e) => {
+    if (e.code === 'Space') fireHeld = false;
+  });
+
+  function fireBolt() {
+    const mesh = new THREE.Mesh(boltGeo, boltMat);
+    const startPos = ship.root.position.clone().add(new THREE.Vector3(0, -0.1, -2.5));
+    mesh.position.copy(startPos);
+    scene.add(mesh);
+
+    const vel = new THREE.Vector3(
+      ship.state.vx,
+      ship.state.vy,
+      -(BOLT_SPEED + ship.state.speed)
+    );
+
+    bolts.push({
+      mesh,
+      pos: startPos.clone(),
+      prevPos: startPos.clone(),
+      vel,
+      life: BOLT_LIFETIME,
+    });
+  }
+
+  function spawnExplosion(position, scale) {
+    // 1. Expanding orange-white flash sphere
+    const flashMat = new THREE.MeshBasicMaterial({
+      color: 0xfdba74,
+      transparent: true,
+      opacity: 0.9,
+    });
+    const flash = new THREE.Mesh(flashGeo, flashMat);
+    flash.position.copy(position);
+    flash.scale.setScalar(scale * 0.5);
+    scene.add(flash);
+    effects.push({
+      mesh: flash,
+      type: 'flash',
+      age: 0,
+      maxAge: 0.25,
+      baseScale: scale,
+    });
+
+    // 2. Flying rocky fragments
+    const fragCount = 8;
+    for (let i = 0; i < fragCount; i++) {
+      const fragMat = new THREE.MeshBasicMaterial({
+        color: i % 2 === 0 ? 0xf97316 : 0xa8a29e,
+        transparent: true,
+        opacity: 1,
+      });
+      const frag = new THREE.Mesh(fragGeo, fragMat);
+      frag.position.copy(position);
+      frag.scale.setScalar(scale * 0.28);
+      scene.add(frag);
+
+      const vel = new THREE.Vector3(
+        (Math.random() - 0.5) * 2,
+        (Math.random() - 0.5) * 2,
+        (Math.random() - 0.5) * 2
+      )
+        .normalize()
+        .multiplyScalar(12 + Math.random() * 18);
+
+      effects.push({
+        mesh: frag,
+        type: 'frag',
+        vel,
+        age: 0,
+        maxAge: 0.45,
+      });
+    }
+  }
+
+  function update(dt, asteroids) {
+    if (dt === 0) return 0;
+
+    cooldown = Math.max(0, cooldown - dt);
+    if (fireHeld && cooldown === 0) {
+      fireBolt();
+      cooldown = FIRE_COOLDOWN;
+    }
+
+    let hitsThisFrame = 0;
+
+    // Move bolts & run segment-sphere collision tests
+    for (let i = bolts.length - 1; i >= 0; i--) {
+      const b = bolts[i];
+      b.prevPos.copy(b.pos);
+      b.pos.addScaledVector(b.vel, dt);
+      b.mesh.position.copy(b.pos);
+      b.life -= dt;
+
+      let hit = false;
+      for (let j = 0; j < asteroids.items.length; j++) {
+        const a = asteroids.items[j];
+        if (!a.alive) continue;
+
+        if (segmentIntersectsSphere(b.prevPos, b.pos, a.pos, a.radius)) {
+          asteroids.destroy(j);
+          spawnExplosion(a.pos, a.scale);
+          hitsThisFrame++;
+          hit = true;
+          break;
+        }
+      }
+
+      if (hit || b.life <= 0) {
+        scene.remove(b.mesh);
+        bolts.splice(i, 1);
+      }
+    }
+
+    // Update explosion flashes and fragments
+    for (let i = effects.length - 1; i >= 0; i--) {
+      const fx = effects[i];
+      fx.age += dt;
+      const progress = fx.age / fx.maxAge;
+
+      if (progress >= 1) {
+        scene.remove(fx.mesh);
+        fx.mesh.material.dispose();
+        effects.splice(i, 1);
+        continue;
+      }
+
+      if (fx.type === 'flash') {
+        fx.mesh.scale.setScalar(fx.baseScale * (0.5 + progress * 1.8));
+        fx.mesh.material.opacity = 0.9 * (1 - progress);
+      } else {
+        fx.mesh.position.addScaledVector(fx.vel, dt);
+        fx.mesh.rotation.x += 6 * dt;
+        fx.mesh.rotation.y += 5 * dt;
+        fx.mesh.scale.multiplyScalar(1 - 1.5 * dt);
+        fx.mesh.material.opacity = 1 - progress;
+      }
+    }
+
+    return hitsThisFrame;
+  }
+
+  function reset() {
+    for (const b of bolts) scene.remove(b.mesh);
+    bolts.length = 0;
+    for (const fx of effects) {
+      scene.remove(fx.mesh);
+      fx.mesh.material.dispose();
+    }
+    effects.length = 0;
+    cooldown = 0;
+  }
+
+  return { update, reset };
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\src\post\postProcessing.js =====
+import * as THREE from 'three/webgpu';
+import {
+  pass,
+  uniform,
+  screenUV,
+  length,
+  smoothstep,
+  mix,
+  vec3,
+} from 'three/tsl';
+import { bloom } from 'three/addons/tsl/display/BloomNode.js';
+
+export function createPostProcessing(renderer, scene, camera) {
+  const postProcessing = new THREE.RenderPipeline(renderer);
+
+  // Pass 1: HDR scene render
+  const scenePass = pass(scene, camera);
+  const sceneColor = scenePass.getTextureNode('output');
+
+  // Pass 2: Selective Bloom (strength, radius, threshold)
+  const bloomPass = bloom(sceneColor, 0.6, 0.4, 0.65);
+
+  // Pass 3: Composite + Vignette + Red Hit Flash
+  const hitFlash = uniform(0.0);
+
+  const distFromCenter = length(screenUV.sub(0.5));
+  const vignette = smoothstep(0.95, 0.35, distFromCenter);
+
+  const combined = sceneColor.add(bloomPass);
+  const vignetted = combined.mul(mix(0.65, 1.0, vignette));
+  const finalColor = mix(vignetted, vec3(0.9, 0.1, 0.1), hitFlash.mul(0.45));
+
+  postProcessing.outputNode = finalColor;
+
+  let flashValue = 0;
+
+  function triggerHitFlash() {
+    flashValue = 1.0;
+  }
+
+  function update(dt) {
+    if (flashValue > 0) {
+      flashValue = Math.max(0, flashValue - dt * 3.0);
+      hitFlash.value = flashValue;
+    }
+  }
+
+  function render() {
+    postProcessing.render();
+  }
+
+  return { triggerHitFlash, update, render };
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\src\scene\asteroids.js =====
+import * as THREE from 'three/webgpu';
+import { createAsteroidPBRMaps } from '../textures/pbrMaps.js';
+
+function createRockyGeometry() {
+  const geo = new THREE.DodecahedronGeometry(1, 1);
+  const pos = geo.attributes.position;
+  const v = new THREE.Vector3();
+
+  // Deterministic displacement by vertex direction so shared vertices stay seamless
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i);
+    const n =
+      Math.sin(v.x * 3.7 + v.y * 2.3) * 0.14 +
+      Math.cos(v.y * 4.1 - v.z * 3.1) * 0.12;
+    v.multiplyScalar(1 + n);
+    pos.setXYZ(i, v.x, v.y, v.z);
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+
+export function createAsteroids(count = 120) {
+
+  const rockMaps = createAsteroidPBRMaps(512);
+  const geo = createRockyGeometry();
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0xffffff, // Tinted per-instance via setColorAt
+    map: rockMaps.map,
+    normalMap: rockMaps.normalMap,
+    normalScale: new THREE.Vector2(1.2, 1.2),
+    roughnessMap: rockMaps.roughnessMap,
+    roughness: 1.0,
+    metalness: 0.12,
+  });
+
+  const mesh = new THREE.InstancedMesh(geo, mat, count);
+  mesh.name = 'AsteroidField';
+  mesh.frustumCulled = false; // Field spans the entire route
+
+  const dummy = new THREE.Object3D();
+  const color = new THREE.Color();
+  const items = [];
+
+  function initField() {
+    items.length = 0;
+    for (let i = 0; i < count; i++) {
+      const z = -100 - Math.random() * 2150;
+      // 65% in the navigable hazard zone, 35% wide peripheral space debris
+      const isOuter = Math.random() < 0.35;
+      const angle = Math.random() * Math.PI * 2;
+      const radialDist = isOuter
+        ? 55 + Math.random() * 140
+        : Math.sqrt(Math.random()) * 52;
+      const x = Math.cos(angle) * radialDist;
+      const y = Math.sin(angle) * radialDist * 0.75;
+      const scale = isOuter ? 3.0 + Math.random() * 7.0 : 1.8 + Math.random() * 4.0;
+
+      // ~40% of asteroids drift laterally
+      const drifts = Math.random() < 0.4;
+      const vx = drifts ? (Math.random() - 0.5) * 7 : 0;
+      const vy = drifts ? (Math.random() - 0.5) * 4 : 0;
+
+      const item = {
+        pos: new THREE.Vector3(x, y, z),
+        vel: new THREE.Vector3(vx, vy, 0),
+        rot: new THREE.Euler(
+          Math.random() * Math.PI * 2,
+          Math.random() * Math.PI * 2,
+          Math.random() * Math.PI * 2
+        ),
+        rotSpeed: new THREE.Vector3(
+          (Math.random() - 0.5) * 1.4,
+          (Math.random() - 0.5) * 1.4,
+          (Math.random() - 0.5) * 1.4
+        ),
+        scale,
+        radius: scale * 1.05, // Bounding sphere radius for G5 collisions
+        alive: true,
+      };
+      items.push(item);
+
+      // Per-instance colour variation (rocky greys, browns, rust)
+      const hue = 0.05 + Math.random() * 0.06;
+      const sat = 0.08 + Math.random() * 0.25;
+      const light = 0.28 + Math.random() * 0.28;
+      color.setHSL(hue, sat, light);
+      mesh.setColorAt(i, color);
+    }
+
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    syncMatrices();
+  }
+
+  function syncMatrices() {
+    for (let i = 0; i < items.length; i++) {
+      const a = items[i];
+      if (!a.alive) {
+        dummy.scale.set(0, 0, 0);
+      } else {
+        dummy.position.copy(a.pos);
+        dummy.rotation.copy(a.rot);
+        dummy.scale.setScalar(a.scale);
+      }
+      dummy.updateMatrix();
+      mesh.setMatrixAt(i, dummy.matrix);
+    }
+    mesh.instanceMatrix.needsUpdate = true;
+  }
+
+  function update(dt) {
+    if (dt === 0) return;
+    for (let i = 0; i < items.length; i++) {
+      const a = items[i];
+      if (!a.alive) continue;
+
+      a.pos.addScaledVector(a.vel, dt);
+      // Bounce drifting asteroids inside the corridor
+      if (a.pos.x > 42 || a.pos.x < -42) a.vel.x *= -1;
+      if (a.pos.y > 26 || a.pos.y < -26) a.vel.y *= -1;
+
+      a.rot.x += a.rotSpeed.x * dt;
+      a.rot.y += a.rotSpeed.y * dt;
+      a.rot.z += a.rotSpeed.z * dt;
+    }
+    syncMatrices();
+  }
+
+  function destroy(index) {
+    items[index].alive = false;
+    dummy.scale.set(0, 0, 0);
+    dummy.updateMatrix();
+    mesh.setMatrixAt(index, dummy.matrix);
+    mesh.instanceMatrix.needsUpdate = true;
+  }
+
+  initField();
+
+  return { mesh, items, update, destroy, reset: initField };
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\src\scene\environment.js =====
+import * as THREE from 'three/webgpu';
+
+export function setupEnvironment(renderer, scene) {
+  const w = 512;
+  const h = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+
+  // Deep space gradient
+  const bg = ctx.createLinearGradient(0, 0, 0, h);
+  bg.addColorStop(0, '#070b1a');
+  bg.addColorStop(0.5, '#111c38');
+  bg.addColorStop(1, '#050711');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // Colored nebula bands & key starlight hotspots for crisp metallic reflections
+  const lobes = [
+    { x: w * 0.22, y: h * 0.32, r: 110, color: 'rgba(56, 189, 248, 0.55)' }, // Cyan nebula
+    { x: w * 0.75, y: h * 0.42, r: 120, color: 'rgba(251, 146, 60, 0.45)' }, // Warm star/planet bounce
+    { x: w * 0.50, y: h * 0.20, r: 70,  color: 'rgba(255, 255, 255, 0.85)' }, // Overhead star highlight
+    { x: w * 0.85, y: h * 0.72, r: 95,  color: 'rgba(99, 102, 241, 0.45)' }, // Indigo rim
+  ];
+
+  for (const l of lobes) {
+    const grad = ctx.createRadialGradient(l.x, l.y, 0, l.x, l.y, l.r);
+    grad.addColorStop(0, l.color);
+    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  const equirectTex = new THREE.CanvasTexture(canvas);
+  equirectTex.mapping = THREE.EquirectangularReflectionMapping;
+  equirectTex.colorSpace = THREE.SRGBColorSpace;
+
+  // Pre-filter into a roughness-aware PMREM cube map
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envRT = pmrem.fromEquirectangular(equirectTex);
+  scene.environment = envRT.texture;
+  scene.environmentIntensity = 1.25;
+
+  equirectTex.dispose();
+  pmrem.dispose();
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\src\scene\planet.js =====
+import * as THREE from 'three/webgpu';
+import {
+  positionLocal,
+  normalize,
+  atan,
+  asin,
+  clamp,
+  vec2,
+  float,
+  fract,
+  dFdx,
+  dFdy,
+  abs,
+  select,
+  texture,
+} from 'three/tsl';
+
+// Seamless equirectangular planet texture (2048x1024)
+function createPlanetTexture() {
+  const w = 2048;
+  const h = 1024;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  const img = ctx.createImageData(w, h);
+  const data = img.data;
+
+  for (let y = 0; y < h; y++) {
+    const v = y / (h - 1);
+    const phi = (0.5 - v) * Math.PI; // +pi/2 (north) to -pi/2 (south)
+    const cosPhi = Math.cos(phi);
+    const sinPhi = Math.sin(phi);
+
+    for (let x = 0; x < w; x++) {
+      const u = x / w;
+      const theta = u * Math.PI * 2;
+
+      // Sample 3D unit sphere so the texture wraps seamlessly across u = 0 and u = 1
+      const sx = cosPhi * Math.cos(theta);
+      const sy = sinPhi;
+      const sz = cosPhi * Math.sin(theta);
+
+      // Layered trigonometric fBm for continents, canyons, and highlands
+      const n1 =
+        Math.sin(sx * 3.1 + sz * 2.4) * Math.cos(sy * 3.5 - sx * 1.7) * 0.5 + 0.5;
+      const n2 =
+        Math.sin(sx * 7.3 - sy * 5.2 + sz * 6.1) * 0.25 +
+        Math.cos(sz * 11.4 + sx * 8.2) * 0.15;
+      const elev = Math.max(0, Math.min(1, n1 * 0.72 + n2 * 0.45 + 0.15));
+
+      // Polar ice caps
+      const polar = Math.abs(sy) + (n2 * 0.12);
+
+      let r, g, b;
+      if (polar > 0.87) {
+        // Ice cap
+        r = 225; g = 232; b = 240;
+      } else if (elev < 0.38) {
+        // Deep volcanic basalt basins
+        r = 82 + elev * 70;
+        g = 44 + elev * 45;
+        b = 34 + elev * 30;
+      } else if (elev < 0.68) {
+        // Rusty terracotta plains
+        r = 168 + (elev - 0.38) * 140;
+        g = 86 + (elev - 0.38) * 95;
+        b = 48 + (elev - 0.38) * 55;
+      } else {
+        // Dusty ochre highlands
+        r = 212 + (elev - 0.68) * 90;
+        g = 148 + (elev - 0.68) * 85;
+        b = 96 + (elev - 0.68) * 70;
+      }
+
+      const idx = (y * w + x) * 4;
+      data[idx] = Math.min(255, r);
+      data[idx + 1] = Math.min(255, g);
+      data[idx + 2] = Math.min(255, b);
+      data[idx + 3] = 255;
+    }
+  }
+
+  ctx.putImageData(img, 0, 0);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace; // T1: sRGB for color maps
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.generateMipmaps = true; // T5: mipmaps enabled for distant viewing
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.anisotropy = 8;
+  return tex;
+}
+
+export function createPlanet(radius = 120) {
+  const planetTex = createPlanetTexture();
+  // To swap in a downloaded NASA/Solar System Scope equirectangular map later:
+  // const planetTex = new THREE.TextureLoader().load('/textures/mars_2k.jpg');
+  // planetTex.colorSpace = THREE.SRGBColorSpace;
+  // planetTex.wrapS = THREE.RepeatWrapping;
+
+  // T2: Spherical UV mapping computed from object-space position in TSL
+  const dir = normalize(positionLocal);
+
+  // u in [0, 1] from atan2(z, x); v in [0, 1] from asin(y)
+  const u = atan(dir.z, dir.x).div(float(Math.PI * 2)).add(0.5);
+  const v = asin(clamp(dir.y, -1.0, 1.0)).div(float(Math.PI)).add(0.5);
+
+  // Seam fix: u jumps from 1 -> 0 at the antimeridian, causing huge dFdx/dFdy
+  // and forcing the GPU to pick the coarsest mip level (a blurry vertical line).
+  // Computing a shifted uShifted = fract(u + 0.5) moves the jump to the opposite
+  // side of the planet, so we pick whichever derivative has smaller magnitude.
+  const uShifted = fract(u.add(0.5));
+
+  const dudx = select(abs(dFdx(u)).lessThan(abs(dFdx(uShifted))), dFdx(u), dFdx(uShifted));
+  const dudy = select(abs(dFdy(u)).lessThan(abs(dFdy(uShifted))), dFdy(u), dFdy(uShifted));
+  const dvdx = dFdx(v);
+  const dvdy = dFdy(v);
+
+  const sphUV = vec2(u, v);
+  const dUVdx = vec2(dudx, dvdx);
+  const dUVdy = vec2(dudy, dvdy);
+
+  // Sample with explicit seam-free derivatives (.grad -> WGSL textureSampleGrad)
+  const mat = new THREE.MeshStandardNodeMaterial({
+    roughness: 0.88,
+    metalness: 0.05,
+  });
+  mat.colorNode = texture(planetTex, sphUV).grad(dUVdx, dUVdy);
+
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius, 64, 48), mat);
+  mesh.name = 'TargetPlanet';
+  mesh.position.set(0, 0, -2400);
+
+  function update(dt) {
+    if (dt === 0) return;
+    mesh.rotation.y += 0.12 * dt;
+  }
+
+  return { mesh, radius, update };
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\src\scene\ship.js =====
+import * as THREE from 'three/webgpu';
+import { createShipPBRMaps } from '../textures/pbrMaps.js';
+
+export function createShip() {
+  // Level 0: Root group (handles world position and flight corridor bounds)
+  const root = new THREE.Group();
+  root.name = 'ShipRoot';
+
+  // Level 1: Hull (handles visual banking/pitching when steering)
+  const shipMaps = createShipPBRMaps(512);
+
+  const hullMat = new THREE.MeshStandardMaterial({
+    color: 0x1e2420,
+    map: shipMaps.map,
+    normalMap: shipMaps.normalMap,
+    normalScale: new THREE.Vector2(0.8, 0.8),
+    roughnessMap: shipMaps.roughnessMap,
+    roughness: 1.0, // Multiplied by roughnessMap
+    metalness: 0.75,
+    emissive: new THREE.Color(0xd4ff00),
+    emissiveMap: shipMaps.emissiveMap,
+    emissiveIntensity: 0.9,
+  });
+  const accentMat = new THREE.MeshStandardMaterial({
+    color: 0x1a2614,
+    map: shipMaps.map,
+    normalMap: shipMaps.normalMap,
+    roughnessMap: shipMaps.roughnessMap,
+    roughness: 1.0,
+    metalness: 0.55,
+    emissive: new THREE.Color(0xd4ff00),
+    emissiveMap: shipMaps.emissiveMap,
+    emissiveIntensity: 1.2,
+  });
+  const cockpitMat = new THREE.MeshStandardMaterial({
+    color: 0xd4ff00,
+    emissive: 0x0c4a6e,
+    emissiveIntensity: 0.5,
+    metalness: 0.35,
+    roughness: 0.12,
+  });
+  const flameMat = new THREE.MeshBasicMaterial({
+    color: new THREE.Color(0xd4ff00).multiplyScalar(2.2),
+    toneMapped: false,
+  });
+
+  const hull = new THREE.Mesh(new THREE.ConeGeometry(0.9, 4.2, 6), hullMat);
+  hull.rotation.x = -Math.PI / 2;
+  hull.name = 'Hull';
+  root.add(hull);
+
+  // Cockpit canopy attached to hull
+  const cockpit = new THREE.Mesh(new THREE.SphereGeometry(0.55, 16, 12), cockpitMat);
+  cockpit.scale.set(0.85, 1.5, 0.7);
+  cockpit.position.set(0, 0.2, 0.45);
+  hull.add(cockpit);
+
+  // Level 2: Left & Right Wings -> Level 3: Engine Pods -> Level 4: Animated Flames
+  const flames = [];
+  const wingGeo = new THREE.BoxGeometry(2.6, 1.4, 0.14);
+  const podGeo = new THREE.CylinderGeometry(0.28, 0.34, 1.4, 12);
+  const flameGeo = new THREE.ConeGeometry(0.24, 1.1, 10);
+
+  [-1, 1].forEach((side) => {
+    // Level 2: Wing
+    const wing = new THREE.Mesh(wingGeo, accentMat);
+    wing.position.set(side * 1.4, -0.7, 0);
+    wing.rotation.z = side * 0.18;
+    wing.name = side < 0 ? 'LeftWing' : 'RightWing';
+    hull.add(wing);
+
+    // Level 3: Engine Pod (child of Wing)
+    const pod = new THREE.Mesh(podGeo, hullMat);
+    pod.position.set(side * 0.4, -0.3, -0.2);
+    pod.name = side < 0 ? 'LeftEnginePod' : 'RightEnginePod';
+    wing.add(pod);
+
+    // Level 4: Thruster Flame (child of Engine Pod â€” animated every frame)
+    const flame = new THREE.Mesh(flameGeo, flameMat);
+    flame.position.set(0, -1.2, 0);
+    flame.rotation.x = Math.PI; // point backward
+    flame.name = side < 0 ? 'LeftFlame' : 'RightFlame';
+    pod.add(flame);
+    flames.push(flame);
+  });
+
+  // Flight state (G1 + G5)
+  const state = {
+    speed: 20,
+    minSpeed: 8,
+    maxSpeed: 30,
+    vx: 0,
+    vy: 0,
+    accelXY: 38,
+    dragXY: 5.5,
+    maxRadius: 48,
+    time: 0,
+    radius: 2.0,
+    invulnTimer: 0,
+  };
+
+  const keys = new Set();
+  window.addEventListener('keydown', (e) => keys.add(e.code));
+  window.addEventListener('keyup', (e) => keys.delete(e.code));
+
+  function triggerHit() {
+    state.invulnTimer = 2.0; // G5: 2s invulnerability
+  }
+
+  function update(dt) {
+    if (dt === 0) return;
+    state.time += dt;
+
+    // Speed control: Shift = boost, C / Ctrl = brake
+    const accelZ = 35;
+    if (keys.has('ShiftLeft') || keys.has('ShiftRight')) {
+      state.speed = Math.min(state.maxSpeed, state.speed + accelZ * dt);
+    } else if (keys.has('KeyC') || keys.has('ControlLeft')) {
+      state.speed = Math.max(state.minSpeed, state.speed - accelZ * dt);
+    } else {
+      state.speed += (20 - state.speed) * Math.min(1, 2.2 * dt);
+    }
+
+    // Continuous forward flight (-Z)
+    root.position.z -= state.speed * dt;
+
+    // Smooth inertial steering
+    let inputX = 0;
+    let inputY = 0;
+    if (keys.has('KeyA') || keys.has('ArrowLeft')) inputX -= 1;
+    if (keys.has('KeyD') || keys.has('ArrowRight')) inputX += 1;
+    if (keys.has('KeyW') || keys.has('ArrowUp')) inputY += 1;
+    if (keys.has('KeyS') || keys.has('ArrowDown')) inputY -= 1;
+
+    state.vx += inputX * state.accelXY * dt;
+    state.vy += inputY * state.accelXY * dt;
+
+    // Exponential damping for fluid momentum
+    const damp = Math.exp(-state.dragXY * dt);
+    state.vx *= damp;
+    state.vy *= damp;
+
+    root.position.x += state.vx * dt;
+    root.position.y += state.vy * dt;
+
+    // Soft radial pull-back near outer edge (no hard box wall)
+    const distFromAxis = Math.hypot(root.position.x, root.position.y);
+    if (distFromAxis > state.maxRadius) {
+      const excess = distFromAxis - state.maxRadius;
+      const nx = root.position.x / distFromAxis;
+      const ny = root.position.y / distFromAxis;
+      state.vx -= nx * excess * 8 * dt;
+      state.vy -= ny * excess * 8 * dt;
+    }
+
+    // Dynamic banking & pitching driven by actual velocity
+    const targetRoll = THREE.MathUtils.clamp(-state.vx * 0.032, -0.65, 0.65);
+    const targetPitch = -Math.PI / 2 + THREE.MathUtils.clamp(state.vy * 0.018, -0.35, 0.35);
+    hull.rotation.y += (targetRoll - hull.rotation.y) * Math.min(1, 10 * dt);
+    hull.rotation.x += (targetPitch - hull.rotation.x) * Math.min(1, 10 * dt);
+
+    // Invulnerability blinking (G5)
+    if (state.invulnTimer > 0) {
+      state.invulnTimer = Math.max(0, state.invulnTimer - dt);
+      root.visible = Math.floor(state.invulnTimer * 14) % 2 === 0;
+    } else {
+      root.visible = true;
+    }
+
+    // Animate engine flames (S1)
+    const speedRatio = (state.speed - state.minSpeed) / (state.maxSpeed - state.minSpeed);
+    const flicker = 0.85 + 0.3 * Math.sin(state.time * 45);
+    const flameScaleY = (0.7 + speedRatio * 1.2) * flicker;
+    for (const flame of flames) {
+      flame.scale.set(1, flameScaleY, 1);
+    }
+  }
+
+  function reset() {
+    root.position.set(0, 0, 0);
+    hull.rotation.set(-Math.PI / 2, 0, 0);
+    state.speed = 20;
+    state.vx = 0;
+    state.vy = 0;
+    state.invulnTimer = 0;
+    root.visible = true;
+  }
+
+  return { root, hull, state, update, triggerHit, reset };
+
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\src\scene\sky.js =====
+import * as THREE from 'three/webgpu';
+
+function createStarfieldTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 2048;
+  canvas.height = 1024;
+  const ctx = canvas.getContext('2d');
+
+  // Deep space background
+  ctx.fillStyle = '#03050a';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Subtle nebula clouds
+  const nebulae = [
+    { x: 500, y: 400, r: 420, color: 'rgba(37, 99, 235, 0.14)' },
+    { x: 1450, y: 620, r: 480, color: 'rgba(139, 92, 246, 0.12)' },
+    { x: 1050, y: 260, r: 340, color: 'rgba(14, 165, 233, 0.10)' },
+  ];
+  for (const n of nebulae) {
+    const grad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r);
+    grad.addColorStop(0, n.color);
+    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+
+  // Stars with varied brightness and tint
+  const starColors = ['#ffffff', '#dbeafe', '#fef3c7', '#bfdbfe'];
+  for (let i = 0; i < 2400; i++) {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height;
+    const size = Math.random() < 0.92 ? Math.random() * 1.4 + 0.4 : Math.random() * 2.4 + 1.2;
+    ctx.fillStyle = starColors[Math.floor(Math.random() * starColors.length)];
+    ctx.globalAlpha = 0.4 + Math.random() * 0.6;
+    ctx.beginPath();
+    ctx.arc(x, y, size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1.0;
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace; // T1: sRGB for color maps
+  return tex;
+}
+
+export function createSky() {
+  const geo = new THREE.SphereGeometry(4000, 32, 24);
+  const mat = new THREE.MeshBasicMaterial({
+    map: createStarfieldTexture(),
+    side: THREE.BackSide,
+    depthWrite: false, // Section 4: prevent sky from interfering with depth buffer
+  });
+
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.name = 'SkySphere';
+
+  function update(camera) {
+    mesh.position.copy(camera.position);
+  }
+
+  return { mesh, update };
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\src\textures\pbrMaps.js =====
+import * as THREE from 'three/webgpu';
+
+// Helper: convert a 2D grayscale height array [0..1] into a tangent-space normal map
+function heightToNormalTexture(heightData, size, strength = 2.5) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const img = ctx.createImageData(size, size);
+  const out = img.data;
+
+  const sample = (x, y) => {
+    const wx = ((x % size) + size) % size;
+    const wy = ((y % size) + size) % size;
+    return heightData[wy * size + wx];
+  };
+
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      // Central finite differences (dh/dx, dh/dy)
+      const dx = (sample(x + 1, y) - sample(x - 1, y)) * strength;
+      const dy = (sample(x, y + 1) - sample(x, y - 1)) * strength;
+
+      // Tangent-space normal: (-dh/dx, -dh/dy, 1) normalized
+      let nx = -dx;
+      let ny = -dy;
+      let nz = 1.0;
+      const invLen = 1.0 / Math.hypot(nx, ny, nz);
+      nx *= invLen;
+      ny *= invLen;
+      nz *= invLen;
+
+      // Pack [-1, 1] -> [0, 255]
+      const idx = (y * size + x) * 4;
+      out[idx] = Math.round((nx * 0.5 + 0.5) * 255);
+      out[idx + 1] = Math.round((ny * 0.5 + 0.5) * 255);
+      out[idx + 2] = Math.round((nz * 0.5 + 0.5) * 255);
+      out[idx + 3] = 255;
+    }
+  }
+
+  ctx.putImageData(img, 0, 0);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.NoColorSpace; // T1/T4: Normal maps MUST be linear
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.generateMipmaps = true; // T5
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.anisotropy = 8;
+  return tex;
+}
+
+function finalizeTexture(canvas, isColor = true) {
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = isColor ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.generateMipmaps = true;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.anisotropy = 8;
+  return tex;
+}
+
+// Ship hull PBR set: panel seams, rivets, roughness contrast, and glowing cyan vents
+export function createShipPBRMaps(size = 512) {
+  const height = new Float32Array(size * size);
+
+  const albedoCanvas = document.createElement('canvas');
+  const roughCanvas = document.createElement('canvas');
+  const emissiveCanvas = document.createElement('canvas');
+  albedoCanvas.width = roughCanvas.width = emissiveCanvas.width = size;
+  albedoCanvas.height = roughCanvas.height = emissiveCanvas.height = size;
+
+  const aCtx = albedoCanvas.getContext('2d');
+  const rCtx = roughCanvas.getContext('2d');
+  const eCtx = emissiveCanvas.getContext('2d');
+
+  // Clean metallic base
+  aCtx.fillStyle = '#cbd5e1';
+  aCtx.fillRect(0, 0, size, size);
+
+  // Brushed metal roughness base (~0.30)
+  rCtx.fillStyle = 'rgb(78, 78, 78)';
+  rCtx.fillRect(0, 0, size, size);
+
+  // Non-emissive black base
+  eCtx.fillStyle = '#000000';
+  eCtx.fillRect(0, 0, size, size);
+
+  height.fill(0.75);
+
+  // Subtle horizontal brushed-metal streaks
+  for (let i = 0; i < 600; i++) {
+    const y = Math.random() * size;
+    const x = Math.random() * size;
+    const len = 30 + Math.random() * 120;
+    const alpha = 0.03 + Math.random() * 0.05;
+    aCtx.fillStyle = i % 2 === 0 ? `rgba(255,255,255,${alpha})` : `rgba(30,41,59,${alpha})`;
+    aCtx.fillRect(x, y, len, 1.5);
+
+    const rVal = 60 + Math.floor(Math.random() * 45);
+    rCtx.fillStyle = `rgba(${rVal},${rVal},${rVal},0.25)`;
+    rCtx.fillRect(x, y, len, 2);
+  }
+
+  // Sparse, thin sci-fi armor seams (not a heavy 4x4 grid)
+  const seams = [size * 0.25, size * 0.75];
+  aCtx.strokeStyle = 'rgba(51, 65, 85, 0.55)';
+  aCtx.lineWidth = 2;
+  rCtx.strokeStyle = 'rgb(190, 190, 190)';
+  rCtx.lineWidth = 2;
+
+  for (const p of seams) {
+    aCtx.beginPath(); aCtx.moveTo(0, p); aCtx.lineTo(size, p); aCtx.stroke();
+    rCtx.beginPath(); rCtx.moveTo(0, p); rCtx.lineTo(size, p); rCtx.stroke();
+
+    const row = Math.floor(p);
+    for (let x = 0; x < size; x++) {
+      height[row * size + x] = 0.35;
+      height[((row + 1) % size) * size + x] = 0.35;
+    }
+  }
+
+  // Single subtle emissive accent line (used on wings, won't overwhelm the hull)
+  eCtx.fillStyle = '#d4ff00';
+  eCtx.fillRect(0, size * 0.5 - 2, size, 3);
+
+  return {
+    map: finalizeTexture(albedoCanvas, true),
+    normalMap: heightToNormalTexture(height, size, 2.0),
+    roughnessMap: finalizeTexture(roughCanvas, false),
+    emissiveMap: finalizeTexture(emissiveCanvas, true),
+  };
+}
+
+// Asteroid rocky PBR set: craters + pitted rock (grayscale albedo so instanceColor tints cleanly)
+export function createAsteroidPBRMaps(size = 512) {
+  const height = new Float32Array(size * size);
+
+  // Layered tileable noise
+  for (let y = 0; y < size; y++) {
+    const v = (y / size) * Math.PI * 2;
+    for (let x = 0; x < size; x++) {
+      const u = (x / size) * Math.PI * 2;
+      const n =
+        Math.sin(u * 3 + v * 2) * 0.25 +
+        Math.cos(u * 7 - v * 5) * 0.15 +
+        Math.sin(u * 13 + v * 11) * 0.08 +
+        Math.cos(u * 23 - v * 19) * 0.05;
+      height[y * size + x] = 0.55 + n;
+    }
+  }
+
+  // Stamp procedural craters into the height map
+  const craterCount = 26;
+  for (let c = 0; c < craterCount; c++) {
+    const cx = Math.random() * size;
+    const cy = Math.random() * size;
+    const rad = 14 + Math.random() * 34;
+
+    for (let dy = -Math.ceil(rad * 1.3); dy <= Math.ceil(rad * 1.3); dy++) {
+      for (let dx = -Math.ceil(rad * 1.3); dx <= Math.ceil(rad * 1.3); dx++) {
+        const dist = Math.hypot(dx, dy) / rad;
+        if (dist > 1.25) continue;
+
+        const wx = ((Math.floor(cx + dx) % size) + size) % size;
+        const wy = ((Math.floor(cy + dy) % size) + size) % size;
+        const idx = wy * size + wx;
+
+        if (dist < 1.0) {
+          // Bowl depression
+          height[idx] -= (1 - dist * dist) * 0.35;
+        } else {
+          // Raised crater rim
+          const rim = Math.sin(((dist - 1.0) / 0.25) * Math.PI);
+          height[idx] += rim * 0.12;
+        }
+      }
+    }
+  }
+
+  // Build albedo & roughness canvases from the height field
+  const albedoCanvas = document.createElement('canvas');
+  const roughCanvas = document.createElement('canvas');
+  albedoCanvas.width = roughCanvas.width = size;
+  albedoCanvas.height = roughCanvas.height = size;
+
+  const aCtx = albedoCanvas.getContext('2d');
+  const rCtx = roughCanvas.getContext('2d');
+  const aImg = aCtx.createImageData(size, size);
+  const rImg = rCtx.createImageData(size, size);
+
+  for (let i = 0; i < size * size; i++) {
+    const h = Math.max(0, Math.min(1, height[i]));
+    // High-contrast grayscale rock (multiplied by InstancedMesh instanceColor)
+    const lum = Math.round(110 + h * 135);
+    // Craters are dustier/rougher, ridges slightly less rough
+    const rough = Math.round(240 - h * 65);
+
+    const p = i * 4;
+    aImg.data[p] = aImg.data[p + 1] = aImg.data[p + 2] = lum;
+    aImg.data[p + 3] = 255;
+
+    rImg.data[p] = rImg.data[p + 1] = rImg.data[p + 2] = rough;
+    rImg.data[p + 3] = 255;
+  }
+
+  aCtx.putImageData(aImg, 0, 0);
+  rCtx.putImageData(rImg, 0, 0);
+
+  return {
+    map: finalizeTexture(albedoCanvas, true),
+    normalMap: heightToNormalTexture(height, size, 4.0),
+    roughnessMap: finalizeTexture(roughCanvas, false),
+  };
+}
+
+===== C:\Users\Abdul Rehman\Desktop\CS405-Project2-SpaceRacer\src\ui\hud.js =====
+export function createHUD({ onStart, onRestart }) {
+  // Inject HUD styles
+  const style = document.createElement('style');
+  style.textContent = `
+    @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Silkscreen:wght@400;700&display=swap');
+
+    :root {
+      --hud-lime: #d4ff00;
+      --hud-lime-dim: rgba(212, 255, 0, 0.28);
+      --hud-bg: rgba(6, 10, 8, 0.72);
+      --hud-warn: #facc15;
+      --hud-crit: #ef4444;
+    }
+
+    #hud-root {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      font-family: 'Share Tech Mono', monospace;
+      color: var(--hud-lime);
+      user-select: none;
+      overflow: hidden;
+    }
+
+    /* Subtle CRT scanline overlay */
+    #hud-root::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0, 0, 0, 0.14) 4px
+      );
+      pointer-events: none;
+    }
+
+    .hud-panel {
+      position: absolute;
+      background: var(--hud-bg);
+      border: 1px solid var(--hud-lime);
+      box-shadow: 0 0 12px rgba(212, 255, 0, 0.12), inset 0 0 18px rgba(212, 255, 0, 0.04);
+      padding: 10px 14px;
+      backdrop-filter: blur(2px);
+    }
+
+    /* Tactical corner notch */
+    .hud-panel::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      right: -1px;
+      width: 10px;
+      height: 10px;
+      background: linear-gradient(135deg, transparent 50%, var(--hud-lime) 50%);
+    }
+
+    .hud-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      border-bottom: 1px solid var(--hud-lime-dim);
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .hud-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--hud-lime);
+      box-shadow: 0 0 6px var(--hud-lime);
+      animation: hudBlink 1.2s infinite;
+    }
+
+    @keyframes hudBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.2; }
+    }
+
+    /* Top-Left: Hull & Status */
+    #hud-hull { top: 18px; left: 18px; width: 230px; }
+
+    .hull-cells {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .hull-cell {
+      flex: 1;
+      height: 14px;
+      border: 1px solid var(--hud-lime-dim);
+      background: rgba(212, 255, 0, 0.08);
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    .hull-cell.active-high { background: #84cc16; box-shadow: 0 0 8px #84cc16; border-color: #bef264; }
+    .hull-cell.active-mid  { background: #facc15; box-shadow: 0 0 8px #facc15; border-color: #fef08a; }
+    .hull-cell.active-low  { background: #ef4444; box-shadow: 0 0 8px #ef4444; border-color: #fca5a5; }
+
+    .hud-sub {
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      opacity: 0.9;
+    }
+
+    /* Top-Right: Score & Planet Distance */
+    #hud-telemetry { top: 18px; right: 18px; width: 240px; }
+
+    .score-val {
+      font-family: 'Silkscreen', monospace;
+      font-size: 24px;
+      letter-spacing: 2px;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      text-shadow: 0 0 10px rgba(212, 255, 0, 0.45);
+    }
+
+    .dist-bar-wrap {
+      height: 8px;
+      border: 1px solid var(--hud-lime-dim);
+      background: rgba(212, 255, 0, 0.06);
+      margin-top: 4px;
+      overflow: hidden;
+    }
+
+    .dist-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--hud-lime) 0px,
+        var(--hud-lime) 6px,
+        transparent 6px,
+        transparent 8px
+      );
+      transition: width 0.1s linear;
+    }
+
+    /* Bottom-Left: Vertical Velocity Gauge */
+    #hud-speed {
+      bottom: 18px;
+      left: 18px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-end;
+    }
+
+    .speed-bars {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 3px;
+      width: 22px;
+    }
+
+    .speed-seg {
+      height: 6px;
+      border: 1px solid var(--hud-lime-dim);
+      background: transparent;
+    }
+
+    .speed-seg.on {
+      background: var(--hud-lime);
+      box-shadow: 0 0 6px rgba(212, 255, 0, 0.6);
+    }
+
+    .speed-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+    }
+
+    .speed-num {
+      font-family: 'Silkscreen', monospace;
+      font-size: 20px;
+    }
+
+    /* Bottom-Right: Tactical Radar Scope */
+    #hud-radar {
+      bottom: 18px;
+      right: 18px;
+      width: 112px;
+      height: 112px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .radar-circle {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      border: 1px solid var(--hud-lime);
+      background:
+        radial-gradient(circle, transparent 48%, var(--hud-lime-dim) 49%, transparent 50%),
+        linear-gradient(to right, transparent 49.5%, var(--hud-lime-dim) 50%, transparent 50.5%),
+        linear-gradient(to bottom, transparent 49.5%, var(--hud-lime-dim) 50%, transparent 50.5%);
+      overflow: hidden;
+    }
+
+    .radar-sweep {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, rgba(212, 255, 0, 0.38) 0deg, transparent 70deg);
+      animation: radarSpin 2.6s linear infinite;
+    }
+
+    @keyframes radarSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    #hud-radar-canvas {
+        position: absolute;
+        inset: 0;
+        width: 92px;
+        height: 92px;
+    }
+
+    /* Center Crosshair */
+    #hud-crosshair {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 34px;
+      height: 34px;
+      transform: translate(-50%, -50%);
+      opacity: 0.7;
+    }
+
+    /* Fullscreen Overlays (Start / Win / Game Over) */
+    #hud-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(3, 6, 5, 0.78);
+      backdrop-filter: blur(4px);
+      pointer-events: auto;
+    }
+
+    #hud-overlay.hidden { display: none; }
+
+    .overlay-box {
+      width: 440px;
+      max-width: 90vw;
+      background: rgba(6, 10, 8, 0.94);
+      border: 2px solid var(--hud-lime);
+      box-shadow: 0 0 30px rgba(212, 255, 0, 0.18);
+      padding: 28px 32px;
+      text-align: center;
+      font-family: 'Share Tech Mono', monospace;
+      color: var(--hud-lime);
+    }
+
+    .overlay-title {
+      font-family: 'Silkscreen', monospace;
+      font-size: 32px;
+      letter-spacing: 3px;
+      margin: 0 0 8px;
+      text-shadow: 0 0 14px rgba(212, 255, 0, 0.5);
+    }
+
+    .overlay-sub {
+      font-size: 13px;
+      opacity: 0.85;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .overlay-controls {
+      text-align: left;
+      font-size: 12px;
+      border: 1px solid var(--hud-lime-dim);
+      padding: 10px 14px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+    }
+
+    .hud-btn {
+      font-family: 'Silkscreen', monospace;
+      font-size: 15px;
+      padding: 12px 28px;
+      background: var(--hud-lime);
+      color: #050806;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: transform 0.1s, box-shadow 0.15s;
+    }
+
+    .hud-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 18px rgba(212, 255, 0, 0.7);
+    }
+  `;
+  document.head.appendChild(style);
+
+  // Build HUD DOM
+  const root = document.createElement('div');
+  root.id = 'hud-root';
+  root.innerHTML = `
+    <div id="hud-hull" class="hud-panel">
+      <div class="hud-header">
+        <span>SYS // HULL INTEGRITY</span>
+        <span class="hud-dot"></span>
+      </div>
+      <div class="hull-cells" id="hud-hull-cells">
+        <div class="hull-cell"></div>
+        <div class="hull-cell"></div>
+        <div class="hull-cell"></div>
+      </div>
+      <div class="hud-sub">
+        <span id="hud-status">NOMINAL</span>
+        <span id="hud-lives-text">3 / 3</span>
+      </div>
+    </div>
+
+    <div id="hud-telemetry" class="hud-panel">
+      <div class="hud-header">
+        <span>TELEMETRY // SCORE</span>
+        <span>[01]</span>
+      </div>
+      <div class="score-val" id="hud-score">000000</div>
+      <div class="hud-sub">
+        <span>TARGET DIST</span>
+        <span id="hud-dist">2400m</span>
+      </div>
+      <div class="dist-bar-wrap">
+        <div class="dist-bar-fill" id="hud-dist-bar"></div>
+      </div>
+    </div>
+
+    <div id="hud-speed" class="hud-panel">
+      <div class="speed-bars" id="hud-speed-bars">
+        ${Array.from({ length: 8 }, () => '<div class="speed-seg"></div>').join('')}
+      </div>
+      <div class="speed-meta">
+        <span style="font-size:10px; opacity:0.7;">THRUST VEL</span>
+        <span class="speed-num" id="hud-vel">000</span>
+        <span id="hud-cam" style="font-size:11px;">CAM: CHASE</span>
+      </div>
+    </div>
+
+    <div id="hud-radar" class="hud-panel">
+        <div class="radar-circle">
+            <div class="radar-sweep"></div>
+            <canvas id="hud-radar-canvas" width="92" height="92"></canvas>
+        </div>
+    </div>
+
+    <svg id="hud-crosshair" viewBox="0 0 36 36" fill="none">
+      <path d="M12 4 H4 V12 M24 4 H32 V12 M12 32 H4 V24 M24 32 H32 V24" stroke="#d4ff00" stroke-width="1.5"/>
+      <circle cx="18" cy="18" r="1.5" fill="#d4ff00"/>
+    </svg>
+  `;
+  document.body.appendChild(root);
+
+  // Build Overlay DOM
+  const overlay = document.createElement('div');
+  overlay.id = 'hud-overlay';
+  overlay.innerHTML = `
+    <div class="overlay-box">
+      <h1 class="overlay-title" id="ov-title">SPACE RACER</h1>
+      <p class="overlay-sub" id="ov-sub">NAVIGATE THE ASTEROID FIELD. REACH THE TARGET PLANET.</p>
+      <div class="overlay-controls">
+        <span><b>W / S</b> : PITCH</span>
+        <span><b>A / D</b> : YAW / ROLL</span>
+        <span><b>SHIFT / CTRL</b> : THRUST</span>
+        <span><b>SPACE</b> : FIRE LASERS</span>
+        <span><b>V</b> : CAMERA VIEW</span>
+        <span><b>G</b> : GOD MODE</span>
+      </div>
+      <button class="hud-btn" id="ov-btn">INITIATE LAUNCH</button>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+
+  // Cache DOM refs
+  const hullCells = Array.from(document.querySelectorAll('#hud-hull-cells .hull-cell'));
+  const statusEl = document.getElementById('hud-status');
+  const livesTextEl = document.getElementById('hud-lives-text');
+  const scoreEl = document.getElementById('hud-score');
+  const distEl = document.getElementById('hud-dist');
+  const distBarEl = document.getElementById('hud-dist-bar');
+  const speedSegs = Array.from(document.querySelectorAll('#hud-speed-bars .speed-seg'));
+  const velEl = document.getElementById('hud-vel');
+  const camEl = document.getElementById('hud-cam');
+
+  const radarCanvas = document.getElementById('hud-radar-canvas');
+  const radarCtx = radarCanvas.getContext('2d');
+  const _tmpMat = new Float32Array(16); // avoids allocations
+
+  const ovTitle = document.getElementById('ov-title');
+  const ovSub = document.getElementById('ov-sub');
+  const ovBtn = document.getElementById('ov-btn');
+
+  let currentMode = 'start';
+  ovBtn.addEventListener('click', () => {
+    overlay.classList.add('hidden');
+    if (currentMode === 'start') onStart?.();
+    else onRestart?.();
+  });
+
+  function update({ lives, maxLives = 3, score, speed, minSpeed = 20, maxSpeed = 140, distance, totalDistance = 2400, cameraMode = 'CHASE', invulnerable = false, godMode = false, radar = null,}) {
+    // Hull cells
+    const colorClass = lives >= 3 ? 'active-high' : lives === 2 ? 'active-mid' : 'active-low';
+    hullCells.forEach((cell, i) => {
+      cell.className = 'hull-cell' + (i < lives ? ` ${colorClass}` : '');
+    });
+    livesTextEl.textContent = `${lives} / ${maxLives}`;
+
+    if (godMode) statusEl.textContent = 'GOD MODE';
+    else if (invulnerable) statusEl.textContent = 'SHIELD SYNC...';
+    else if (lives <= 1) statusEl.textContent = 'CRITICAL HULL';
+    else statusEl.textContent = 'NOMINAL';
+
+    // Score & Distance
+    scoreEl.textContent = String(Math.floor(score)).padStart(6, '0');
+    const clampedDist = Math.max(0, Math.round(distance));
+    distEl.textContent = `${clampedDist}m`;
+    const progress = Math.max(0, Math.min(100, (1 - clampedDist / totalDistance) * 100));
+    distBarEl.style.width = `${progress}%`;
+
+    // Velocity segments
+    velEl.textContent = String(Math.round(speed)).padStart(3, '0');
+    const ratio = Math.max(0, Math.min(1, (speed - minSpeed) / (maxSpeed - minSpeed)));
+    const litCount = Math.max(1, Math.round(ratio * speedSegs.length));
+    speedSegs.forEach((seg, i) => seg.classList.toggle('on', i < litCount));
+
+    camEl.textContent = `CAM: ${cameraMode.toUpperCase()}`;
+
+    // Live Tactical Radar (X/Z top-down, ship at center, -Z is up)
+    if (radar && radar.shipPos) {
+      const ctx = radarCtx;
+      const cx = 46, cy = 46, maxR = 41;
+      const range = 220; // world units visible on scope
+      ctx.clearRect(0, 0, 92, 92);
+
+      // 1. Nearby asteroids (lime blips)
+      if (radar.asteroidsMesh) {
+        const mesh = radar.asteroidsMesh;
+        const arr = mesh.instanceMatrix.array;
+        ctx.fillStyle = '#d4ff00';
+        for (let i = 0; i < mesh.count; i++) {
+          const o = i * 16;
+          // Skip destroyed asteroids (scaled to 0)
+          if (arr[o] * arr[o] + arr[o + 1] * arr[o + 1] + arr[o + 2] * arr[o + 2] < 0.001) continue;
+
+          const dx = arr[o + 12] - radar.shipPos.x;
+          const dz = arr[o + 14] - radar.shipPos.z;
+          const dist = Math.hypot(dx, dz);
+          if (dist > range) continue;
+
+          const px = cx + (dx / range) * maxR;
+          const py = cy + (dz / range) * maxR; // -Z is up
+          ctx.fillRect(px - 1, py - 1, 2.5, 2.5);
+        }
+      }
+
+      // 2. Target planet (orange blip, clamped to rim when far away)
+      if (radar.planetPos) {
+        const dx = radar.planetPos.x - radar.shipPos.x;
+        const dz = radar.planetPos.z - radar.shipPos.z;
+        const dist = Math.hypot(dx, dz) || 1;
+        const clamped = Math.min(dist / range, 1);
+        const px = cx + (dx / dist) * clamped * maxR;
+        const py = cy + (dz / dist) * clamped * maxR;
+
+        ctx.beginPath();
+        ctx.arc(px, py, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#fb923c';
+        ctx.fill();
+      }
+
+      // 3. Ship marker at center
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 3.5);
+      ctx.lineTo(cx - 2.5, cy + 2.5);
+      ctx.lineTo(cx + 2.5, cy + 2.5);
+      ctx.closePath();
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+    }
+    
+  }
+
+  function showOverlay(type, { score = 0 } = {}) {
+    currentMode = type;
+    overlay.classList.remove('hidden');
+    if (type === 'win') {
+      ovTitle.textContent = 'ORBIT REACHED';
+      ovSub.textContent = `MISSION COMPLETE // FINAL SCORE: ${Math.floor(score)}`;
+      ovBtn.textContent = 'FLY AGAIN';
+    } else if (type === 'gameover') {
+      ovTitle.textContent = 'HULL BREACHED';
+      ovSub.textContent = `SHIP DESTROYED // FINAL SCORE: ${Math.floor(score)}`;
+      ovBtn.textContent = 'RETRY MISSION';
+    } else {
+      ovTitle.textContent = 'SPACE RACER';
+      ovSub.textContent = 'NAVIGATE THE ASTEROID FIELD. REACH THE TARGET PLANET.';
+      ovBtn.textContent = 'INITIATE LAUNCH';
+    }
+  }
+
+  return { update, showOverlay };
+}
+

@@ -77,7 +77,7 @@ window.addEventListener('keydown', (e) => {
     if (godMode.active) {
       godMode.exit();
     } else {
-      godMode.enter(ship.root.position);
+      godMode.enter();
     }
   }
   if (godMode.active) {
@@ -140,7 +140,7 @@ async function start() {
 
     // Camera routing
     if (godMode.active) {
-      godMode.update();
+      godMode.update(rawDt);
     } else if (gameState === 'start') {
       introCam.updateIdle(now * 0.001);
     } else if (gameState === 'intro') {
@@ -180,6 +180,7 @@ async function start() {
         asteroidsMesh: asteroids.mesh,
       },
     });
+    
     post.update(rawDt);
     post.render();
   });
