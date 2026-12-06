@@ -60,6 +60,18 @@ let lives = 3;
 let score = 0;
 let gameState = 'start'; // 'start' | 'intro' | 'playing' | 'won' | 'gameover'
 
+function restartGame() {
+  lives = 3;
+  score = 0;
+  ship.reset();
+  asteroids.reset();
+  lasers.reset();
+  camController.reset();
+  introCam.reset();
+  hud.hideOverlay();
+  gameState = 'intro';
+}
+
 // Tactical HUD & Overlays (G7, G8)
 const hud = createHUD({
   onStart: () => {
@@ -86,6 +98,21 @@ window.addEventListener('keydown', (e) => {
     } else if (e.code === 'Digit2') {
       godMode.focusOn(planet.mesh.position, new THREE.Vector3(0, 60, 280));
     }
+  }
+  // Pause toggle (P)
+  if (e.code === 'KeyP' && !godMode.active) {
+    if (gameState === 'playing') {
+      gameState = 'paused';
+      hud.showOverlay('paused');
+    } else if (gameState === 'paused') {
+      hud.hideOverlay();
+      gameState = 'playing';
+    }
+  }
+
+  // Restart without page reload (R)
+  if (e.code === 'KeyR' && !godMode.active && gameState !== 'start') {
+    restartGame();
   }
 });
 
@@ -128,7 +155,7 @@ async function start() {
 
       const hits = lasers.update(gameDt, asteroids);
       if (hits > 0) {
-        score += hits * 100;
+        score += hits;
       }
 
       // G2: Win when entering 1.5 * radius around the target planet

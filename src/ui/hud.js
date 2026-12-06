@@ -1,4 +1,4 @@
-export function createHUD({ onStart, onRestart }) {
+export function createHUD({ onStart, onRestart, onResume }) {
   // Inject HUD styles
   const style = document.createElement('style');
   style.textContent = `
@@ -383,6 +383,8 @@ export function createHUD({ onStart, onRestart }) {
         <span><b>SPACE</b> : FIRE LASERS</span>
         <span><b>V</b> : CAMERA VIEW</span>
         <span><b>G</b> : GOD MODE</span>
+        <span><b>P</b> : PAUSE</span>
+        <span><b>R</b> : RESTART</span>
       </div>
       <button class="hud-btn" id="ov-btn">INITIATE LAUNCH</button>
     </div>
@@ -414,6 +416,10 @@ export function createHUD({ onStart, onRestart }) {
     if (currentMode === 'start') onStart?.();
     else onRestart?.();
   });
+
+  function hideOverlay() {
+    overlay.classList.add('hidden');
+  }
 
   function update({ lives, maxLives = 3, score, speed, minSpeed = 20, maxSpeed = 140, distance, totalDistance = 2400, cameraMode = 'CHASE', invulnerable = false, godMode = false, radar = null,}) {
     // Hull cells
@@ -503,12 +509,16 @@ export function createHUD({ onStart, onRestart }) {
     overlay.classList.remove('hidden');
     if (type === 'win') {
       ovTitle.textContent = 'ORBIT REACHED';
-      ovSub.textContent = `MISSION COMPLETE // FINAL SCORE: ${Math.floor(score)}`;
+      ovSub.textContent = `MISSION COMPLETE // ASTEROIDS DESTROYED: ${Math.floor(score)}`;
       ovBtn.textContent = 'FLY AGAIN';
     } else if (type === 'gameover') {
       ovTitle.textContent = 'HULL BREACHED';
-      ovSub.textContent = `SHIP DESTROYED // FINAL SCORE: ${Math.floor(score)}`;
+      ovSub.textContent = `SHIP DESTROYED // ASTEROIDS DESTROYED: ${Math.floor(score)}`;
       ovBtn.textContent = 'RETRY MISSION';
+    } else if (type === 'paused') {
+      ovTitle.textContent = 'PAUSED';
+      ovSub.textContent = 'PRESS P TO RESUME OR R TO RESTART MISSION.';
+      ovBtn.textContent = 'RESUME';
     } else {
       ovTitle.textContent = 'SPACE RACER';
       ovSub.textContent = 'NAVIGATE THE ASTEROID FIELD. REACH THE TARGET PLANET.';
@@ -516,5 +526,6 @@ export function createHUD({ onStart, onRestart }) {
     }
   }
 
-  return { update, showOverlay };
+  return { update, showOverlay, hideOverlay };
+  
 }
