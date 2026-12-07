@@ -78,9 +78,13 @@ const hud = createHUD({
     introCam.reset();
     gameState = 'intro';
   },
-  onRestart: () => {
-    window.location.reload();
+  onResume: () => {
+    if (gameState === 'paused') {
+      hud.hideOverlay();
+      gameState = 'playing';
+    }
   },
+  onRestart: restartGame,
 });
 
 // God Mode toggle (G) + quick inspection focus (1: Ship, 2: Planet)
