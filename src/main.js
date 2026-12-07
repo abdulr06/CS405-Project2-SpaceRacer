@@ -11,6 +11,7 @@ import { createPlanet } from './scene/planet.js';
 import { setupEnvironment } from './scene/environment.js';
 import { createPostProcessing } from './post/postProcessing.js';
 import { createHUD } from './ui/hud.js';
+import { createAudio } from './game/audio.js';
 
 const scene = new THREE.Scene();
 
@@ -27,11 +28,21 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 document.body.appendChild(renderer.domElement);
 
-// Star light source (S3)
-const starLight = new THREE.DirectionalLight(0xffffff, 3.0);
+// Star light source + visible blooming sun (S3)
+const starLight = new THREE.DirectionalLight(0xffe8c2, 3.2);
 starLight.position.set(150, 90, 60);
 scene.add(starLight);
 scene.add(new THREE.AmbientLight(0x1a1f2e, 0.35));
+
+const starDir = starLight.position.clone().normalize();
+const starMesh = new THREE.Mesh(
+  new THREE.SphereGeometry(140, 24, 16),
+  new THREE.MeshBasicMaterial({
+    color: new THREE.Color(0xfff1d0).multiplyScalar(3.5),
+    toneMapped: false,
+  })
+);
+scene.add(starMesh);
 
 // 3-level Ship Scene Graph (S1, G1)
 const ship = createShip();
@@ -54,7 +65,8 @@ const camController = createCameraController(camera, ship);
 const godMode = createGodMode(camera, renderer.domElement);
 const introCam = createIntroCamera(camera, ship);
 
-const lasers = createLaserSystem(scene, ship);
+const audio = createAudio();
+const lasers = createLaserSystem(scene, ship, audio.playLaser);
 
 let lives = 3;
 let score = 0;
@@ -137,7 +149,7 @@ async function start() {
     const rawDt = Math.min((now - lastTime) / 1000, 0.1);
     lastTime = now;
 
-    // Pause gameplay during Start, Intro, Win/GameOver, or God Mode
+    // Pause gameplay during Start, Intro, Paused, Win/GameOver, or God Mode
     const gameDt = !godMode.active && gameState === 'playing' ? rawDt : 0;
 
     ship.update(gameDt);
@@ -150,6 +162,7 @@ async function start() {
       if (checkShipAsteroidCollisions(ship, asteroids)) {
         lives = Math.max(0, lives - 1);
         post.triggerHitFlash();
+        audio.playHit(); // <-- NEW
 
         if (lives === 0) {
           gameState = 'gameover';
@@ -160,6 +173,7 @@ async function start() {
       const hits = lasers.update(gameDt, asteroids);
       if (hits > 0) {
         score += hits;
+        audio.playExplosion(); // <-- NEW
       }
 
       // G2: Win when entering 1.5 * radius around the target planet
@@ -185,6 +199,7 @@ async function start() {
     }
 
     sky.update(camera);
+    starMesh.position.copy(camera.position).addScaledVector(starDir, 3200); // <-- NEW
 
     // Update HUD telemetry
     const activeCamLabel = godMode.active
@@ -211,10 +226,11 @@ async function start() {
         asteroidsMesh: asteroids.mesh,
       },
     });
-    
+
     post.update(rawDt);
     post.render();
   });
+  
 }
 
 start();
