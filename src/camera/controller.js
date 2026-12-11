@@ -73,6 +73,8 @@ export function createCameraController(camera, ship) {
       if (transT >= 1) {
         mode = targetMode;
         camVel.set(0, 0, -ship.state.speed);
+        lookPos.copy(desiredLook);
+        lookVel.set(0, 0, -ship.state.speed);
       }
       return;
     }
