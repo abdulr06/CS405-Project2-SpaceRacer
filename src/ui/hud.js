@@ -414,6 +414,7 @@ export function createHUD({ onStart, onRestart, onResume }) {
   ovBtn.addEventListener('click', () => {
     overlay.classList.add('hidden');
     if (currentMode === 'start') onStart?.();
+    else if (currentMode === 'paused') onResume?.();
     else onRestart?.();
   });
 
