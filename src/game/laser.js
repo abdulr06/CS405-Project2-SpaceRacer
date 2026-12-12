@@ -1,7 +1,8 @@
 import * as THREE from 'three/webgpu';
 import { segmentIntersectsSphere } from './collision.js';
 
-export function createLaserSystem(scene, ship) {
+export function createLaserSystem(scene, ship, onFire) {
+
   const boltGeo = new THREE.CylinderGeometry(0.12, 0.12, 3.6, 8);
   boltGeo.rotateX(Math.PI / 2); // align along Z
   const boltMat = new THREE.MeshBasicMaterial({
@@ -51,6 +52,8 @@ export function createLaserSystem(scene, ship) {
       vel,
       life: BOLT_LIFETIME,
     });
+    
+    onFire?.();
   }
 
   function spawnExplosion(position, scale) {
@@ -181,5 +184,7 @@ export function createLaserSystem(scene, ship) {
     cooldown = 0;
   }
 
+  
   return { update, reset };
+
 }

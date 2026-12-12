@@ -1,0 +1,2556 @@
+﻿===== index.html =====
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Space Racer â€” CS405</title>
+    <style>
+      body { margin: 0; overflow: hidden; background: #000; }
+      canvas { display: block; }
+    </style>
+  </head>
+  <body>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+
+===== package.json =====
+{
+  "name": "cs405-project2-spaceracer",
+  "version": "1.0.0",
+  "description": "",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  }
+}
+
+===== README.md =====
+# Space Racer â€” CS405 Project 2
+
+A 3D WebGPU space-racer built with **Three.js r187 (`0.187.0`)**, **WebGPURenderer**, and **Three.js Shading Language (TSL)**. Pilot a heavy interceptor through a drifting asteroid field, clear hazards with lasers, and reach the ringed target planet before losing all three lives.
+
+**GitHub Repository:** `[Insert your GitHub repository URL here]`
+
+---
+
+## How to Run
+
+Requires a current **Chrome** or **Edge** browser with WebGPU enabled and **Node.js** installed.
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local Vite URL printed in the terminal (typically `http://localhost:5173`).
+
+---
+
+## Controls
+
+| Key | Action |
+| :--- | :--- |
+| **W / S** or **â†‘ / â†“** | Pitch / Steer up & down |
+| **A / D** or **â† / â†’** | Yaw / Steer left & right |
+| **Shift** | Boost thrust (up to max speed) |
+| **C** or **Ctrl** | Brake (down to min speed, never stops) |
+| **Space** | Fire lasers (hold for continuous fire) |
+| **V** | Toggle Chase / Cockpit camera (BÃ©zier transition) |
+| **P** | Pause / Resume game |
+| **R** | Restart mission in place (no page reload) |
+| **G** | Toggle God Mode free camera (pauses gameplay) |
+| **God Mode: Mouse Drag** | Look around |
+| **God Mode: W A S D / Q E / Shift** | Fly freely / Down & Up / Speed boost |
+| **God Mode: 1 / 2** | Quick focus on Ship (`1`) or Target Planet (`2`) |
+
+---
+
+## Technique Table
+
+### Texture Mapping (`T1â€“T6`)
+
+| ID | Technique | Code Location | Where It Shows in the Game |
+| :--- | :--- | :--- | :--- |
+| **T1** | UV-mapped textures with correct colour spaces (`SRGBColorSpace` for colour, `NoColorSpace` for data) | `src/textures/pbrMaps.js` (`finalizeTexture`, `heightToNormalTexture`), `src/scene/planet.js` (`createPlanet`) | Ship hull, asteroids, and planet surface; colours stay accurate while normal and roughness maps remain linear. |
+| **T2** | Object-space spherical UV mapping in TSL + antimeridian seam fix | `src/scene/planet.js` (`createPlanet`, `mat.colorNode` using `positionLocal` and `.grad()`) | Target planet ahead in the corridor; texture rotates cleanly with the sphere with no vertical seam at the back. |
+| **T3** | Sky sphere surrounding the scene | `src/scene/sky.js` (`createSky`, `createStarfieldTexture`) | Starfield and subtle nebula clouds surrounding the corridor, centred on the camera with `depthWrite: false`. |
+| **T4** | Normal mapping | `src/textures/pbrMaps.js` (`heightToNormalTexture`), applied in `src/scene/ship.js` and `src/scene/asteroids.js` | Brushed armour panel seams on the ship hull and cratered rock relief on every asteroid. |
+| **T5** | Mipmaps & anisotropic filtering | `src/scene/planet.js` (`createPlanet`), `src/textures/pbrMaps.js` (`finalizeTexture`, `heightToNormalTexture`) | Distant asteroids and the target planet stay smooth and shimmer-free as you approach from 2,400 units away. |
+| **T6** | Non-albedo texture channels (roughness, emissive, alpha) | `src/textures/pbrMaps.js` (`createShipPBRMaps`, `createAsteroidPBRMaps`), `src/scene/planet.js` (`createRingTexture`) | Metallic vs. matte roughness contrast and glowing lime wing accents on the ship; translucent concentric bands on the planetary ring. |
+
+### Scene, Cameras & Lighting (`S1â€“S4`)
+
+| ID | Technique | Code Location | Where It Shows in the Game |
+| :--- | :--- | :--- | :--- |
+| **S1** | Multi-level animated ship scene graph (4 levels) | `src/scene/ship.js` (`createShip`: `root â†’ hull â†’ left/rightWingAssemble â†’ left/rightPod â†’ flames`) | Player ship banking/pitching smoothly with flickering thruster flames scaled by current speed. |
+| **S2** | Cubic BÃ©zier cameras (custom Bernstein evaluation) | `src/camera/bezier.js` (`evalCubicBezier`), `src/camera/intro.js`, `src/camera/controller.js` | 2-segment $C^1$ intro fly-in on launch; $C^1$ velocity-matched chase camera; local-frame BÃ©zier arc when switching to cockpit view (`V`). |
+| **S3** | Star light source & PBR lit materials | `src/main.js` (`starLight`, `starMesh`), `src/scene/planet.js`, `src/scene/ship.js`, `src/scene/asteroids.js` | Warm directional starlight with a visible blooming sun; clear day/night terminator across the target planet and asteroids. |
+| **S4** | Custom God Mode free camera with BÃ©zier return | `src/camera/godMode.js` (`createGodMode`) | Press `G` to freeze gameplay (`gameDt = 0`), fly freely with mouse drag + WASD/QE, and press `G` again to glide back along a BÃ©zier curve. |
+
+### Further Techniques (Section 3.3)
+
+| Technique | Code Location | Where It Shows in the Game |
+| :--- | :--- | :--- |
+| **Environment Mapping** | `src/scene/environment.js` (`setupEnvironment` via `PMREMGenerator`) | Metallic ship hull and cockpit canopy reflect the surrounding space nebula and starlight hotspots. |
+| **Multi-pass Post-Processing** | `src/post/postProcessing.js` (`createPostProcessing` via `RenderPipeline` & `BloomNode`) | Selective bloom on lasers, thrusters, and the sun; subtle screen vignette; red screen flash on asteroid collision. |
+| **GPU Instancing** | `src/scene/asteroids.js` (`createAsteroids` using `InstancedMesh` + `setColorAt`) | All 180 tumbling, drifting asteroids rendered in a single draw call with per-instance transforms and colour tints. |
+| **Procedural Geometry & Textures** | `src/scene/asteroids.js` (`createRockyGeometry`), `src/textures/pbrMaps.js` | Displaced dodecahedron rock geometry and procedural PBR height/normal/roughness/emissive maps. |
+| **Particle Effects** | `src/game/laser.js` (`spawnExplosion`) | Expanding flash sphere and flying rock fragments whenever a laser destroys an asteroid. |
+
+---
+
+## Assets & Licences
+
+* **`public/textures/planet_2k.jpg`** â€” 2K Jupiter equirectangular map from [Solar System Scope](https://www.solarsystemscope.com/textures/), licensed under **CC BY 4.0**.
+* All other textures (ship PBR maps, asteroid PBR maps, starfield sky, planetary ring, environment map), geometry, and Web Audio sound effects (`src/game/audio.js`) are generated procedurally in code.
+
+---
+
+## Reused Code & AI Assistance
+
+* **Reused code:** Built from scratch using Three.js r187 (`three/webgpu`, `three/tsl`) and its official `BloomNode` add-on. No external game engines, physics libraries, or camera-control add-ons were used.
+* **AI assistance:** Used an AI assistant (Gemini) for debugging and implementation adviceâ€”specifically for troubleshooting the TSL antimeridian mipmap seam fix (`.grad()`), checking $C^1$ BÃ©zier joint continuity, refining the ship's procedural geometry/palette, and diagnosing the planetary ring normal orientation. All code was reviewed, tested, and integrated into the project by me.
+
+===== src\main.js =====
+import * as THREE from 'three/webgpu';
+import { createShip } from './scene/ship.js';
+import { createSky } from './scene/sky.js';
+import { createAsteroids } from './scene/asteroids.js';
+import { createCameraController } from './camera/controller.js';
+import { createGodMode } from './camera/godMode.js';
+import { createIntroCamera } from './camera/intro.js';
+import { checkShipAsteroidCollisions } from './game/collision.js';
+import { createLaserSystem } from './game/laser.js';
+import { createPlanet } from './scene/planet.js';
+import { setupEnvironment } from './scene/environment.js';
+import { createPostProcessing } from './post/postProcessing.js';
+import { createHUD } from './ui/hud.js';
+import { createAudio } from './game/audio.js';
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+  60,
+  window.innerWidth / window.innerHeight,
+  0.5,
+  6000
+);
+
+const renderer = new THREE.WebGPURenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.appendChild(renderer.domElement);
+
+// Star light source + visible blooming sun (S3)
+const starLight = new THREE.DirectionalLight(0xffe8c2, 3.2);
+starLight.position.set(150, 90, 60);
+scene.add(starLight);
+scene.add(new THREE.AmbientLight(0x1a1f2e, 0.35));
+
+const starDir = starLight.position.clone().normalize();
+const starMesh = new THREE.Mesh(
+  new THREE.SphereGeometry(140, 24, 16),
+  new THREE.MeshBasicMaterial({
+    color: new THREE.Color(0xfff1d0).multiplyScalar(3.5),
+    toneMapped: false,
+  })
+);
+scene.add(starMesh);
+
+// 3-level Ship Scene Graph (S1, G1)
+const ship = createShip();
+scene.add(ship.root);
+
+// Sky sphere (T3) & Instanced Asteroid Field (G3, 3.3)
+const sky = createSky();
+scene.add(sky.mesh);
+
+const asteroids = createAsteroids(180);
+scene.add(asteroids.mesh);
+
+// Target Planet with TSL object-space spherical UV + seam fix (T2, G2)
+const PLANET_RADIUS = 120;
+const planet = createPlanet(PLANET_RADIUS);
+scene.add(planet.mesh);
+
+// Cameras (S2, S4)
+const camController = createCameraController(camera, ship);
+const godMode = createGodMode(camera, renderer.domElement);
+const introCam = createIntroCamera(camera, ship);
+
+const audio = createAudio();
+const lasers = createLaserSystem(scene, ship, audio.playLaser);
+
+let lives = 3;
+let score = 0;
+let gameState = 'start'; // 'start' | 'intro' | 'playing' | 'won' | 'gameover'
+
+function restartGame() {
+  lives = 3;
+  score = 0;
+  ship.reset();
+  asteroids.reset();
+  lasers.reset();
+  camController.reset();
+  introCam.reset();
+  hud.hideOverlay();
+  gameState = 'intro';
+}
+
+// Tactical HUD & Overlays (G7, G8)
+const hud = createHUD({
+  onStart: () => {
+    introCam.reset();
+    gameState = 'intro';
+  },
+  onResume: () => {
+    if (gameState === 'paused') {
+      hud.hideOverlay();
+      gameState = 'playing';
+    }
+  },
+  onRestart: restartGame,
+});
+
+// God Mode toggle (G) + quick inspection focus (1: Ship, 2: Planet)
+window.addEventListener('keydown', (e) => {
+  if (e.code === 'KeyG' && (gameState === 'playing' || gameState === 'intro')) {
+    if (godMode.active) {
+      godMode.exit();
+    } else {
+      godMode.enter();
+    }
+  }
+  if (godMode.active) {
+    if (e.code === 'Digit1') {
+      godMode.focusOn(ship.root.position, new THREE.Vector3(14, 6, 14));
+    } else if (e.code === 'Digit2') {
+      godMode.focusOn(planet.mesh.position, new THREE.Vector3(0, 60, 280));
+    }
+  }
+  // Pause toggle (P)
+  if (e.code === 'KeyP' && !godMode.active) {
+    if (gameState === 'playing') {
+      gameState = 'paused';
+      hud.showOverlay('paused');
+    } else if (gameState === 'paused') {
+      hud.hideOverlay();
+      gameState = 'playing';
+    }
+  }
+
+  // Restart without page reload (R)
+  if (e.code === 'KeyR' && !godMode.active && gameState !== 'start') {
+    restartGame();
+  }
+});
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+let lastTime = performance.now();
+
+async function start() {
+  await renderer.init();
+  setupEnvironment(renderer, scene);
+  const post = createPostProcessing(renderer, scene, camera);
+
+  renderer.setAnimationLoop((now) => {
+    const rawDt = Math.min((now - lastTime) / 1000, 0.1);
+    lastTime = now;
+
+    // Pause gameplay during Start, Intro, Paused, Win/GameOver, or God Mode
+    const gameDt = !godMode.active && gameState === 'playing' ? rawDt : 0;
+
+    ship.update(gameDt);
+    asteroids.update(gameDt);
+    planet.update(godMode.active ? rawDt : gameDt); // Keep planet spinning in God Mode for demo
+
+    const distToPlanet = ship.root.position.distanceTo(planet.mesh.position);
+
+    if (!godMode.active && gameState === 'playing') {
+      if (checkShipAsteroidCollisions(ship, asteroids)) {
+        lives = Math.max(0, lives - 1);
+        post.triggerHitFlash();
+        audio.playHit(); // <-- NEW
+
+        if (lives === 0) {
+          gameState = 'gameover';
+          hud.showOverlay('gameover', { score });
+        }
+      }
+
+      const hits = lasers.update(gameDt, asteroids);
+      if (hits > 0) {
+        score += hits;
+        audio.playExplosion(); // <-- NEW
+      }
+
+      // G2: Win when entering 1.5 * radius around the target planet
+      if (distToPlanet < PLANET_RADIUS * 1.5) {
+        gameState = 'won';
+        hud.showOverlay('win', { score });
+      }
+    }
+
+    // Camera routing
+    if (godMode.active) {
+      godMode.update(rawDt);
+    } else if (gameState === 'start') {
+      introCam.updateIdle(now * 0.001);
+    } else if (gameState === 'intro') {
+      const done = introCam.updateFlyIn(rawDt);
+      if (done) {
+        camController.reset();
+        gameState = 'playing';
+      }
+    } else {
+      camController.update(gameDt);
+    }
+
+    sky.update(camera);
+    starMesh.position.copy(camera.position).addScaledVector(starDir, 3200); // <-- NEW
+
+    // Update HUD telemetry
+    const activeCamLabel = godMode.active
+      ? 'GOD [1:SHIP 2:PLANET]'
+      : gameState === 'intro'
+      ? 'INTRO FLY-IN'
+      : camController.getMode();
+
+    hud.update({
+      lives,
+      maxLives: 3,
+      score,
+      speed: ship.state.speed,
+      minSpeed: ship.state.minSpeed,
+      maxSpeed: ship.state.maxSpeed,
+      distance: distToPlanet - PLANET_RADIUS,
+      totalDistance: 2400 - PLANET_RADIUS,
+      cameraMode: activeCamLabel,
+      invulnerable: ship.state.invulnTimer > 0,
+      godMode: godMode.active,
+      radar: {
+        shipPos: ship.root.position,
+        planetPos: planet.mesh.position,
+        asteroidsMesh: asteroids.mesh,
+      },
+    });
+
+    post.update(rawDt);
+    post.render();
+  });
+  
+}
+
+start();
+
+===== src\camera\bezier.js =====
+import * as THREE from 'three/webgpu';
+
+export function evalCubicBezier(p0, p1, p2, p3, t, out = new THREE.Vector3()) {
+  const u = 1 - t;
+  const tt = t * t;
+  const uu = u * u;
+  const uuu = uu * u;
+  const ttt = tt * t;
+
+  out.set(0, 0, 0)
+    .addScaledVector(p0, uuu)
+    .addScaledVector(p1, 3 * uu * t)
+    .addScaledVector(p2, 3 * u * tt)
+    .addScaledVector(p3, ttt);
+  return out;
+}
+
+// Derivative B'(t) divided by duration gives world velocity for C1 joints
+export function evalCubicBezierTangent(p0, p1, p2, p3, t, out = new THREE.Vector3()) {
+  const u = 1 - t;
+  out.set(0, 0, 0)
+    .addScaledVector(p1.clone().sub(p0), 3 * u * u)
+    .addScaledVector(p2.clone().sub(p1), 6 * u * t)
+    .addScaledVector(p3.clone().sub(p2), 3 * t * t);
+  return out;
+}
+
+===== src\camera\controller.js =====
+import * as THREE from 'three/webgpu';
+import { evalCubicBezier } from './bezier.js';
+
+export function createCameraController(camera, ship) {
+  const CHASE_OFFSET = new THREE.Vector3(0, 2.5, 8.0);
+  const COCKPIT_OFFSET = new THREE.Vector3(0, 0.75, -0.4);
+  const LOOK_AHEAD = new THREE.Vector3(0, 0.5, -35);
+
+  let mode = 'chase'; // 'chase' | 'cockpit' | 'transition'
+  let targetMode = 'chase';
+  let transT = 0;
+  const transDuration = 0.75;
+
+  // Local-frame transition curve control points
+  const tP0 = new THREE.Vector3();
+  const tP1 = new THREE.Vector3();
+  const tP2 = new THREE.Vector3();
+  const tP3 = new THREE.Vector3();
+
+  // Chase camera state (world space)
+  const camPos = new THREE.Vector3(0, 4.2, 13.5);
+  const camVel = new THREE.Vector3();
+  const lookPos = new THREE.Vector3(0, 0, -35);
+  const lookVel = new THREE.Vector3();
+
+  const desiredPos = new THREE.Vector3();
+  const desiredLook = new THREE.Vector3();
+  const p1 = new THREE.Vector3();
+  const p2 = new THREE.Vector3();
+  const nextPos = new THREE.Vector3();
+  const nextLook = new THREE.Vector3();
+
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'KeyV' && mode !== 'transition') {
+      startTransition(mode === 'chase' ? 'cockpit' : 'chase');
+    }
+  });
+
+  function startTransition(nextMode) {
+    targetMode = nextMode;
+    mode = 'transition';
+    transT = 0;
+
+    // Define transition curve in ship's local frame so endpoint moves with ship (S2)
+    tP0.copy(camPos).sub(ship.root.position);
+    tP3.copy(nextMode === 'cockpit' ? COCKPIT_OFFSET : CHASE_OFFSET);
+
+    // Arc slightly upward/outward for a smooth C1 feel
+    tP1.copy(tP0).lerp(tP3, 0.33).add(new THREE.Vector3(0, 1.5, 0));
+    tP2.copy(tP0).lerp(tP3, 0.66).add(new THREE.Vector3(0, 1.0, 0));
+  }
+
+  function update(dt) {
+    if (dt === 0) return;
+
+    // Dynamic FOV kick when boosting
+    const speedRatio =
+      (ship.state.speed - ship.state.minSpeed) /
+      (ship.state.maxSpeed - ship.state.minSpeed);
+    const targetFov = 56 + speedRatio * 6;
+    camera.fov += (targetFov - camera.fov) * Math.min(1, 5 * dt);
+    camera.updateProjectionMatrix();
+
+    if (mode === 'transition') {
+      transT = Math.min(1, transT + dt / transDuration);
+      evalCubicBezier(tP0, tP1, tP2, tP3, transT, nextPos);
+      camPos.copy(ship.root.position).add(nextPos);
+      camera.position.copy(camPos);
+
+      desiredLook.copy(ship.root.position).add(LOOK_AHEAD);
+      camera.lookAt(desiredLook);
+
+      if (transT >= 1) {
+        mode = targetMode;
+        camVel.set(0, 0, -ship.state.speed);
+        lookPos.copy(desiredLook);
+        lookVel.set(0, 0, -ship.state.speed);
+      }
+      return;
+    }
+
+    if (mode === 'cockpit') {
+      camPos.copy(ship.root.position).add(COCKPIT_OFFSET);
+      camera.position.copy(camPos);
+      desiredLook.copy(ship.root.position).add(LOOK_AHEAD);
+      camera.lookAt(desiredLook);
+      return;
+    }
+
+    // Chase mode: rebuild short-horizon cubic BÃ©zier with C1 velocity continuity (S2)
+    const T = 0.22;
+    const stepT = Math.min(1, dt / T);
+
+    desiredPos.copy(ship.root.position).add(CHASE_OFFSET);
+    desiredPos.x -= ship.state.vx * 0.05;
+    desiredPos.y -= ship.state.vy * 0.04;
+
+    p1.copy(camPos).addScaledVector(camVel, T / 3);
+    p2.copy(desiredPos);
+    evalCubicBezier(camPos, p1, p2, desiredPos, stepT, nextPos);
+    camVel.copy(nextPos).sub(camPos).divideScalar(dt);
+    camPos.copy(nextPos);
+
+    // Look-at target also trails along a cubic BÃ©zier curve
+    desiredLook.copy(ship.root.position).add(LOOK_AHEAD);
+    desiredLook.x += ship.state.vx * 0.12;
+    desiredLook.y += ship.state.vy * 0.08;
+
+    p1.copy(lookPos).addScaledVector(lookVel, T / 3);
+    p2.copy(desiredLook);
+    evalCubicBezier(lookPos, p1, p2, desiredLook, stepT, nextLook);
+    lookVel.copy(nextLook).sub(lookPos).divideScalar(dt);
+    lookPos.copy(nextLook);
+
+    camera.position.copy(camPos);
+    camera.lookAt(lookPos);
+  }
+
+  function reset() {
+    mode = 'chase';
+    camPos.copy(ship.root.position).add(CHASE_OFFSET);
+    camVel.set(0, 0, -ship.state.speed);
+    lookPos.copy(ship.root.position).add(LOOK_AHEAD);
+    lookVel.set(0, 0, -ship.state.speed);
+  }
+
+
+  return { update, reset, getMode: () => mode };
+}   
+
+===== src\camera\godMode.js =====
+import * as THREE from 'three/webgpu';
+import { evalCubicBezier } from './bezier.js';
+
+export function createGodMode(camera, domElement) {
+  let state = 'off'; // 'off' | 'free' | 'returning'
+  const keys = new Set();
+
+  // Custom mouse-drag look state (replaces OrbitControls)
+  let isDragging = false;
+  let lastMouseX = 0;
+  let lastMouseY = 0;
+  let yaw = 0;
+  let pitch = 0;
+  const LOOK_SENSITIVITY = 0.004;
+
+  // Saved game camera pose for the BÃ©zier return
+  const savedPos = new THREE.Vector3();
+  const savedQuat = new THREE.Quaternion();
+
+  // Return BÃ©zier curve state
+  const rP0 = new THREE.Vector3();
+  const rP1 = new THREE.Vector3();
+  const rP2 = new THREE.Vector3();
+  const rP3 = new THREE.Vector3();
+  const startQuat = new THREE.Quaternion();
+  const tempPos = new THREE.Vector3();
+  let returnT = 0;
+  const RETURN_DURATION = 0.85;
+
+  const forward = new THREE.Vector3();
+  const right = new THREE.Vector3();
+  const move = new THREE.Vector3();
+  const euler = new THREE.Euler(0, 0, 0, 'YXZ');
+
+  function syncAnglesFromCamera() {
+    euler.setFromQuaternion(camera.quaternion, 'YXZ');
+    yaw = euler.y;
+    pitch = euler.x;
+  }
+
+  // Keyboard listeners
+  window.addEventListener('keydown', (e) => keys.add(e.code));
+  window.addEventListener('keyup', (e) => keys.delete(e.code));
+  window.addEventListener('blur', () => {
+    keys.clear();
+    isDragging = false;
+  });
+
+  // Mouse-drag listeners
+  domElement.addEventListener('pointerdown', (e) => {
+    if (state !== 'free' || e.button !== 0) return;
+    isDragging = true;
+    lastMouseX = e.clientX;
+    lastMouseY = e.clientY;
+    domElement.setPointerCapture?.(e.pointerId);
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (state !== 'free' || !isDragging) return;
+    const dx = e.clientX - lastMouseX;
+    const dy = e.clientY - lastMouseY;
+    lastMouseX = e.clientX;
+    lastMouseY = e.clientY;
+
+    yaw -= dx * LOOK_SENSITIVITY;
+    pitch = THREE.MathUtils.clamp(
+      pitch - dy * LOOK_SENSITIVITY,
+      -Math.PI / 2 + 0.05,
+      Math.PI / 2 - 0.05
+    );
+    camera.rotation.set(pitch, yaw, 0, 'YXZ');
+  });
+
+  window.addEventListener('pointerup', () => {
+    isDragging = false;
+  });
+
+  function focusOn(targetPos, offset = new THREE.Vector3(14, 7, 16)) {
+    camera.position.copy(targetPos).add(offset);
+    camera.lookAt(targetPos);
+    syncAnglesFromCamera();
+  }
+
+  function enter() {
+    savedPos.copy(camera.position);
+    savedQuat.copy(camera.quaternion);
+    syncAnglesFromCamera();
+    keys.clear();
+    isDragging = false;
+    state = 'free';
+  }
+
+  function exit() {
+    if (state !== 'free') return;
+    state = 'returning';
+    isDragging = false;
+    keys.clear();
+    returnT = 0;
+
+    // Build cubic BÃ©zier return path from current free-cam position back to savedPos
+    rP0.copy(camera.position);
+    rP3.copy(savedPos);
+    const dist = rP0.distanceTo(rP3);
+    const lift = Math.min(dist * 0.25, 40);
+
+    rP1.copy(rP0).lerp(rP3, 0.33);
+    rP1.y += lift;
+    rP2.copy(rP0).lerp(rP3, 0.66);
+    rP2.y += lift * 0.5;
+
+    startQuat.copy(camera.quaternion);
+  }
+
+  function update(dt) {
+    if (state === 'off') return;
+
+    if (state === 'returning') {
+      returnT = Math.min(1, returnT + dt / RETURN_DURATION);
+      const t = returnT * returnT * (3 - 2 * returnT); // smoothstep
+
+      evalCubicBezier(rP0, rP1, rP2, rP3, t, tempPos);
+      camera.position.copy(tempPos);
+      camera.quaternion.slerpQuaternions(startQuat, savedQuat, t);
+
+      if (returnT >= 1) {
+        camera.position.copy(savedPos);
+        camera.quaternion.copy(savedQuat);
+        state = 'off';
+      }
+      return;
+    }
+
+    // Free-fly movement: WASD / Arrows, Q/E down/up, Shift for speed boost
+    const speed = keys.has('ShiftLeft') || keys.has('ShiftRight') ? 140 : 30;
+
+    camera.getWorldDirection(forward).normalize();
+    right.crossVectors(forward, camera.up).normalize();
+    move.set(0, 0, 0);
+
+    if (keys.has('KeyW') || keys.has('ArrowUp')) move.add(forward);
+    if (keys.has('KeyS') || keys.has('ArrowDown')) move.sub(forward);
+    if (keys.has('KeyD') || keys.has('ArrowRight')) move.add(right);
+    if (keys.has('KeyA') || keys.has('ArrowLeft')) move.sub(right);
+    if (keys.has('KeyE')) move.y += 1;
+    if (keys.has('KeyQ')) move.y -= 1;
+
+    if (move.lengthSq() > 0) {
+      move.normalize().multiplyScalar(speed * dt);
+      camera.position.add(move);
+    }
+  }
+
+  return {
+    get active() {
+      return state !== 'off';
+    },
+    get isReturning() {
+      return state === 'returning';
+    },
+    enter,
+    exit,
+    focusOn,
+    update,
+  };
+}
+
+===== src\camera\intro.js =====
+import * as THREE from 'three/webgpu';
+import { evalCubicBezier } from './bezier.js';
+
+// Zero velocity & acceleration at both start and end (slow drift in -> smooth glide -> gentle settle)
+function smootherstep(t) {
+  return t * t * t * (t * (t * 6 - 15) + 10);
+}
+
+export function createIntroCamera(camera, ship) {
+  const duration = 3.2; // seconds total (1.6s per segment)
+  let elapsed = 0;
+
+  // S2(a): 2-segment piecewise cubic BÃ©zier path, C1 continuous at the joint
+  // Segment 0: Wide cinematic approach from deep space
+  const seg0 = {
+    p0: new THREE.Vector3(-18, 14, 75),
+    p1: new THREE.Vector3(-16, 11.5, 60),
+    p2: new THREE.Vector3(-10, 8.0, 44),
+    p3: new THREE.Vector3(-5, 5.5, 32), // Joint
+  };
+
+  // Segment 1: Alignment sweep into exact CHASE_OFFSET (0, 2.5, 8.0)
+  // C0 continuity: q0 = p3
+  // C1 continuity (equal segment durations): q1 = p3 + (p3 - p2) = 2*p3 - p2
+  const seg1 = {
+    p0: seg0.p3.clone(),
+    p1: seg0.p3.clone().multiplyScalar(2).sub(seg0.p2),
+    p2: new THREE.Vector3(-0.5, 2.8, 12.5),
+    p3: new THREE.Vector3(0, 2.5, 8.0),
+  };
+
+  // Ship: starts off-screen bottom-right, glides smoothly into (0, 0, 0)
+  const shipStart = new THREE.Vector3(18, -10, 32);
+  const shipEnd = new THREE.Vector3(0, 0, 0);
+
+  const lookStart = new THREE.Vector3(0, 0, -90);
+  const lookEnd = new THREE.Vector3(0, 0.5, -35); // Exact LOOK_AHEAD
+
+  const tempCamPos = new THREE.Vector3();
+  const tempLook = new THREE.Vector3();
+
+  function reset() {
+    elapsed = 0;
+    ship.root.position.copy(shipStart);
+    ship.root.rotation.set(0, 0, 0);
+  }
+
+  function updateIdle() {
+    ship.root.position.copy(shipStart);
+    camera.position.copy(seg0.p0);
+    camera.lookAt(lookStart);
+  }
+
+  // Returns true once the piecewise fly-in finishes
+  function updateFlyIn(dt) {
+    elapsed = Math.min(elapsed + dt, duration);
+    const rawT = elapsed / duration;
+    const t = smootherstep(rawT);
+
+    // 1. Evaluate piecewise cubic BÃ©zier (t in [0, 0.5] -> seg0, [0.5, 1] -> seg1)
+    if (t < 0.5) {
+      const localT = t * 2;
+      evalCubicBezier(seg0.p0, seg0.p1, seg0.p2, seg0.p3, localT, tempCamPos);
+    } else {
+      const localT = (t - 0.5) * 2;
+      evalCubicBezier(seg1.p0, seg1.p1, seg1.p2, seg1.p3, localT, tempCamPos);
+    }
+    camera.position.copy(tempCamPos);
+
+    tempLook.lerpVectors(lookStart, lookEnd, t);
+    camera.lookAt(tempLook);
+
+    // 2. Ship enters from bottom-right and levels out cleanly at (0, 0, 0)
+    ship.root.position.lerpVectors(shipStart, shipEnd, t);
+    ship.root.rotation.z = Math.sin(rawT * Math.PI) * 0.22;
+    ship.root.rotation.x = (1 - t) * 0.08;
+
+    if (elapsed >= duration) {
+      ship.root.position.copy(shipEnd);
+      ship.root.rotation.set(0, 0, 0);
+      camera.position.copy(seg1.p3);
+      camera.lookAt(lookEnd);
+      return true;
+    }
+    return false;
+  }
+
+  return { reset, updateIdle, updateFlyIn };
+}
+
+===== src\game\audio.js =====
+export function createAudio() {
+  let ctx = null;
+
+  function ensureCtx() {
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+
+  function playLaser() {
+    const c = ensureCtx();
+    const now = c.currentTime;
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(860, now);
+    osc.frequency.exponentialRampToValueAtTime(190, now + 0.09);
+
+    gain.gain.setValueAtTime(0.14, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+
+    osc.connect(gain).connect(c.destination);
+    osc.start(now);
+    osc.stop(now + 0.09);
+  }
+
+  function playExplosion() {
+    const c = ensureCtx();
+    const now = c.currentTime;
+
+    // Short filtered noise crunch
+    const bufSize = Math.floor(c.sampleRate * 0.22);
+    const buffer = c.createBuffer(1, bufSize, c.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+
+    const noise = c.createBufferSource();
+    noise.buffer = buffer;
+
+    const filter = c.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(950, now);
+    filter.frequency.exponentialRampToValueAtTime(110, now + 0.22);
+
+    const gain = c.createGain();
+    gain.gain.setValueAtTime(0.22, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+
+    noise.connect(filter).connect(gain).connect(c.destination);
+    noise.start(now);
+  }
+
+  function playHit() {
+    const c = ensureCtx();
+    const now = c.currentTime;
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(190, now);
+    osc.frequency.linearRampToValueAtTime(95, now + 0.28);
+
+    gain.gain.setValueAtTime(0.22, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+
+    osc.connect(gain).connect(c.destination);
+    osc.start(now);
+    osc.stop(now + 0.28);
+  }
+
+  return { playLaser, playExplosion, playHit };
+}
+
+===== src\game\collision.js =====
+import * as THREE from 'three/webgpu';
+
+const _ab = new THREE.Vector3();
+const _ac = new THREE.Vector3();
+const _closest = new THREE.Vector3();
+
+export function checkShipAsteroidCollisions(ship, asteroids) {
+  if (ship.state.invulnTimer > 0) return false;
+
+  const shipPos = ship.root.position;
+  const shipR = ship.state.radius;
+
+  for (let i = 0; i < asteroids.items.length; i++) {
+    const a = asteroids.items[i];
+    if (!a.alive) continue;
+
+    // Bounding sphere test: |c1 - c2| < r1 + r2
+    const distSq = shipPos.distanceToSquared(a.pos);
+    const minDist = shipR + a.radius;
+    if (distSq < minDist * minDist) {
+      asteroids.destroy(i);
+      ship.triggerHit();
+      return true;
+    }
+  }
+  return false;
+}
+
+// G4: Ray-segment vs. sphere test (prevents fast bolts from tunneling between frames)
+export function segmentIntersectsSphere(p0, p1, center, radius) {
+  _ab.subVectors(p1, p0);
+  const abLenSq = _ab.lengthSq();
+
+  if (abLenSq < 1e-8) {
+    return p0.distanceToSquared(center) <= radius * radius;
+  }
+
+  // Project sphere center onto the segment, clamped to [0, 1]
+  _ac.subVectors(center, p0);
+  const t = THREE.MathUtils.clamp(_ac.dot(_ab) / abLenSq, 0, 1);
+
+  _closest.copy(p0).addScaledVector(_ab, t);
+  return _closest.distanceToSquared(center) <= radius * radius;
+}
+
+===== src\game\laser.js =====
+import * as THREE from 'three/webgpu';
+import { segmentIntersectsSphere } from './collision.js';
+
+export function createLaserSystem(scene, ship) {
+  const boltGeo = new THREE.CylinderGeometry(0.12, 0.12, 3.6, 8);
+  boltGeo.rotateX(Math.PI / 2); // align along Z
+  const boltMat = new THREE.MeshBasicMaterial({
+    color: new THREE.Color(0xd4ff00).multiplyScalar(3.5),
+    toneMapped: false,
+  });
+
+  const flashGeo = new THREE.SphereGeometry(1, 12, 8);
+  const fragGeo = new THREE.DodecahedronGeometry(0.45, 0);
+
+  const bolts = [];
+  const effects = [];
+
+  const BOLT_SPEED = 160;
+  const BOLT_LIFETIME = 1.6;
+  const FIRE_COOLDOWN = 0.2;
+
+  let cooldown = 0;
+  let fireHeld = false;
+
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space') {
+      e.preventDefault();
+      fireHeld = true;
+    }
+  });
+  window.addEventListener('keyup', (e) => {
+    if (e.code === 'Space') fireHeld = false;
+  });
+
+  function fireBolt() {
+    const mesh = new THREE.Mesh(boltGeo, boltMat);
+    const startPos = ship.root.position.clone().add(new THREE.Vector3(0, -0.1, -2.5));
+    mesh.position.copy(startPos);
+    scene.add(mesh);
+
+    const vel = new THREE.Vector3(
+      ship.state.vx,
+      ship.state.vy,
+      -(BOLT_SPEED + ship.state.speed)
+    );
+
+    bolts.push({
+      mesh,
+      pos: startPos.clone(),
+      prevPos: startPos.clone(),
+      vel,
+      life: BOLT_LIFETIME,
+    });
+  }
+
+  function spawnExplosion(position, scale) {
+    // 1. Expanding orange-white flash sphere
+    const flashMat = new THREE.MeshBasicMaterial({
+      color: 0xfdba74,
+      transparent: true,
+      opacity: 0.9,
+    });
+    const flash = new THREE.Mesh(flashGeo, flashMat);
+    flash.position.copy(position);
+    flash.scale.setScalar(scale * 0.5);
+    scene.add(flash);
+    effects.push({
+      mesh: flash,
+      type: 'flash',
+      age: 0,
+      maxAge: 0.25,
+      baseScale: scale,
+    });
+
+    // 2. Flying rocky fragments
+    const fragCount = 8;
+    for (let i = 0; i < fragCount; i++) {
+      const fragMat = new THREE.MeshBasicMaterial({
+        color: i % 2 === 0 ? 0xf97316 : 0xa8a29e,
+        transparent: true,
+        opacity: 1,
+      });
+      const frag = new THREE.Mesh(fragGeo, fragMat);
+      frag.position.copy(position);
+      frag.scale.setScalar(scale * 0.28);
+      scene.add(frag);
+
+      const vel = new THREE.Vector3(
+        (Math.random() - 0.5) * 2,
+        (Math.random() - 0.5) * 2,
+        (Math.random() - 0.5) * 2
+      )
+        .normalize()
+        .multiplyScalar(12 + Math.random() * 18);
+
+      effects.push({
+        mesh: frag,
+        type: 'frag',
+        vel,
+        age: 0,
+        maxAge: 0.45,
+      });
+    }
+  }
+
+  function update(dt, asteroids) {
+    if (dt === 0) return 0;
+
+    cooldown = Math.max(0, cooldown - dt);
+    if (fireHeld && cooldown === 0) {
+      fireBolt();
+      cooldown = FIRE_COOLDOWN;
+    }
+
+    let hitsThisFrame = 0;
+
+    // Move bolts & run segment-sphere collision tests
+    for (let i = bolts.length - 1; i >= 0; i--) {
+      const b = bolts[i];
+      b.prevPos.copy(b.pos);
+      b.pos.addScaledVector(b.vel, dt);
+      b.mesh.position.copy(b.pos);
+      b.life -= dt;
+
+      let hit = false;
+      for (let j = 0; j < asteroids.items.length; j++) {
+        const a = asteroids.items[j];
+        if (!a.alive) continue;
+
+        if (segmentIntersectsSphere(b.prevPos, b.pos, a.pos, a.radius)) {
+          asteroids.destroy(j);
+          spawnExplosion(a.pos, a.scale);
+          hitsThisFrame++;
+          hit = true;
+          break;
+        }
+      }
+
+      if (hit || b.life <= 0) {
+        scene.remove(b.mesh);
+        bolts.splice(i, 1);
+      }
+    }
+
+    // Update explosion flashes and fragments
+    for (let i = effects.length - 1; i >= 0; i--) {
+      const fx = effects[i];
+      fx.age += dt;
+      const progress = fx.age / fx.maxAge;
+
+      if (progress >= 1) {
+        scene.remove(fx.mesh);
+        fx.mesh.material.dispose();
+        effects.splice(i, 1);
+        continue;
+      }
+
+      if (fx.type === 'flash') {
+        fx.mesh.scale.setScalar(fx.baseScale * (0.5 + progress * 1.8));
+        fx.mesh.material.opacity = 0.9 * (1 - progress);
+      } else {
+        fx.mesh.position.addScaledVector(fx.vel, dt);
+        fx.mesh.rotation.x += 6 * dt;
+        fx.mesh.rotation.y += 5 * dt;
+        fx.mesh.scale.multiplyScalar(1 - 1.5 * dt);
+        fx.mesh.material.opacity = 1 - progress;
+      }
+    }
+
+    return hitsThisFrame;
+  }
+
+  function reset() {
+    for (const b of bolts) scene.remove(b.mesh);
+    bolts.length = 0;
+    for (const fx of effects) {
+      scene.remove(fx.mesh);
+      fx.mesh.material.dispose();
+    }
+    effects.length = 0;
+    cooldown = 0;
+  }
+
+  return { update, reset };
+}
+
+===== src\post\postProcessing.js =====
+import * as THREE from 'three/webgpu';
+import {
+  pass,
+  uniform,
+  screenUV,
+  length,
+  smoothstep,
+  mix,
+  vec3,
+} from 'three/tsl';
+import { bloom } from 'three/addons/tsl/display/BloomNode.js';
+
+export function createPostProcessing(renderer, scene, camera) {
+  const postProcessing = new THREE.RenderPipeline(renderer);
+
+  // Pass 1: HDR scene render
+  const scenePass = pass(scene, camera);
+  const sceneColor = scenePass.getTextureNode('output');
+
+  // Pass 2: Selective Bloom (strength, radius, threshold)
+  const bloomPass = bloom(sceneColor, 0.6, 0.4, 0.65);
+
+  // Pass 3: Composite + Vignette + Red Hit Flash
+  const hitFlash = uniform(0.0);
+
+  const distFromCenter = length(screenUV.sub(0.5));
+  const vignette = smoothstep(0.95, 0.35, distFromCenter);
+
+  const combined = sceneColor.add(bloomPass);
+  const vignetted = combined.mul(mix(0.65, 1.0, vignette));
+  const finalColor = mix(vignetted, vec3(0.9, 0.1, 0.1), hitFlash.mul(0.45));
+
+  postProcessing.outputNode = finalColor;
+
+  let flashValue = 0;
+
+  function triggerHitFlash() {
+    flashValue = 1.0;
+  }
+
+  function update(dt) {
+    if (flashValue > 0) {
+      flashValue = Math.max(0, flashValue - dt * 3.0);
+      hitFlash.value = flashValue;
+    }
+  }
+
+  function render() {
+    postProcessing.render();
+  }
+
+  return { triggerHitFlash, update, render };
+}
+
+===== src\scene\asteroids.js =====
+import * as THREE from 'three/webgpu';
+import { createAsteroidPBRMaps } from '../textures/pbrMaps.js';
+
+function createRockyGeometry() {
+  const geo = new THREE.DodecahedronGeometry(1, 1);
+  const pos = geo.attributes.position;
+  const v = new THREE.Vector3();
+
+  // Deterministic displacement by vertex direction so shared vertices stay seamless
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i);
+    const n =
+      Math.sin(v.x * 3.7 + v.y * 2.3) * 0.14 +
+      Math.cos(v.y * 4.1 - v.z * 3.1) * 0.12;
+    v.multiplyScalar(1 + n);
+    pos.setXYZ(i, v.x, v.y, v.z);
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+
+export function createAsteroids(count = 120) {
+
+  const rockMaps = createAsteroidPBRMaps(512);
+  const geo = createRockyGeometry();
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0xffffff, // Tinted per-instance via setColorAt
+    map: rockMaps.map,
+    normalMap: rockMaps.normalMap,
+    normalScale: new THREE.Vector2(1.2, 1.2),
+    roughnessMap: rockMaps.roughnessMap,
+    roughness: 1.0,
+    metalness: 0.12,
+  });
+
+  const mesh = new THREE.InstancedMesh(geo, mat, count);
+  mesh.name = 'AsteroidField';
+  mesh.frustumCulled = false; // Field spans the entire route
+
+  const dummy = new THREE.Object3D();
+  const color = new THREE.Color();
+  const items = [];
+
+  function initField() {
+    items.length = 0;
+    for (let i = 0; i < count; i++) {
+      const z = -100 - Math.random() * 2150;
+      // 65% in the navigable hazard zone, 35% wide peripheral space debris
+      const isOuter = Math.random() < 0.35;
+      const angle = Math.random() * Math.PI * 2;
+      const radialDist = isOuter
+        ? 55 + Math.random() * 140
+        : Math.sqrt(Math.random()) * 52;
+      const x = Math.cos(angle) * radialDist;
+      const y = Math.sin(angle) * radialDist * 0.75;
+      const scale = isOuter ? 3.0 + Math.random() * 7.0 : 1.8 + Math.random() * 4.0;
+
+      // ~40% of asteroids drift laterally
+      const drifts = Math.random() < 0.4;
+      const vx = drifts ? (Math.random() - 0.5) * 7 : 0;
+      const vy = drifts ? (Math.random() - 0.5) * 4 : 0;
+
+      const item = {
+        pos: new THREE.Vector3(x, y, z),
+        vel: new THREE.Vector3(vx, vy, 0),
+        rot: new THREE.Euler(
+          Math.random() * Math.PI * 2,
+          Math.random() * Math.PI * 2,
+          Math.random() * Math.PI * 2
+        ),
+        rotSpeed: new THREE.Vector3(
+          (Math.random() - 0.5) * 1.4,
+          (Math.random() - 0.5) * 1.4,
+          (Math.random() - 0.5) * 1.4
+        ),
+        scale,
+        radius: scale * 1.05, // Bounding sphere radius for G5 collisions
+        alive: true,
+      };
+      items.push(item);
+
+      // Per-instance colour variation (rocky greys, browns, rust)
+      const hue = 0.05 + Math.random() * 0.06;
+      const sat = 0.08 + Math.random() * 0.25;
+      const light = 0.28 + Math.random() * 0.28;
+      color.setHSL(hue, sat, light);
+      mesh.setColorAt(i, color);
+    }
+
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    syncMatrices();
+  }
+
+  function syncMatrices() {
+    for (let i = 0; i < items.length; i++) {
+      const a = items[i];
+      if (!a.alive) {
+        dummy.scale.set(0, 0, 0);
+      } else {
+        dummy.position.copy(a.pos);
+        dummy.rotation.copy(a.rot);
+        dummy.scale.setScalar(a.scale);
+      }
+      dummy.updateMatrix();
+      mesh.setMatrixAt(i, dummy.matrix);
+    }
+    mesh.instanceMatrix.needsUpdate = true;
+  }
+
+  function update(dt) {
+    if (dt === 0) return;
+    for (let i = 0; i < items.length; i++) {
+      const a = items[i];
+      if (!a.alive) continue;
+
+      a.pos.addScaledVector(a.vel, dt);
+      // Bounce drifting asteroids inside the corridor
+      if (a.pos.x > 42 || a.pos.x < -42) a.vel.x *= -1;
+      if (a.pos.y > 26 || a.pos.y < -26) a.vel.y *= -1;
+
+      a.rot.x += a.rotSpeed.x * dt;
+      a.rot.y += a.rotSpeed.y * dt;
+      a.rot.z += a.rotSpeed.z * dt;
+    }
+    syncMatrices();
+  }
+
+  function destroy(index) {
+    items[index].alive = false;
+    dummy.scale.set(0, 0, 0);
+    dummy.updateMatrix();
+    mesh.setMatrixAt(index, dummy.matrix);
+    mesh.instanceMatrix.needsUpdate = true;
+  }
+
+  initField();
+
+  return { mesh, items, update, destroy, reset: initField };
+}
+
+===== src\scene\environment.js =====
+import * as THREE from 'three/webgpu';
+
+export function setupEnvironment(renderer, scene) {
+  const w = 512;
+  const h = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+
+  // Deep space gradient
+  const bg = ctx.createLinearGradient(0, 0, 0, h);
+  bg.addColorStop(0, '#070b1a');
+  bg.addColorStop(0.5, '#111c38');
+  bg.addColorStop(1, '#050711');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h);
+
+  // Colored nebula bands & key starlight hotspots for crisp metallic reflections
+  const lobes = [
+    { x: w * 0.22, y: h * 0.32, r: 110, color: 'rgba(56, 189, 248, 0.55)' }, // Cyan nebula
+    { x: w * 0.75, y: h * 0.42, r: 120, color: 'rgba(251, 146, 60, 0.45)' }, // Warm star/planet bounce
+    { x: w * 0.50, y: h * 0.20, r: 70,  color: 'rgba(255, 255, 255, 0.85)' }, // Overhead star highlight
+    { x: w * 0.85, y: h * 0.72, r: 95,  color: 'rgba(99, 102, 241, 0.45)' }, // Indigo rim
+  ];
+
+  for (const l of lobes) {
+    const grad = ctx.createRadialGradient(l.x, l.y, 0, l.x, l.y, l.r);
+    grad.addColorStop(0, l.color);
+    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  const equirectTex = new THREE.CanvasTexture(canvas);
+  equirectTex.mapping = THREE.EquirectangularReflectionMapping;
+  equirectTex.colorSpace = THREE.SRGBColorSpace;
+
+  // Pre-filter into a roughness-aware PMREM cube map
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envRT = pmrem.fromEquirectangular(equirectTex);
+  scene.environment = envRT.texture;
+  scene.environmentIntensity = 1.25;
+
+  equirectTex.dispose();
+  pmrem.dispose();
+}
+
+===== src\scene\planet.js =====
+import * as THREE from 'three/webgpu';
+import {
+  positionLocal,
+  normalize,
+  atan,
+  asin,
+  clamp,
+  vec2,
+  float,
+  fract,
+  dFdx,
+  dFdy,
+  abs,
+  select,
+  texture,
+} from 'three/tsl';
+
+function createRingTexture(size = 512) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const cx = size / 2;
+  const cy = size / 2;
+  const maxR = size / 2;
+
+  ctx.clearRect(0, 0, size, size);
+
+  // Concentric dusty/icy bands matching RingGeometry's planar UVs
+  const grad = ctx.createRadialGradient(cx, cy, maxR * 0.52, cx, cy, maxR);
+  grad.addColorStop(0.0, 'rgba(215, 195, 165, 0.0)');
+  grad.addColorStop(0.12, 'rgba(215, 195, 165, 0.55)');
+  grad.addColorStop(0.32, 'rgba(185, 155, 125, 0.25)');
+  grad.addColorStop(0.42, 'rgba(100, 85, 70, 0.05)'); // Cassini-style gap
+  grad.addColorStop(0.52, 'rgba(225, 205, 180, 0.65)');
+  grad.addColorStop(0.78, 'rgba(195, 170, 140, 0.35)');
+  grad.addColorStop(1.0, 'rgba(180, 155, 130, 0.0)');
+
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.arc(cx, cy, maxR, 0, Math.PI * 2);
+  ctx.fill();
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+export function createPlanet(radius = 120) {
+  const loader = new THREE.TextureLoader();
+  const planetTex = loader.load('/textures/planet_2k.jpg');
+  planetTex.colorSpace = THREE.SRGBColorSpace; // T1: sRGB for color maps
+  planetTex.wrapS = THREE.RepeatWrapping;
+  planetTex.wrapT = THREE.ClampToEdgeWrapping;
+  planetTex.generateMipmaps = true; // T5: mipmaps enabled for distant viewing
+  planetTex.minFilter = THREE.LinearMipmapLinearFilter;
+  planetTex.magFilter = THREE.LinearFilter;
+  planetTex.anisotropy = 8;
+
+  // T2: Spherical UV mapping computed from object-space position in TSL
+  const dir = normalize(positionLocal);
+  const u = atan(dir.z, dir.x).div(float(Math.PI * 2)).add(0.5);
+  const v = asin(clamp(dir.y, -1.0, 1.0)).div(float(Math.PI)).add(0.5);
+
+  // Seam fix: avoid mipmap jump at the antimeridian by choosing the smaller u derivative
+  const uShifted = fract(u.add(0.5));
+  const dudx = select(abs(dFdx(u)).lessThan(abs(dFdx(uShifted))), dFdx(u), dFdx(uShifted));
+  const dudy = select(abs(dFdy(u)).lessThan(abs(dFdy(uShifted))), dFdy(u), dFdy(uShifted));
+  const dvdx = dFdx(v);
+  const dvdy = dFdy(v);
+
+  const sphUV = vec2(u, v);
+  const dUVdx = vec2(dudx, dvdx);
+  const dUVdy = vec2(dudy, dvdy);
+
+  const mat = new THREE.MeshStandardNodeMaterial({
+    roughness: 0.88,
+    metalness: 0.05,
+  });
+  mat.colorNode = texture(planetTex, sphUV).grad(dUVdx, dUVdy);
+
+  const group = new THREE.Group();
+  group.name = 'TargetPlanet';
+  group.position.set(0, 0, -2400);
+
+  const sphere = new THREE.Mesh(new THREE.SphereGeometry(radius, 64, 48), mat);
+  group.add(sphere);
+
+  // Tilted translucent planetary ring
+  const ringMat = new THREE.MeshStandardMaterial({
+    map: createRingTexture(512),
+    transparent: true,
+    side: THREE.DoubleSide,
+    roughness: 0.9,
+    metalness: 0.0,
+    depthWrite: false,
+  });
+  const ring = new THREE.Mesh(new THREE.RingGeometry(radius * 1.35, radius * 2.35, 96), ringMat);
+  ring.rotation.x = -Math.PI / 2 + 0.42; // Normal points UP (+Y) toward the star & slightly toward camera
+  ring.rotation.y = 0.25;
+  ring.rotation.z = 0.2;
+  group.add(ring);
+
+  function update(dt) {
+    if (dt === 0) return;
+    sphere.rotation.y += 0.12 * dt;
+  }
+
+  return { mesh: group, radius, update };
+}
+
+===== src\scene\ship.js =====
+import * as THREE from 'three/webgpu';
+import { createShipPBRMaps } from '../textures/pbrMaps.js';
+
+export function createShip() {
+  // Level 0: Root group (world position & corridor bounds)
+  const root = new THREE.Group();
+  root.name = 'ShipRoot';
+
+  const shipMaps = createShipPBRMaps(512);
+
+  // Material setup matching image_5.png
+  const primaryMat = new THREE.MeshStandardMaterial({
+    color: 0xb8c4cc, // Cool tactical light-slate (less blown-out under starlight)
+    map: shipMaps.map,
+    normalMap: shipMaps.normalMap,
+    normalScale: new THREE.Vector2(0.7, 0.7),
+    roughnessMap: shipMaps.roughnessMap,
+    roughness: 0.9,
+    metalness: 0.45,
+  });
+
+  const secondaryMat = new THREE.MeshStandardMaterial({
+    color: 0x1a222d, // Dark gunmetal chassis
+    map: shipMaps.map,
+    normalMap: shipMaps.normalMap,
+    roughnessMap: shipMaps.roughnessMap,
+    roughness: 0.85,
+    metalness: 0.6,
+  });
+
+  const accentMat = new THREE.MeshStandardMaterial({
+    color: 0x2b3618, // Dark tactical olive-charcoal armor (matches HUD vibe)
+    map: shipMaps.map,
+    normalMap: shipMaps.normalMap,
+    roughnessMap: shipMaps.roughnessMap,
+    roughness: 0.8,
+    metalness: 0.5,
+    emissive: new THREE.Color(0xd4ff00),
+    emissiveMap: shipMaps.emissiveMap,
+    emissiveIntensity: 0.8,
+  });
+
+  const canopyMat = new THREE.MeshStandardMaterial({
+    color: 0x1e293b,
+    metalness: 0.9,
+    roughness: 0.12,
+  });
+
+  const glowMat = new THREE.MeshBasicMaterial({
+    color: new THREE.Color(0xd4ff00).multiplyScalar(2.6), // Exact match to lasers & HUD
+    toneMapped: false,
+  });
+
+  // Level 1: Core angular chassis
+  const hull = new THREE.Group();
+  hull.name = 'Hull';
+  root.add(hull);
+
+  // Upper Main Cab (faceted look)
+  const cabGeo = new THREE.CylinderGeometry(0.85, 1.25, 3.4, 6);
+  cabGeo.rotateX(Math.PI / 2);
+  const cab = new THREE.Mesh(cabGeo, primaryMat);
+  cab.position.set(0, 0.35, 0.2);
+  cab.scale.set(1.15, 0.75, 1);
+  hull.add(cab);
+
+  // Upper Fuselage (Top cover)
+  const topCoverGeo = new THREE.BoxGeometry(1.2, 0.5, 2.2);
+  const topCover = new THREE.Mesh(topCoverGeo, primaryMat);
+  topCover.position.set(0, 0.75, -0.2);
+  hull.add(topCover);
+
+  // Raised Angular Cockpit
+  const cockpitGeo = new THREE.ConeGeometry(0.75, 1.4, 4);
+  cockpitGeo.rotateX(Math.PI / 2);
+  const cockpit = new THREE.Mesh(cockpitGeo, canopyMat);
+  cockpit.position.set(0, 0.85, 0.5);
+  cockpit.scale.set(1.1, 0.55, 1);
+  hull.add(cockpit);
+
+  // Lower Dark Heavy Chassis
+  const lowerGeo = new THREE.BoxGeometry(1.6, 0.7, 3.0);
+  const lower = new THREE.Mesh(lowerGeo, secondaryMat);
+  lower.position.set(0, -0.2, -0.15);
+  hull.add(lower);
+
+  // Front glowing utility element (green headlight strip)
+  const headlightGeo = new THREE.BoxGeometry(0.45, 0.18, 0.1);
+  const headlight = new THREE.Mesh(headlightGeo, glowMat);
+  headlight.position.set(0, 0.15, -1.4);
+  hull.add(headlight);
+
+  // Level 2: Distinct swept flanking Wing assemblies (L & R)
+  const wingYScale = 1.0;
+  const wingAngleZ = 0.22;
+
+  const leftWingAssemble = new THREE.Group();
+  leftWingAssemble.position.set(-1.8, -0.15, -0.2);
+  leftWingAssemble.rotation.z = wingAngleZ;
+  leftWingAssemble.name = 'LeftWing';
+  hull.add(leftWingAssemble);
+
+  const rightWingAssemble = new THREE.Group();
+  rightWingAssemble.position.set(1.8, -0.15, -0.2);
+  rightWingAssemble.rotation.z = -wingAngleZ;
+  rightWingAssemble.name = 'RightWing';
+  hull.add(rightWingAssemble);
+
+  // Wings inner bridge
+  const bridgeGeo = new THREE.BoxGeometry(1.1, 0.45, 1.2);
+  const leftBridge = new THREE.Mesh(bridgeGeo, accentMat);
+  leftBridge.position.set(0.6, 0, 0);
+  leftWingAssemble.add(leftBridge);
+
+  const rightBridge = new THREE.Mesh(bridgeGeo, accentMat);
+  rightBridge.position.set(-0.6, 0, 0);
+  rightWingAssemble.add(rightBridge);
+
+  // Level 3: Outer angular thruster frames (Pods)
+  const podGeo = new THREE.BoxGeometry(0.9, 1.35, 1.6);
+
+  const leftPod = new THREE.Mesh(podGeo, primaryMat);
+  leftPod.position.set(-0.4, 0, -0.2);
+  leftWingAssemble.add(leftPod);
+
+  const rightPod = new THREE.Mesh(podGeo, primaryMat);
+  rightPod.position.set(0.4, 0, -0.2);
+  rightWingAssemble.add(rightPod);
+
+  // Outer panel accent plating
+  const outerPanelGeo = new THREE.BoxGeometry(0.12, 1.2, 1.5);
+  const leftOuter = new THREE.Mesh(outerPanelGeo, accentMat);
+  leftOuter.position.set(-0.52, 0, 0);
+  leftPod.add(leftOuter);
+
+  const rightOuter = new THREE.Mesh(outerPanelGeo, accentMat);
+  rightOuter.position.set(0.52, 0, 0);
+  rightPod.add(rightOuter);
+
+  // Up/down stabilizers (fins) Sweeping out
+  const finGeo = new THREE.BoxGeometry(0.15, 1.6, 0.95);
+  // shear/deform into sweeping shapes
+  finGeo.translate(0, 0.35, -0.1);
+
+  const leftUpFin = new THREE.Mesh(finGeo, primaryMat);
+  leftUpFin.position.set(-0.25, 0.65, 0);
+  leftUpFin.rotation.z = 0.45;
+  leftPod.add(leftUpFin);
+
+  const leftDownFin = new THREE.Mesh(finGeo, primaryMat);
+  leftDownFin.position.set(-0.25, -0.65, 0);
+  leftDownFin.rotation.z = -0.45;
+  leftDownFin.rotation.y = Math.PI;
+  leftPod.add(leftDownFin);
+
+  const rightUpFin = new THREE.Mesh(finGeo, primaryMat);
+  rightUpFin.position.set(0.25, 0.65, 0);
+  rightUpFin.rotation.z = -0.45;
+  rightPod.add(rightUpFin);
+
+  const rightDownFin = new THREE.Mesh(finGeo, primaryMat);
+  rightDownFin.position.set(0.25, -0.65, 0);
+  rightDownFin.rotation.z = 0.45;
+  rightDownFin.rotation.y = Math.PI;
+  rightPod.add(rightDownFin);
+
+  // Visible engine face glow panels
+  const faceGeo = new THREE.PlaneGeometry(0.5, 0.95);
+  faceGeo.rotateY(Math.PI / 2);
+
+  const leftGlowFace = new THREE.Mesh(faceGeo, glowMat);
+  leftGlowFace.position.set(-0.53, 0, 0);
+  leftPod.add(leftGlowFace);
+
+  const rightGlowFace = new THREE.Mesh(faceGeo, glowMat);
+  rightGlowFace.position.set(0.53, 0, 0);
+  rightPod.add(rightGlowFace);
+
+  // Level 4: Engine Flame mesh attached back of pods for animations
+  const flameGeo = new THREE.ConeGeometry(0.26, 1.35, 8);
+  flameGeo.rotateX(Math.PI / 2); // point backward
+
+  const leftFlame = new THREE.Mesh(flameGeo, glowMat);
+  leftFlame.position.set(0, 0, 1.2);
+  leftPod.add(leftFlame);
+
+  const rightFlame = new THREE.Mesh(flameGeo, glowMat);
+  rightFlame.position.set(0, 0, 1.2);
+  rightPod.add(rightFlame);
+
+  const flames = [leftFlame, rightFlame];
+
+  // Flight state & Controls (Standard flight)
+  const state = {
+    speed: 20,
+    minSpeed: 8,
+    maxSpeed: 30,
+    vx: 0,
+    vy: 0,
+    accelXY: 38,
+    dragXY: 5.5,
+    maxRadius: 48,
+    time: 0,
+    radius: 2.2,
+    invulnTimer: 0,
+  };
+
+  const keys = new Set();
+  window.addEventListener('keydown', (e) => keys.add(e.code));
+  window.addEventListener('keyup', (e) => keys.delete(e.code));
+
+  function triggerHit() {
+    state.invulnTimer = 2.0;
+  }
+
+  function update(dt) {
+    if (dt === 0) return;
+    state.time += dt;
+
+    // Speed control
+    const accelZ = 35;
+    if (keys.has('ShiftLeft') || keys.has('ShiftRight')) {
+      state.speed = Math.min(state.maxSpeed, state.speed + accelZ * dt);
+    } else if (keys.has('KeyC') || keys.has('ControlLeft')) {
+      state.speed = Math.max(state.minSpeed, state.speed - accelZ * dt);
+    } else {
+      state.speed += (20 - state.speed) * Math.min(1, 2.2 * dt);
+    }
+
+    root.position.z -= state.speed * dt;
+
+    // Smooth inertial steering
+    let inputX = 0;
+    let inputY = 0;
+    if (keys.has('KeyA') || keys.has('ArrowLeft')) inputX -= 1;
+    if (keys.has('KeyD') || keys.has('ArrowRight')) inputX += 1;
+    if (keys.has('KeyW') || keys.has('ArrowUp')) inputY += 1;
+    if (keys.has('KeyS') || keys.has('ArrowDown')) inputY -= 1;
+
+    state.vx += inputX * state.accelXY * dt;
+    state.vy += inputY * state.accelXY * dt;
+
+    const damp = Math.exp(-state.dragXY * dt);
+    state.vx *= damp;
+    state.vy *= damp;
+
+    root.position.x += state.vx * dt;
+    root.position.y += state.vy * dt;
+
+    const distFromAxis = Math.hypot(root.position.x, root.position.y);
+    if (distFromAxis > state.maxRadius) {
+      const excess = distFromAxis - state.maxRadius;
+      const nx = root.position.x / distFromAxis;
+      const ny = root.position.y / distFromAxis;
+      state.vx -= nx * excess * 8 * dt;
+      state.vy -= ny * excess * 8 * dt;
+    }
+
+    // Dynamic visual banking driven by input
+    const targetRoll = THREE.MathUtils.clamp(-state.vx * 0.032, -0.65, 0.65);
+    const targetPitch = THREE.MathUtils.clamp(state.vy * 0.018, -0.35, 0.35);
+    hull.rotation.z += (targetRoll - hull.rotation.z) * Math.min(1, 10 * dt);
+    hull.rotation.x += (targetPitch - hull.rotation.x) * Math.min(1, 10 * dt);
+
+    // Invulnerability blinking
+    if (state.invulnTimer > 0) {
+      state.invulnTimer = Math.max(0, state.invulnTimer - dt);
+      root.visible = Math.floor(state.invulnTimer * 14) % 2 === 0;
+    } else {
+      root.visible = true;
+    }
+
+    // Animate rear flame scale
+    const speedRatio = (state.speed - state.minSpeed) / (state.maxSpeed - state.minSpeed);
+    const flicker = 0.85 + 0.3 * Math.sin(state.time * 45);
+    const flameScaleY = (0.7 + speedRatio * 1.2) * flicker;
+    for (const flame of flames) {
+      flame.scale.set(1, 1, flameScaleY);
+    }
+  }
+
+  function reset() {
+    root.position.set(0, 0, 0);
+    hull.rotation.set(0, 0, 0);
+    state.speed = 20;
+    state.vx = 0;
+    state.vy = 0;
+    state.invulnTimer = 0;
+    root.visible = true;
+  }
+
+  return { root, hull, state, update, triggerHit, reset };
+}
+
+===== src\scene\sky.js =====
+import * as THREE from 'three/webgpu';
+
+function createStarfieldTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 2048;
+  canvas.height = 1024;
+  const ctx = canvas.getContext('2d');
+
+  // Deep space background
+  ctx.fillStyle = '#03050a';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Subtle nebula clouds
+  const nebulae = [
+    { x: 500, y: 400, r: 420, color: 'rgba(37, 99, 235, 0.14)' },
+    { x: 1450, y: 620, r: 480, color: 'rgba(139, 92, 246, 0.12)' },
+    { x: 1050, y: 260, r: 340, color: 'rgba(14, 165, 233, 0.10)' },
+  ];
+  for (const n of nebulae) {
+    const grad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r);
+    grad.addColorStop(0, n.color);
+    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+
+  // Stars with varied brightness and tint
+  const starColors = ['#ffffff', '#dbeafe', '#fef3c7', '#bfdbfe'];
+  for (let i = 0; i < 2400; i++) {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height;
+    const size = Math.random() < 0.92 ? Math.random() * 1.4 + 0.4 : Math.random() * 2.4 + 1.2;
+    ctx.fillStyle = starColors[Math.floor(Math.random() * starColors.length)];
+    ctx.globalAlpha = 0.4 + Math.random() * 0.6;
+    ctx.beginPath();
+    ctx.arc(x, y, size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1.0;
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace; // T1: sRGB for color maps
+  return tex;
+}
+
+export function createSky() {
+  const geo = new THREE.SphereGeometry(4000, 32, 24);
+  const mat = new THREE.MeshBasicMaterial({
+    map: createStarfieldTexture(),
+    side: THREE.BackSide,
+    depthWrite: false, // Section 4: prevent sky from interfering with depth buffer
+  });
+
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.name = 'SkySphere';
+
+  function update(camera) {
+    mesh.position.copy(camera.position);
+  }
+
+  return { mesh, update };
+}
+
+===== src\textures\pbrMaps.js =====
+import * as THREE from 'three/webgpu';
+
+// Helper: convert a 2D grayscale height array [0..1] into a tangent-space normal map
+function heightToNormalTexture(heightData, size, strength = 2.5) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const img = ctx.createImageData(size, size);
+  const out = img.data;
+
+  const sample = (x, y) => {
+    const wx = ((x % size) + size) % size;
+    const wy = ((y % size) + size) % size;
+    return heightData[wy * size + wx];
+  };
+
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      // Central finite differences (dh/dx, dh/dy)
+      const dx = (sample(x + 1, y) - sample(x - 1, y)) * strength;
+      const dy = (sample(x, y + 1) - sample(x, y - 1)) * strength;
+
+      // Tangent-space normal: (-dh/dx, -dh/dy, 1) normalized
+      let nx = -dx;
+      let ny = -dy;
+      let nz = 1.0;
+      const invLen = 1.0 / Math.hypot(nx, ny, nz);
+      nx *= invLen;
+      ny *= invLen;
+      nz *= invLen;
+
+      // Pack [-1, 1] -> [0, 255]
+      const idx = (y * size + x) * 4;
+      out[idx] = Math.round((nx * 0.5 + 0.5) * 255);
+      out[idx + 1] = Math.round((ny * 0.5 + 0.5) * 255);
+      out[idx + 2] = Math.round((nz * 0.5 + 0.5) * 255);
+      out[idx + 3] = 255;
+    }
+  }
+
+  ctx.putImageData(img, 0, 0);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.NoColorSpace; // T1/T4: Normal maps MUST be linear
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.generateMipmaps = true; // T5
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.anisotropy = 8;
+  return tex;
+}
+
+function finalizeTexture(canvas, isColor = true) {
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = isColor ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.generateMipmaps = true;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.anisotropy = 8;
+  return tex;
+}
+
+// Ship hull PBR set: panel seams, rivets, roughness contrast, and glowing cyan vents
+export function createShipPBRMaps(size = 512) {
+  const height = new Float32Array(size * size);
+
+  const albedoCanvas = document.createElement('canvas');
+  const roughCanvas = document.createElement('canvas');
+  const emissiveCanvas = document.createElement('canvas');
+  albedoCanvas.width = roughCanvas.width = emissiveCanvas.width = size;
+  albedoCanvas.height = roughCanvas.height = emissiveCanvas.height = size;
+
+  const aCtx = albedoCanvas.getContext('2d');
+  const rCtx = roughCanvas.getContext('2d');
+  const eCtx = emissiveCanvas.getContext('2d');
+
+  // Clean metallic base
+  aCtx.fillStyle = '#cbd5e1';
+  aCtx.fillRect(0, 0, size, size);
+
+  // Brushed metal roughness base (~0.30)
+  rCtx.fillStyle = 'rgb(78, 78, 78)';
+  rCtx.fillRect(0, 0, size, size);
+
+  // Non-emissive black base
+  eCtx.fillStyle = '#000000';
+  eCtx.fillRect(0, 0, size, size);
+
+  height.fill(0.75);
+
+  // Subtle horizontal brushed-metal streaks
+  for (let i = 0; i < 600; i++) {
+    const y = Math.random() * size;
+    const x = Math.random() * size;
+    const len = 30 + Math.random() * 120;
+    const alpha = 0.03 + Math.random() * 0.05;
+    aCtx.fillStyle = i % 2 === 0 ? `rgba(255,255,255,${alpha})` : `rgba(30,41,59,${alpha})`;
+    aCtx.fillRect(x, y, len, 1.5);
+
+    const rVal = 60 + Math.floor(Math.random() * 45);
+    rCtx.fillStyle = `rgba(${rVal},${rVal},${rVal},0.25)`;
+    rCtx.fillRect(x, y, len, 2);
+  }
+
+  // Sparse, thin sci-fi armor seams (not a heavy 4x4 grid)
+  const seams = [size * 0.25, size * 0.75];
+  aCtx.strokeStyle = 'rgba(51, 65, 85, 0.55)';
+  aCtx.lineWidth = 2;
+  rCtx.strokeStyle = 'rgb(190, 190, 190)';
+  rCtx.lineWidth = 2;
+
+  for (const p of seams) {
+    aCtx.beginPath(); aCtx.moveTo(0, p); aCtx.lineTo(size, p); aCtx.stroke();
+    rCtx.beginPath(); rCtx.moveTo(0, p); rCtx.lineTo(size, p); rCtx.stroke();
+
+    const row = Math.floor(p);
+    for (let x = 0; x < size; x++) {
+      height[row * size + x] = 0.35;
+      height[((row + 1) % size) * size + x] = 0.35;
+    }
+  }
+
+  // Single subtle emissive accent line (used on wings, won't overwhelm the hull)
+  eCtx.fillStyle = '#d4ff00';
+  eCtx.fillRect(0, size * 0.5 - 2, size, 3);
+
+  return {
+    map: finalizeTexture(albedoCanvas, true),
+    normalMap: heightToNormalTexture(height, size, 2.0),
+    roughnessMap: finalizeTexture(roughCanvas, false),
+    emissiveMap: finalizeTexture(emissiveCanvas, true),
+  };
+}
+
+// Asteroid rocky PBR set: craters + pitted rock (grayscale albedo so instanceColor tints cleanly)
+export function createAsteroidPBRMaps(size = 512) {
+  const height = new Float32Array(size * size);
+
+  // Layered tileable noise
+  for (let y = 0; y < size; y++) {
+    const v = (y / size) * Math.PI * 2;
+    for (let x = 0; x < size; x++) {
+      const u = (x / size) * Math.PI * 2;
+      const n =
+        Math.sin(u * 3 + v * 2) * 0.25 +
+        Math.cos(u * 7 - v * 5) * 0.15 +
+        Math.sin(u * 13 + v * 11) * 0.08 +
+        Math.cos(u * 23 - v * 19) * 0.05;
+      height[y * size + x] = 0.55 + n;
+    }
+  }
+
+  // Stamp procedural craters into the height map
+  const craterCount = 26;
+  for (let c = 0; c < craterCount; c++) {
+    const cx = Math.random() * size;
+    const cy = Math.random() * size;
+    const rad = 14 + Math.random() * 34;
+
+    for (let dy = -Math.ceil(rad * 1.3); dy <= Math.ceil(rad * 1.3); dy++) {
+      for (let dx = -Math.ceil(rad * 1.3); dx <= Math.ceil(rad * 1.3); dx++) {
+        const dist = Math.hypot(dx, dy) / rad;
+        if (dist > 1.25) continue;
+
+        const wx = ((Math.floor(cx + dx) % size) + size) % size;
+        const wy = ((Math.floor(cy + dy) % size) + size) % size;
+        const idx = wy * size + wx;
+
+        if (dist < 1.0) {
+          // Bowl depression
+          height[idx] -= (1 - dist * dist) * 0.35;
+        } else {
+          // Raised crater rim
+          const rim = Math.sin(((dist - 1.0) / 0.25) * Math.PI);
+          height[idx] += rim * 0.12;
+        }
+      }
+    }
+  }
+
+  // Build albedo & roughness canvases from the height field
+  const albedoCanvas = document.createElement('canvas');
+  const roughCanvas = document.createElement('canvas');
+  albedoCanvas.width = roughCanvas.width = size;
+  albedoCanvas.height = roughCanvas.height = size;
+
+  const aCtx = albedoCanvas.getContext('2d');
+  const rCtx = roughCanvas.getContext('2d');
+  const aImg = aCtx.createImageData(size, size);
+  const rImg = rCtx.createImageData(size, size);
+
+  for (let i = 0; i < size * size; i++) {
+    const h = Math.max(0, Math.min(1, height[i]));
+    // High-contrast grayscale rock (multiplied by InstancedMesh instanceColor)
+    const lum = Math.round(110 + h * 135);
+    // Craters are dustier/rougher, ridges slightly less rough
+    const rough = Math.round(240 - h * 65);
+
+    const p = i * 4;
+    aImg.data[p] = aImg.data[p + 1] = aImg.data[p + 2] = lum;
+    aImg.data[p + 3] = 255;
+
+    rImg.data[p] = rImg.data[p + 1] = rImg.data[p + 2] = rough;
+    rImg.data[p + 3] = 255;
+  }
+
+  aCtx.putImageData(aImg, 0, 0);
+  rCtx.putImageData(rImg, 0, 0);
+
+  return {
+    map: finalizeTexture(albedoCanvas, true),
+    normalMap: heightToNormalTexture(height, size, 4.0),
+    roughnessMap: finalizeTexture(roughCanvas, false),
+  };
+}
+
+===== src\ui\hud.js =====
+export function createHUD({ onStart, onRestart, onResume }) {
+  // Inject HUD styles
+  const style = document.createElement('style');
+  style.textContent = `
+    @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Silkscreen:wght@400;700&display=swap');
+
+    :root {
+      --hud-lime: #d4ff00;
+      --hud-lime-dim: rgba(212, 255, 0, 0.28);
+      --hud-bg: rgba(6, 10, 8, 0.72);
+      --hud-warn: #facc15;
+      --hud-crit: #ef4444;
+    }
+
+    #hud-root {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      font-family: 'Share Tech Mono', monospace;
+      color: var(--hud-lime);
+      user-select: none;
+      overflow: hidden;
+    }
+
+    /* Subtle CRT scanline overlay */
+    #hud-root::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0, 0, 0, 0.14) 4px
+      );
+      pointer-events: none;
+    }
+
+    .hud-panel {
+      position: absolute;
+      background: var(--hud-bg);
+      border: 1px solid var(--hud-lime);
+      box-shadow: 0 0 12px rgba(212, 255, 0, 0.12), inset 0 0 18px rgba(212, 255, 0, 0.04);
+      padding: 10px 14px;
+      backdrop-filter: blur(2px);
+    }
+
+    /* Tactical corner notch */
+    .hud-panel::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      right: -1px;
+      width: 10px;
+      height: 10px;
+      background: linear-gradient(135deg, transparent 50%, var(--hud-lime) 50%);
+    }
+
+    .hud-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      border-bottom: 1px solid var(--hud-lime-dim);
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .hud-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--hud-lime);
+      box-shadow: 0 0 6px var(--hud-lime);
+      animation: hudBlink 1.2s infinite;
+    }
+
+    @keyframes hudBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.2; }
+    }
+
+    /* Top-Left: Hull & Status */
+    #hud-hull { top: 18px; left: 18px; width: 230px; }
+
+    .hull-cells {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .hull-cell {
+      flex: 1;
+      height: 14px;
+      border: 1px solid var(--hud-lime-dim);
+      background: rgba(212, 255, 0, 0.08);
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    .hull-cell.active-high { background: #84cc16; box-shadow: 0 0 8px #84cc16; border-color: #bef264; }
+    .hull-cell.active-mid  { background: #facc15; box-shadow: 0 0 8px #facc15; border-color: #fef08a; }
+    .hull-cell.active-low  { background: #ef4444; box-shadow: 0 0 8px #ef4444; border-color: #fca5a5; }
+
+    .hud-sub {
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      opacity: 0.9;
+    }
+
+    /* Top-Right: Score & Planet Distance */
+    #hud-telemetry { top: 18px; right: 18px; width: 240px; }
+
+    .score-val {
+      font-family: 'Silkscreen', monospace;
+      font-size: 24px;
+      letter-spacing: 2px;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      text-shadow: 0 0 10px rgba(212, 255, 0, 0.45);
+    }
+
+    .dist-bar-wrap {
+      height: 8px;
+      border: 1px solid var(--hud-lime-dim);
+      background: rgba(212, 255, 0, 0.06);
+      margin-top: 4px;
+      overflow: hidden;
+    }
+
+    .dist-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--hud-lime) 0px,
+        var(--hud-lime) 6px,
+        transparent 6px,
+        transparent 8px
+      );
+      transition: width 0.1s linear;
+    }
+
+    /* Bottom-Left: Vertical Velocity Gauge */
+    #hud-speed {
+      bottom: 18px;
+      left: 18px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-end;
+    }
+
+    .speed-bars {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 3px;
+      width: 22px;
+    }
+
+    .speed-seg {
+      height: 6px;
+      border: 1px solid var(--hud-lime-dim);
+      background: transparent;
+    }
+
+    .speed-seg.on {
+      background: var(--hud-lime);
+      box-shadow: 0 0 6px rgba(212, 255, 0, 0.6);
+    }
+
+    .speed-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+    }
+
+    .speed-num {
+      font-family: 'Silkscreen', monospace;
+      font-size: 20px;
+    }
+
+    /* Bottom-Right: Tactical Radar Scope */
+    #hud-radar {
+      bottom: 18px;
+      right: 18px;
+      width: 112px;
+      height: 112px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .radar-circle {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      border: 1px solid var(--hud-lime);
+      background:
+        radial-gradient(circle, transparent 48%, var(--hud-lime-dim) 49%, transparent 50%),
+        linear-gradient(to right, transparent 49.5%, var(--hud-lime-dim) 50%, transparent 50.5%),
+        linear-gradient(to bottom, transparent 49.5%, var(--hud-lime-dim) 50%, transparent 50.5%);
+      overflow: hidden;
+    }
+
+    .radar-sweep {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, rgba(212, 255, 0, 0.38) 0deg, transparent 70deg);
+      animation: radarSpin 2.6s linear infinite;
+    }
+
+    @keyframes radarSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    #hud-radar-canvas {
+        position: absolute;
+        inset: 0;
+        width: 92px;
+        height: 92px;
+    }
+
+    /* Center Crosshair */
+    #hud-crosshair {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 34px;
+      height: 34px;
+      transform: translate(-50%, -50%);
+      opacity: 0.7;
+    }
+
+    /* Fullscreen Overlays (Start / Win / Game Over) */
+    #hud-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(3, 6, 5, 0.78);
+      backdrop-filter: blur(4px);
+      pointer-events: auto;
+    }
+
+    #hud-overlay.hidden { display: none; }
+
+    .overlay-box {
+      width: 440px;
+      max-width: 90vw;
+      background: rgba(6, 10, 8, 0.94);
+      border: 2px solid var(--hud-lime);
+      box-shadow: 0 0 30px rgba(212, 255, 0, 0.18);
+      padding: 28px 32px;
+      text-align: center;
+      font-family: 'Share Tech Mono', monospace;
+      color: var(--hud-lime);
+    }
+
+    .overlay-title {
+      font-family: 'Silkscreen', monospace;
+      font-size: 32px;
+      letter-spacing: 3px;
+      margin: 0 0 8px;
+      text-shadow: 0 0 14px rgba(212, 255, 0, 0.5);
+    }
+
+    .overlay-sub {
+      font-size: 13px;
+      opacity: 0.85;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .overlay-controls {
+      text-align: left;
+      font-size: 12px;
+      border: 1px solid var(--hud-lime-dim);
+      padding: 10px 14px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+    }
+
+    .hud-btn {
+      font-family: 'Silkscreen', monospace;
+      font-size: 15px;
+      padding: 12px 28px;
+      background: var(--hud-lime);
+      color: #050806;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: transform 0.1s, box-shadow 0.15s;
+    }
+
+    .hud-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 18px rgba(212, 255, 0, 0.7);
+    }
+  `;
+  document.head.appendChild(style);
+
+  // Build HUD DOM
+  const root = document.createElement('div');
+  root.id = 'hud-root';
+  root.innerHTML = `
+    <div id="hud-hull" class="hud-panel">
+      <div class="hud-header">
+        <span>SYS // HULL INTEGRITY</span>
+        <span class="hud-dot"></span>
+      </div>
+      <div class="hull-cells" id="hud-hull-cells">
+        <div class="hull-cell"></div>
+        <div class="hull-cell"></div>
+        <div class="hull-cell"></div>
+      </div>
+      <div class="hud-sub">
+        <span id="hud-status">NOMINAL</span>
+        <span id="hud-lives-text">3 / 3</span>
+      </div>
+    </div>
+
+    <div id="hud-telemetry" class="hud-panel">
+      <div class="hud-header">
+        <span>TELEMETRY // SCORE</span>
+        <span>[01]</span>
+      </div>
+      <div class="score-val" id="hud-score">000000</div>
+      <div class="hud-sub">
+        <span>TARGET DIST</span>
+        <span id="hud-dist">2400m</span>
+      </div>
+      <div class="dist-bar-wrap">
+        <div class="dist-bar-fill" id="hud-dist-bar"></div>
+      </div>
+    </div>
+
+    <div id="hud-speed" class="hud-panel">
+      <div class="speed-bars" id="hud-speed-bars">
+        ${Array.from({ length: 8 }, () => '<div class="speed-seg"></div>').join('')}
+      </div>
+      <div class="speed-meta">
+        <span style="font-size:10px; opacity:0.7;">THRUST VEL</span>
+        <span class="speed-num" id="hud-vel">000</span>
+        <span id="hud-cam" style="font-size:11px;">CAM: CHASE</span>
+      </div>
+    </div>
+
+    <div id="hud-radar" class="hud-panel">
+        <div class="radar-circle">
+            <div class="radar-sweep"></div>
+            <canvas id="hud-radar-canvas" width="92" height="92"></canvas>
+        </div>
+    </div>
+
+    <svg id="hud-crosshair" viewBox="0 0 36 36" fill="none">
+      <path d="M12 4 H4 V12 M24 4 H32 V12 M12 32 H4 V24 M24 32 H32 V24" stroke="#d4ff00" stroke-width="1.5"/>
+      <circle cx="18" cy="18" r="1.5" fill="#d4ff00"/>
+    </svg>
+  `;
+  document.body.appendChild(root);
+
+  // Build Overlay DOM
+  const overlay = document.createElement('div');
+  overlay.id = 'hud-overlay';
+  overlay.innerHTML = `
+    <div class="overlay-box">
+      <h1 class="overlay-title" id="ov-title">SPACE RACER</h1>
+      <p class="overlay-sub" id="ov-sub">NAVIGATE THE ASTEROID FIELD. REACH THE TARGET PLANET.</p>
+      <div class="overlay-controls">
+        <span><b>W / S</b> : PITCH</span>
+        <span><b>A / D</b> : YAW / ROLL</span>
+        <span><b>SHIFT / CTRL</b> : THRUST</span>
+        <span><b>SPACE</b> : FIRE LASERS</span>
+        <span><b>V</b> : CAMERA VIEW</span>
+        <span><b>G</b> : GOD MODE</span>
+        <span><b>P</b> : PAUSE</span>
+        <span><b>R</b> : RESTART</span>
+      </div>
+      <button class="hud-btn" id="ov-btn">INITIATE LAUNCH</button>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+
+  // Cache DOM refs
+  const hullCells = Array.from(document.querySelectorAll('#hud-hull-cells .hull-cell'));
+  const statusEl = document.getElementById('hud-status');
+  const livesTextEl = document.getElementById('hud-lives-text');
+  const scoreEl = document.getElementById('hud-score');
+  const distEl = document.getElementById('hud-dist');
+  const distBarEl = document.getElementById('hud-dist-bar');
+  const speedSegs = Array.from(document.querySelectorAll('#hud-speed-bars .speed-seg'));
+  const velEl = document.getElementById('hud-vel');
+  const camEl = document.getElementById('hud-cam');
+
+  const radarCanvas = document.getElementById('hud-radar-canvas');
+  const radarCtx = radarCanvas.getContext('2d');
+  const _tmpMat = new Float32Array(16); // avoids allocations
+
+  const ovTitle = document.getElementById('ov-title');
+  const ovSub = document.getElementById('ov-sub');
+  const ovBtn = document.getElementById('ov-btn');
+
+  let currentMode = 'start';
+  ovBtn.addEventListener('click', () => {
+    overlay.classList.add('hidden');
+    if (currentMode === 'start') onStart?.();
+    else if (currentMode === 'paused') onResume?.();
+    else onRestart?.();
+  });
+
+  function hideOverlay() {
+    overlay.classList.add('hidden');
+  }
+
+  function update({ lives, maxLives = 3, score, speed, minSpeed = 20, maxSpeed = 140, distance, totalDistance = 2400, cameraMode = 'CHASE', invulnerable = false, godMode = false, radar = null,}) {
+    // Hull cells
+    const colorClass = lives >= 3 ? 'active-high' : lives === 2 ? 'active-mid' : 'active-low';
+    hullCells.forEach((cell, i) => {
+      cell.className = 'hull-cell' + (i < lives ? ` ${colorClass}` : '');
+    });
+    livesTextEl.textContent = `${lives} / ${maxLives}`;
+
+    if (godMode) statusEl.textContent = 'GOD MODE';
+    else if (invulnerable) statusEl.textContent = 'SHIELD SYNC...';
+    else if (lives <= 1) statusEl.textContent = 'CRITICAL HULL';
+    else statusEl.textContent = 'NOMINAL';
+
+    // Score & Distance
+    scoreEl.textContent = String(Math.floor(score)).padStart(6, '0');
+    const clampedDist = Math.max(0, Math.round(distance));
+    distEl.textContent = `${clampedDist}m`;
+    const progress = Math.max(0, Math.min(100, (1 - clampedDist / totalDistance) * 100));
+    distBarEl.style.width = `${progress}%`;
+
+    // Velocity segments
+    velEl.textContent = String(Math.round(speed)).padStart(3, '0');
+    const ratio = Math.max(0, Math.min(1, (speed - minSpeed) / (maxSpeed - minSpeed)));
+    const litCount = Math.max(1, Math.round(ratio * speedSegs.length));
+    speedSegs.forEach((seg, i) => seg.classList.toggle('on', i < litCount));
+
+    camEl.textContent = `CAM: ${cameraMode.toUpperCase()}`;
+
+    // Live Tactical Radar (X/Z top-down, ship at center, -Z is up)
+    if (radar && radar.shipPos) {
+      const ctx = radarCtx;
+      const cx = 46, cy = 46, maxR = 41;
+      const range = 220; // world units visible on scope
+      ctx.clearRect(0, 0, 92, 92);
+
+      // 1. Nearby asteroids (lime blips)
+      if (radar.asteroidsMesh) {
+        const mesh = radar.asteroidsMesh;
+        const arr = mesh.instanceMatrix.array;
+        ctx.fillStyle = '#d4ff00';
+        for (let i = 0; i < mesh.count; i++) {
+          const o = i * 16;
+          // Skip destroyed asteroids (scaled to 0)
+          if (arr[o] * arr[o] + arr[o + 1] * arr[o + 1] + arr[o + 2] * arr[o + 2] < 0.001) continue;
+
+          const dx = arr[o + 12] - radar.shipPos.x;
+          const dz = arr[o + 14] - radar.shipPos.z;
+          const dist = Math.hypot(dx, dz);
+          if (dist > range) continue;
+
+          const px = cx + (dx / range) * maxR;
+          const py = cy + (dz / range) * maxR; // -Z is up
+          ctx.fillRect(px - 1, py - 1, 2.5, 2.5);
+        }
+      }
+
+      // 2. Target planet (orange blip, clamped to rim when far away)
+      if (radar.planetPos) {
+        const dx = radar.planetPos.x - radar.shipPos.x;
+        const dz = radar.planetPos.z - radar.shipPos.z;
+        const dist = Math.hypot(dx, dz) || 1;
+        const clamped = Math.min(dist / range, 1);
+        const px = cx + (dx / dist) * clamped * maxR;
+        const py = cy + (dz / dist) * clamped * maxR;
+
+        ctx.beginPath();
+        ctx.arc(px, py, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#fb923c';
+        ctx.fill();
+      }
+
+      // 3. Ship marker at center
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 3.5);
+      ctx.lineTo(cx - 2.5, cy + 2.5);
+      ctx.lineTo(cx + 2.5, cy + 2.5);
+      ctx.closePath();
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+    }
+    
+  }
+
+  function showOverlay(type, { score = 0 } = {}) {
+    currentMode = type;
+    overlay.classList.remove('hidden');
+    if (type === 'win') {
+      ovTitle.textContent = 'ORBIT REACHED';
+      ovSub.textContent = `MISSION COMPLETE // ASTEROIDS DESTROYED: ${Math.floor(score)}`;
+      ovBtn.textContent = 'FLY AGAIN';
+    } else if (type === 'gameover') {
+      ovTitle.textContent = 'HULL BREACHED';
+      ovSub.textContent = `SHIP DESTROYED // ASTEROIDS DESTROYED: ${Math.floor(score)}`;
+      ovBtn.textContent = 'RETRY MISSION';
+    } else if (type === 'paused') {
+      ovTitle.textContent = 'PAUSED';
+      ovSub.textContent = 'PRESS P TO RESUME OR R TO RESTART MISSION.';
+      ovBtn.textContent = 'RESUME';
+    } else {
+      ovTitle.textContent = 'SPACE RACER';
+      ovSub.textContent = 'NAVIGATE THE ASTEROID FIELD. REACH THE TARGET PLANET.';
+      ovBtn.textContent = 'INITIATE LAUNCH';
+    }
+  }
+
+  return { update, showOverlay, hideOverlay };
+  
+}
+
