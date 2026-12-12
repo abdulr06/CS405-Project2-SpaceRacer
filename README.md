@@ -2,7 +2,7 @@
 
 A 3D WebGPU space-racer built with **Three.js r187 (`0.187.0`)**, **WebGPURenderer**, and **Three.js Shading Language (TSL)**. Pilot a heavy interceptor through a drifting asteroid field, clear hazards with lasers, and reach the ringed target planet before losing all three lives.
 
-**GitHub Repository:** `[Insert your GitHub repository URL here]`
+**GitHub Repository:** `https://github.com/abdulr06/CS405-Project2-SpaceRacer`
 
 ---
 
